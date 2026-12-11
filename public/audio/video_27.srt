@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:06,629
+Pernah heran kenapa bendungan raksasa seperti Huver Dem dibuat melengkung menghadap ke arah air, bukan melengkung ke luar seperti perisai?
+
+2
+00:00:06,579 --> 00:00:10,763
+Sekilas terlihat terbalik, tapi desain inilah yang mencegahnya jebol.
+
+3
+00:00:10,763 --> 00:00:14,718
+Bayangkan dinding bendungan dibuat datar lurus menahan jutaan ton air.
+
+4
+00:00:14,718 --> 00:00:19,988
+Tekanan air akan mendorong bagian tengah dinding ke luar, membuat beton tertarik dan langsung retak patah.
+
+5
+00:00:19,988 --> 00:00:24,443
+Sekarang balik bentuknya jadi melengkung ke arah danau, yang disebut arc dem.
+
+6
+00:00:24,443 --> 00:00:30,863
+Saat jutaan ton air mendorong dari depan, seluruh tekanan itu langsung berubah menjadi gaya tekan yang merambat ke kiri dan kanan.
+
+7
+00:00:30,863 --> 00:00:36,161
+Dorongan raksasa tersebut lalu dikunci dan disalurkan langsung ke tebing batu karang di kedua sisi lembah.
+
+8
+00:00:36,161 --> 00:00:40,604
+Semakin tinggi air menekan, dinding beton justru semakin rapat dan kokoh.
+
+9
+00:00:40,604 --> 00:00:47,318
+Makanya bendungan lengkung bisa dibuat jauh lebih tipis dan hemat beton, asalkan berdiri di lembah sempit dengan tebing batu yang super keras.
+

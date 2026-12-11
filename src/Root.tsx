@@ -2,6 +2,8 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { Video26GorongGorongBulat } from './videos/gorong-gorong/Video26GorongGorongBulat';
 import { VIDEO26_TOTAL_FRAMES, VIDEO26_FPS } from './videos/gorong-gorong/timeline';
+import { Video27BendunganMelengkung } from './videos/bendungan-melengkung/Video27BendunganMelengkung';
+import { VIDEO27_TOTAL_FRAMES, VIDEO27_FPS } from './videos/bendungan-melengkung/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -10,6 +12,14 @@ export const Root: React.FC = () => (
       component={Video26GorongGorongBulat}
       durationInFrames={VIDEO26_TOTAL_FRAMES}
       fps={VIDEO26_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video27BendunganMelengkung"
+      component={Video27BendunganMelengkung}
+      durationInFrames={VIDEO27_TOTAL_FRAMES}
+      fps={VIDEO27_FPS}
       width={1080}
       height={1920}
     />
