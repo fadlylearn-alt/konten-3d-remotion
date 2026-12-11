@@ -1,0 +1,5 @@
+Pernah kepikiran kenapa tutup lubang gorong-gorong di tengah jalan raya selalu berbentuk bulat, padahal bentuk kotak jauh lebih gampang dibuat? Ternyata ini bukan soal estetika, tapi soal nyawa dan matematika.
+Bayangkan kalau tutup besi seberat seratus kilogram itu berbentuk persegi. Sisi diagonal lubang kotak selalu lebih panjang dari sisi pinggirnya.
+Jadi begitu tutup kotak terangkat dan miring sedikit saja saat dilewati truk berat, tutup itu bisa langsung jatuh meluncur masuk ke dalam lubang dan menimpa pekerja di bawah.
+Beda cerita dengan lingkaran. Diameter lingkaran selalu sama persis di setiap sudut, sehingga sekeras apa pun kamu memutar atau memiringkannya, tutup bulat mustahil jatuh ke dalam lubangnya sendiri.
+Selain itu, bentuk bulat tanpa sudut tajam menyebarkan beban roda kendaraan merata ke seluruh bingkai beton, dan teknisi cukup menggelindingkannya saat perawatan tanpa perlu mengangkat beban berat.
