@@ -31,7 +31,7 @@ function buildStaticCanyonBlocks(): VoxelItem[] {
   const blocks: VoxelItem[] = [];
 
   // Canyon walls & stepped gorge floor
-  for (let z = -18; z <= 14; z++) {
+  for (let z = -15; z <= 13; z++) {
     // Gorge bedrock floor (x = -5..+5)
     for (let x = -5; x <= 5; x++) {
       blocks.push({
@@ -45,11 +45,11 @@ function buildStaticCanyonBlocks(): VoxelItem[] {
     // Left and right canyon steep stepped cliffs (only render exposed/shell columns for lightness)
     for (let y = 0; y <= 13; y++) {
       const innerX = canyonInnerWallAbsX(y);
-      const maxShellX = innerX + (y >= 11 ? 5 : 2);
+      const maxShellX = innerX + (y >= 11 ? 4 : 1);
       for (let ax = innerX; ax <= maxShellX; ax++) {
         // Keep interior culled except top rim & inner cliff steps
         const isTopRim = y >= 12;
-        const isInnerFace = ax <= innerX + 1;
+        const isInnerFace = ax <= innerX;
         if (!isTopRim && !isInnerFace) continue;
 
         for (const sign of [-1, 1]) {
@@ -153,11 +153,12 @@ export const VoxelCanyonAndWater: React.FC<VoxelCanyonAndWaterProps> = ({
   }, [lockGlowIntensity]);
 
   // Reservoir water blocks (-Z upstream lake) + gentle animated top ripples + downstream creek
+  // Kept opaque (zero alpha overdraw) with bright surface wave blocks for fast software WebGL.
   const waterBlocks = useMemo(() => {
     const items: VoxelItem[] = [];
     const maxFullY = Math.floor(waterLevelY);
 
-    for (let z = -17; z <= 3; z++) {
+    for (let z = -15; z <= 2; z++) {
       for (let x = -7; x <= 7; x++) {
         const damFront =
           damMode === 'arch' ? Math.floor(archDamZAtX(x)) - 1 : -1;
@@ -166,36 +167,36 @@ export const VoxelCanyonAndWater: React.FC<VoxelCanyonAndWaterProps> = ({
         const canyonLimit = canyonInnerWallAbsX(maxFullY);
         if (Math.abs(x) >= canyonLimit) continue;
 
-        // Deep water volume layer near dam / surface so it stays crisp and fast
-        const minVisibleY = z >= -8 ? 2 : 5;
-        for (let y = minVisibleY; y < maxFullY; y++) {
-          if (Math.abs(x) >= canyonInnerWallAbsX(y)) continue;
-          // Only render side faces or upper body to keep instance count < 2200
-          if (y < maxFullY - 1 && z < -4 && Math.abs(x) < 4) continue;
-          items.push({
-            x,
-            y,
-            z,
-            color: y % 2 === 0 ? '#0284C7' : '#0369A1',
-          });
+        // Exposed front/under-surface water wall near dam edge so side/front gaps never appear
+        if (z >= damFront - 1) {
+          for (let y = 2; y < maxFullY; y += 2) {
+            if (Math.abs(x) >= canyonInnerWallAbsX(y)) continue;
+            items.push({
+              x,
+              y: y + 0.5,
+              z,
+              sy: 2,
+              color: '#0369A1',
+            });
+          }
         }
 
         // Animated water surface block at waterLevelY
         const wave = Math.sin(frame * 0.16 + x * 0.6 + z * 0.45) * 0.12;
         const crestColor =
-          (x + z) % 3 === 0 ? '#38BDF8' : '#0EA5E9';
+          (x + z) % 3 === 0 ? '#38BDF8' : (x + z) % 2 === 0 ? '#0EA5E9' : '#0284C7';
         items.push({
           x,
           y: waterLevelY + wave - 0.35,
           z,
-          sy: 0.72,
+          sy: 0.78,
           color: crestColor,
         });
       }
     }
 
     // Shallow downstream creek blocks (+Z river bed)
-    for (let z = 3; z <= 14; z++) {
+    for (let z = 3; z <= 13; z++) {
       for (let x = -2; x <= 2; x++) {
         const flowWave = Math.sin(frame * 0.25 - z * 0.7 + x) * 0.06;
         items.push({
@@ -210,23 +211,30 @@ export const VoxelCanyonAndWater: React.FC<VoxelCanyonAndWaterProps> = ({
 
     // Surging flood water blocks bursting downstream in Scene 2 shatter
     if (breachFloodProgress > 0.02) {
-      const maxFloodZ = 1 + breachFloodProgress * 12;
+      const maxFloodZ = 1 + breachFloodProgress * 11;
       for (let fz = 0; fz <= Math.floor(maxFloodZ); fz++) {
-        const spread = 2 + Math.floor(fz * 0.25);
+        const spread = 2 + Math.floor(fz * 0.22);
         for (let fx = -spread; fx <= spread; fx++) {
           const foam = Math.sin(frame * 0.4 + fx + fz) * 0.25;
-          const height = Math.max(0.6, 5.5 - fz * 0.42 + foam);
-          for (let fy = 0; fy <= Math.floor(height); fy++) {
-            items.push({
-              x: fx,
-              y: fy + 0.2,
-              z: fz + 0.5,
-              color: fy >= Math.floor(height) ? '#BAE6FD' : '#0EA5E9',
-              sx: 0.96,
-              sy: 0.96,
-              sz: 0.96,
-            });
-          }
+          const height = Math.max(0.6, 5.2 - fz * 0.4 + foam);
+          items.push({
+            x: fx,
+            y: height * 0.5,
+            z: fz + 0.5,
+            color: '#0EA5E9',
+            sx: 0.96,
+            sy: Math.max(0.8, height),
+            sz: 0.96,
+          });
+          items.push({
+            x: fx,
+            y: height + 0.1,
+            z: fz + 0.5,
+            color: '#BAE6FD',
+            sx: 0.92,
+            sy: 0.45,
+            sz: 0.92,
+          });
         }
       }
     }
@@ -247,20 +255,16 @@ export const VoxelCanyonAndWater: React.FC<VoxelCanyonAndWaterProps> = ({
       {lockAbutmentBlocks.length > 0 && (
         <VoxelBatch
           items={lockAbutmentBlocks}
-          transparent
-          opacity={0.38 + lockGlowIntensity * 0.45}
           emissive="#10B981"
-          emissiveIntensity={0.4 + lockGlowIntensity * 0.9}
+          emissiveIntensity={0.45 + lockGlowIntensity * 0.85}
           roughness={0.35}
         />
       )}
 
       <VoxelBatch
         items={waterBlocks}
-        transparent
-        opacity={0.84}
-        roughness={0.22}
-        metalness={0.12}
+        roughness={0.28}
+        metalness={0.14}
       />
     </group>
   );
