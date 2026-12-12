@@ -4,6 +4,8 @@ import { Video26GorongGorongBulat } from './videos/gorong-gorong/Video26GorongGo
 import { VIDEO26_TOTAL_FRAMES, VIDEO26_FPS } from './videos/gorong-gorong/timeline';
 import { Video27BendunganMelengkung } from './videos/bendungan-melengkung/Video27BendunganMelengkung';
 import { VIDEO27_TOTAL_FRAMES, VIDEO27_FPS } from './videos/bendungan-melengkung/timeline';
+import { Video28TowerCraneMemanjat } from './videos/tower-crane/Video28TowerCraneMemanjat';
+import { VIDEO28_TOTAL_FRAMES, VIDEO28_FPS } from './videos/tower-crane/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -20,6 +22,14 @@ export const Root: React.FC = () => (
       component={Video27BendunganMelengkung}
       durationInFrames={VIDEO27_TOTAL_FRAMES}
       fps={VIDEO27_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video28TowerCraneMemanjat"
+      component={Video28TowerCraneMemanjat}
+      durationInFrames={VIDEO28_TOTAL_FRAMES}
+      fps={VIDEO28_FPS}
       width={1080}
       height={1920}
     />
