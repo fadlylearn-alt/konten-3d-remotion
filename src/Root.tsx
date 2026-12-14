@@ -8,6 +8,8 @@ import { Video28TowerCraneMemanjat } from './videos/tower-crane/Video28TowerCran
 import { VIDEO28_TOTAL_FRAMES, VIDEO28_FPS } from './videos/tower-crane/timeline';
 import { Video29PondasiCakarAyam } from './videos/pondasi-cakar-ayam/Video29PondasiCakarAyam';
 import { VIDEO29_TOTAL_FRAMES, VIDEO29_FPS } from './videos/pondasi-cakar-ayam/timeline';
+import { Video30TerowonganMrtTbm } from './videos/terowongan-mrt/Video30TerowonganMrtTbm';
+import { VIDEO30_TOTAL_FRAMES, VIDEO30_FPS } from './videos/terowongan-mrt/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -40,6 +42,14 @@ export const Root: React.FC = () => (
       component={Video29PondasiCakarAyam}
       durationInFrames={VIDEO29_TOTAL_FRAMES}
       fps={VIDEO29_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video30TerowonganMrtTbm"
+      component={Video30TerowonganMrtTbm}
+      durationInFrames={VIDEO30_TOTAL_FRAMES}
+      fps={VIDEO30_FPS}
       width={1080}
       height={1920}
     />
