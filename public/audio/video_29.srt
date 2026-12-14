@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:06,368
+Landasan pesawat seberat ratusan ton dan jalan tol raksasa ini dibangun di atas tanah rawa berlumpur, tapi kok tidak ambles?
+
+2
+00:00:06,318 --> 00:00:11,184
+Rahasianya adalah penemuan insinyur Indonesia yang mendunia: pondasi cakar ayam.
+
+3
+00:00:11,184 --> 00:00:18,625
+Di tanah lunak, pondasi pelat biasa langsung miring atau tenggelam saat diinjak beban berat, sedangkan tiang pancang super dalam biayanya sangat mahal.
+
+4
+00:00:18,625 --> 00:00:27,102
+Tahun seribu sembilan ratus enam puluh dua, Profesor Sediyatmo menemukan solusi jenius: pelat beton tipis yang di bawahnya dipasang pipa-pipa beton vertikal berjarak rapat.
+
+5
+00:00:27,102 --> 00:00:36,613
+Saat tanah rawa di sekeliling pipa menerima tekanan dari atas, tanah di dalam dan luar pipa justru menjepit pipa beton secara bersamaan, menciptakan daya cengkeram seperti akar pohon atau cakar ayam.
+
+6
+00:00:36,613 --> 00:00:45,090
+Hasilnya, pelat jalan mengambang kokoh di atas lumpur tanpa perlu tiang pancang raksasa, dan sistem ini dipakai di Bandara Soekarno-Hatta hingga puluhan negara di dunia.
+
