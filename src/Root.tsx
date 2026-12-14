@@ -10,6 +10,8 @@ import { Video29PondasiCakarAyam } from './videos/pondasi-cakar-ayam/Video29Pond
 import { VIDEO29_TOTAL_FRAMES, VIDEO29_FPS } from './videos/pondasi-cakar-ayam/timeline';
 import { Video30TerowonganMrtTbm } from './videos/terowongan-mrt/Video30TerowonganMrtTbm';
 import { VIDEO30_TOTAL_FRAMES, VIDEO30_FPS } from './videos/terowongan-mrt/timeline';
+import { Video31TanggaAirTerusanPanama } from './videos/terusan-panama/Video31TanggaAirTerusanPanama';
+import { VIDEO31_TOTAL_FRAMES, VIDEO31_FPS } from './videos/terusan-panama/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -50,6 +52,14 @@ export const Root: React.FC = () => (
       component={Video30TerowonganMrtTbm}
       durationInFrames={VIDEO30_TOTAL_FRAMES}
       fps={VIDEO30_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video31TanggaAirTerusanPanama"
+      component={Video31TanggaAirTerusanPanama}
+      durationInFrames={VIDEO31_TOTAL_FRAMES}
+      fps={VIDEO31_FPS}
       width={1080}
       height={1920}
     />
