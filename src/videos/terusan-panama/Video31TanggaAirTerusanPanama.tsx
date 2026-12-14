@@ -59,7 +59,7 @@ function projectToScreen(point: Vec3, camPos: Vec3, lookAt: Vec3, fov: number) {
 }
 
 const safeBox = (anchor: { x: number; y: number }) => ({
-  x: Math.max(70, Math.min(570, anchor.x - 160)),
+  x: Math.max(85, Math.min(540, anchor.x + 24)),
   y: Math.max(410, Math.min(1150, anchor.y - 230)),
 });
 
@@ -83,8 +83,8 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
   if (inS1) {
     // Wide isometric sweep highlighting low sea vs high Gatun Lake
     const t = ease(frame, 0, V31_SCENES.S1_HOOK.end - 15);
-    camPos = [lerp(-7.5, 4.5, t), lerp(8.5, 10.5, t), lerp(21.5, 23.0, t)];
-    lookAt = [lerp(-2.0, 1.2, t), lerp(1.5, 2.2, t), 0];
+    camPos = [lerp(-5.5, 4.2, t), lerp(8.8, 10.2, t), lerp(24.0, 25.0, t)];
+    lookAt = [lerp(-1.2, 1.0, t), lerp(1.4, 2.0, t), 0];
   } else if (inS2) {
     camPos = [0, 3.6, 19.0];
     lookAt = [0, 2.0, 0];
@@ -92,28 +92,28 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
   } else if (inS3) {
     // Top-angled view onto Lock Chamber 1 & V-shaped steel gate closing behind ship
     const t = ease(frame, V31_SCENES.S3_GATE_CLOSE.start, V31_SCENES.S3_GATE_CLOSE.end - 10);
-    camPos = [lerp(-6.2, -5.8, t), lerp(8.5, 6.8, t), lerp(10.5, 8.8, t)];
-    lookAt = [lerp(-3.5, -4.6, t), 0.6, 0];
+    camPos = [lerp(-4.8, -4.2, t), lerp(7.6, 6.4, t), lerp(11.6, 10.2, t)];
+    lookAt = [lerp(-3.0, -3.8, t), 0.7, 0];
   } else if (inS4) {
     // Dive down to cutaway underground culvert & valve
     const t = ease(frame, V31_SCENES.S4_VALVE_FLOW.start, V31_SCENES.S4_VALVE_FLOW.end - 10);
-    camPos = [lerp(-0.5, 0.5, t), lerp(-0.4, -1.0, t), lerp(11.8, 10.2, t)];
-    lookAt = [lerp(-0.8, -1.2, t), -1.5, 0];
+    camPos = [lerp(0.2, 0.8, t), lerp(-0.4, -1.2, t), lerp(13.2, 11.8, t)];
+    lookAt = [lerp(-0.4, -0.6, t), -1.8, 0];
   } else if (inS5) {
     // Side cutaway level with rising water lifting cargo ship smoothly
     const t = ease(frame, V31_SCENES.S5_WATER_RISE.start, V31_SCENES.S5_WATER_RISE.end - 10);
-    camPos = [lerp(-2.2, -1.8, t), lerp(1.6, 3.2, t), lerp(12.2, 11.4, t)];
-    lookAt = [-2.0, lerp(0.8, 2.4, t), 0];
+    camPos = [lerp(-2.2, -1.8, t), lerp(1.4, 3.0, t), lerp(12.6, 11.8, t)];
+    lookAt = [-2.2, lerp(0.8, 2.2, t), 0];
   } else if (inS6) {
     // Follow Gate B opening & ship sailing to Chamber 2 -> fast-forward up to Gatun Lake
     const t = ease(frame, V31_SCENES.S6_ADVANCE_LOCK.start, V31_SCENES.S6_ADVANCE_LOCK.end - 10);
-    camPos = [lerp(-1.2, 7.2, t), lerp(4.8, 8.4, t), lerp(12.5, 16.5, t)];
-    lookAt = [lerp(1.5, 6.2, t), lerp(2.5, 4.2, t), 0];
+    camPos = [lerp(-1.2, 7.0, t), lerp(4.8, 8.2, t), lerp(13.0, 16.5, t)];
+    lookAt = [lerp(1.5, 6.0, t), lerp(2.4, 4.0, t), 0];
   } else if (inS7) {
     // Pull back wide cutaway showcasing complete Panama staircase + calm ship on high lake
     const t = ease(frame, V31_SCENES.S7_RESULT.start, V31_CUES.CTA_START);
-    camPos = [lerp(6.0, 2.5, t), lerp(8.5, 10.5, t), lerp(18.5, 24.5, t)];
-    lookAt = [lerp(5.0, 1.0, t), lerp(3.8, 2.2, t), 0];
+    camPos = [lerp(6.0, 2.5, t), lerp(8.5, 10.2, t), lerp(19.5, 25.5, t)];
+    lookAt = [lerp(4.8, 0.8, t), lerp(3.6, 2.0, t), 0];
   }
 
   /* 2. Canal Physics & Ship State */
@@ -123,7 +123,7 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
   let gateBOpen = 0;
   let gateCOpen = 0;
   let highlightGateA = false;
-  let frontWallOpacity = 1;
+  let frontWallOpacity = 0.22;
   let valveOpen = 0;
   let shipX = -8.2;
   let shipWaterY: number = CANAL.SEA_Y;
@@ -132,6 +132,7 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
     shipX = -8.2 + ease(frame, 0, V31_SCENES.S1_HOOK.end) * 1.2;
     shipWaterY = CANAL.SEA_Y;
     gateAOpen = 1;
+    frontWallOpacity = 0.22;
   } else if (inS3) {
     // Ship enters Chamber 1, then Gate A swings closed in V shape
     const enterP = ease(frame, V31_CUES.S3_SHIP_ENTER, V31_CUES.S3_GATE_CLOSE);
@@ -139,11 +140,12 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
     shipWaterY = CANAL.SEA_Y;
     gateAOpen = 1 - ease(frame, V31_CUES.S3_GATE_CLOSE, V31_CUES.S3_GATE_CLOSE + 35);
     highlightGateA = frame >= V31_CUES.S3_GATE_CLOSE;
+    frontWallOpacity = 0.22;
   } else if (inS4) {
-    // Front wall becomes semi-transparent, valve opens, water begins bubbling into Chamber 1
+    // Front wall crystal cutaway, valve opens, water begins bubbling into Chamber 1
     shipX = CANAL.CHAMBER1_MID_X;
     gateAOpen = 0;
-    frontWallOpacity = ease(frame, V31_CUES.S4_CUTAWAY_FADE, V31_CUES.S4_CUTAWAY_FADE + 25, 1, 0.24);
+    frontWallOpacity = 0.14;
     valveOpen = ease(frame, V31_CUES.S4_VALVE_OPEN, V31_CUES.S4_VALVE_OPEN + 24);
     const trickle = ease(frame, V31_CUES.S4_VALVE_OPEN + 15, V31_SCENES.S4_VALVE_FLOW.end);
     chamber1WaterY = lerp(CANAL.SEA_Y, 0.55, trickle);
@@ -152,7 +154,7 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
     // Chamber 1 water rises smoothly from 0.55 up to MID_Y (2.35), floating the cargo ship up!
     shipX = CANAL.CHAMBER1_MID_X;
     gateAOpen = 0;
-    frontWallOpacity = ease(frame, V31_SCENES.S5_WATER_RISE.end - 30, V31_SCENES.S5_WATER_RISE.end, 0.24, 1);
+    frontWallOpacity = 0.16;
     valveOpen = 1;
     const liftP = ease(frame, V31_CUES.S5_LIFT_START, V31_SCENES.S5_WATER_RISE.end - 12);
     chamber1WaterY = lerp(0.55, CANAL.MID_Y, liftP);
@@ -160,6 +162,7 @@ export const Video31TanggaAirTerusanPanama: React.FC = () => {
   } else if (inS6) {
     // Gate B opens -> ship sails into Chamber 2 -> Chamber 2 rises to HIGH_Y -> Gate C opens -> Gatun Lake!
     gateAOpen = 0;
+    frontWallOpacity = 0.22;
     chamber1WaterY = CANAL.MID_Y;
     if (frame < V31_CUES.S6_SAIL_CHAMBER2 + 45) {
       gateBOpen = ease(frame, V31_CUES.S6_FRONT_OPEN, V31_CUES.S6_FRONT_OPEN + 22);
