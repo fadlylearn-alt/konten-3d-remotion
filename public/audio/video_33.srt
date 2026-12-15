@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:05,302
+Bagaimana cara membangun terowongan mobil tepat di dasar laut tanpa harus mengebor batuan keras di bawahnya?
+
+2
+00:00:05,252 --> 00:00:11,068
+Kalau mengebor terlalu dangkal di dasar laut berlumpur, terowongan rawan bocor dan tekanannya sulit dikendalikan.
+
+3
+00:00:11,068 --> 00:00:16,104
+Solusinya adalah metode terowongan tabung tenggelam yang dirakit di darat dalam empat langkah presisi.
+
+4
+00:00:16,104 --> 00:00:21,965
+Langkah pertama, kapal keruk menggali parit lurus yang rapi di sepanjang dasar laut lalu melapisinya dengan kerikil.
+
+5
+00:00:21,965 --> 00:00:27,829
+Langkah kedua, segmen beton raksasa yang ditutup rapat di kedua ujungnya ditarik mengapung di laut seperti kapal.
+
+6
+00:00:27,829 --> 00:00:34,022
+Langkah ketiga, tangki pemberat diisi air perlahan sehingga tabung beton tenggelam presisi tepat ke dalam parit dasar laut.
+
+7
+00:00:34,022 --> 00:00:40,886
+Langkah keempat, air di antara sambungan disedot habis sampai tekanan air laut sendiri menekan dan mengunci segel karetnya rapat sempurna.
+
+8
+00:00:40,886 --> 00:00:46,056
+Hasilnya, jalan tol bawah laut berdiri kedap air meski ditindih jutaan ton samudra.
+
+9
+00:00:46,056 --> 00:00:48,752
+Struktur laut apa lagi yang mau kita bedah?
+

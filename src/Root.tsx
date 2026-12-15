@@ -14,6 +14,8 @@ import { Video31TanggaAirTerusanPanama } from './videos/terusan-panama/Video31Ta
 import { VIDEO31_TOTAL_FRAMES, VIDEO31_FPS } from './videos/terusan-panama/timeline';
 import { Video32PondasiGedungPencakarLangit } from './videos/burj-khalifa/Video32PondasiGedungPencakarLangit';
 import { VIDEO32_TOTAL_FRAMES, VIDEO32_FPS } from './videos/burj-khalifa/timeline';
+import { Video33TerowonganBawahLaut } from './videos/terowongan-bawah-laut/Video33TerowonganBawahLaut';
+import { VIDEO33_TOTAL_FRAMES, VIDEO33_FPS } from './videos/terowongan-bawah-laut/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -70,6 +72,14 @@ export const Root: React.FC = () => (
       component={Video32PondasiGedungPencakarLangit}
       durationInFrames={VIDEO32_TOTAL_FRAMES}
       fps={VIDEO32_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video33TerowonganBawahLaut"
+      component={Video33TerowonganBawahLaut}
+      durationInFrames={VIDEO33_TOTAL_FRAMES}
+      fps={VIDEO33_FPS}
       width={1080}
       height={1920}
     />
