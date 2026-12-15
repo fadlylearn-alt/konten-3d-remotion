@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:07,447
+Saat gempa dahsyat mengguncang Jepang, tanah bergeser keras ke kiri dan kanan—tapi gedung pencakar langit di atasnya justru tetap berdiri tenang.
+
+2
+00:00:07,397 --> 00:00:08,947
+Kok bisa?
+
+3
+00:00:08,947 --> 00:00:15,625
+Pada gedung biasa, pondasi menyatu kaku dengan tanah sehingga seluruh getaran gempa langsung menghantam dan merobohkan struktur bangunan.
+
+4
+00:00:15,625 --> 00:00:21,274
+Rahasianya adalah sistem isolasi dasar yang sengaja memisahkan gedung dari tanah dalam empat langkah cerdas.
+
+5
+00:00:21,275 --> 00:00:27,568
+Langkah pertama, sekeliling bawah gedung diberi parit celah kosong agar bangunan bebas bergeser tanpa menabrak tanah sekitarnya.
+
+6
+00:00:27,568 --> 00:00:34,488
+Langkah kedua, seluruh beban gedung ditopang ratusan bantalan elastis dari lapisan karet tebal dan pelat baja yang disusun bergantian.
+
+7
+00:00:34,488 --> 00:00:40,556
+Langkah ketiga, di tengah bantalan ditanam inti timbal padat yang melentur untuk menyerap energi gempa menjadi panas.
+
+8
+00:00:40,556 --> 00:00:47,284
+Langkah keempat, saat gempa datang, tanah berguncang liar sementara bantalan melentur menahan bangunan tetap stabil dan aman.
+
+9
+00:00:47,284 --> 00:00:51,704
+Hasilnya, penghuni di lantai atas nyaris tidak merasakan guncangan ekstrem.
+
+10
+00:00:51,704 --> 00:00:54,672
+Teknologi anti gempa apa lagi yang mau kita bedah?
+

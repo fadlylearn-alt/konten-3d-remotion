@@ -16,6 +16,8 @@ import { Video32PondasiGedungPencakarLangit } from './videos/burj-khalifa/Video3
 import { VIDEO32_TOTAL_FRAMES, VIDEO32_FPS } from './videos/burj-khalifa/timeline';
 import { Video33TerowonganBawahLaut } from './videos/terowongan-bawah-laut/Video33TerowonganBawahLaut';
 import { VIDEO33_TOTAL_FRAMES, VIDEO33_FPS } from './videos/terowongan-bawah-laut/timeline';
+import { Video34GedungAntiGempaIsolasi } from './videos/isolasi-gempa/Video34GedungAntiGempaIsolasi';
+import { VIDEO34_TOTAL_FRAMES, VIDEO34_FPS } from './videos/isolasi-gempa/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -80,6 +82,14 @@ export const Root: React.FC = () => (
       component={Video33TerowonganBawahLaut}
       durationInFrames={VIDEO33_TOTAL_FRAMES}
       fps={VIDEO33_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video34GedungAntiGempaIsolasi"
+      component={Video34GedungAntiGempaIsolasi}
+      durationInFrames={VIDEO34_TOTAL_FRAMES}
+      fps={VIDEO34_FPS}
       width={1080}
       height={1920}
     />
