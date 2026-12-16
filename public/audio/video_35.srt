@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:05,927
+Bagaimana cara membangun jembatan raksasa melintasi jurang super dalam tanpa satu pun tiang penyangga sementara dari bawah?
+
+2
+00:00:05,877 --> 00:00:12,602
+Kalau memaksa memasang perancah di jurang sedalam ratusan meter, biayanya membengkak dan struktur penyangga mudah rubuh tersapu arus sungai.
+
+3
+00:00:12,602 --> 00:00:18,377
+Solusinya adalah metode jembatan kantilever seimbang yang dibangun menggantung di udara dalam empat langkah presisi.
+
+4
+00:00:18,377 --> 00:00:24,670
+Langkah pertama, pilar utama beton didirikan kokoh di sisi lembah sebagai poros tumpuan yang menanggung seluruh berat bentang.
+
+5
+00:00:24,670 --> 00:00:31,477
+Langkah kedua, segmen jembatan dicor bergantian sama persis di sisi kiri dan kanan pilar sehingga selalu seimbang seperti timbangan.
+
+6
+00:00:31,477 --> 00:00:37,852
+Langkah ketiga, kabel baja bertegangan tinggi ditarik kencang di dalam beton untuk mengikat tiap segmen agar tidak patah ke bawah.
+
+7
+00:00:37,852 --> 00:00:45,397
+Langkah keempat, saat lengan dari dua pilar bertemu di tengah jurang, segmen pengunci dicor menyatukan seluruh jembatan menjadi satu struktur utuh.
+
+8
+00:00:45,397 --> 00:00:50,534
+Hasilnya, jalan raya melayang ratusan meter di atas jurang tanpa menyentuh dasar lembah.
+
+9
+00:00:50,534 --> 00:00:53,367
+Jembatan ekstrem apa lagi yang mau kita bedah?
+

@@ -18,6 +18,8 @@ import { Video33TerowonganBawahLaut } from './videos/terowongan-bawah-laut/Video
 import { VIDEO33_TOTAL_FRAMES, VIDEO33_FPS } from './videos/terowongan-bawah-laut/timeline';
 import { Video34GedungAntiGempaIsolasi } from './videos/isolasi-gempa/Video34GedungAntiGempaIsolasi';
 import { VIDEO34_TOTAL_FRAMES, VIDEO34_FPS } from './videos/isolasi-gempa/timeline';
+import { Video35JembatanKantileverSeimbang } from './videos/jembatan-kantilever/Video35JembatanKantileverSeimbang';
+import { VIDEO35_TOTAL_FRAMES, VIDEO35_FPS } from './videos/jembatan-kantilever/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -90,6 +92,14 @@ export const Root: React.FC = () => (
       component={Video34GedungAntiGempaIsolasi}
       durationInFrames={VIDEO34_TOTAL_FRAMES}
       fps={VIDEO34_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video35JembatanKantileverSeimbang"
+      component={Video35JembatanKantileverSeimbang}
+      durationInFrames={VIDEO35_TOTAL_FRAMES}
+      fps={VIDEO35_FPS}
       width={1080}
       height={1920}
     />
