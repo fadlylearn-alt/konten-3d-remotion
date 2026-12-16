@@ -20,6 +20,8 @@ import { Video34GedungAntiGempaIsolasi } from './videos/isolasi-gempa/Video34Ged
 import { VIDEO34_TOTAL_FRAMES, VIDEO34_FPS } from './videos/isolasi-gempa/timeline';
 import { Video35JembatanKantileverSeimbang } from './videos/jembatan-kantilever/Video35JembatanKantileverSeimbang';
 import { VIDEO35_TOTAL_FRAMES, VIDEO35_FPS } from './videos/jembatan-kantilever/timeline';
+import { Video36BendunganLengkungRaksasa } from './videos/bendungan-lengkung/Video36BendunganLengkungRaksasa';
+import { VIDEO36_TOTAL_FRAMES, VIDEO36_FPS } from './videos/bendungan-lengkung/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -100,6 +102,14 @@ export const Root: React.FC = () => (
       component={Video35JembatanKantileverSeimbang}
       durationInFrames={VIDEO35_TOTAL_FRAMES}
       fps={VIDEO35_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video36BendunganLengkungRaksasa"
+      component={Video36BendunganLengkungRaksasa}
+      durationInFrames={VIDEO36_TOTAL_FRAMES}
+      fps={VIDEO36_FPS}
       width={1080}
       height={1920}
     />

@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:06,868
+Kenapa bendungan raksasa penahan ratusan juta ton air justru dibuat tipis dan melengkung ke arah danau, bukan dinding beton lurus super tebal?
+
+2
+00:00:06,818 --> 00:00:13,375
+Kalau memakai dinding lurus biasa, dorongan air raksasa akan membengkokkan bagian tengah beton hingga retak dan jebol seketika.
+
+3
+00:00:13,375 --> 00:00:19,026
+Rahasianya ada pada fisika bendungan lengkung yang memanfaatkan kekuatan tebing gunung dalam empat prinsip cerdas.
+
+4
+00:00:19,026 --> 00:00:25,193
+Prinsip pertama, semakin dalam air waduk, semakin besar tekanan hidrostatis yang mendorong dinding ke arah depan.
+
+5
+00:00:25,193 --> 00:00:31,874
+Prinsip kedua, bentuk lengkungan cembung ke arah air mengubah gaya bengkok yang mematikan menjadi gaya tekan murni sepanjang busur beton.
+
+6
+00:00:31,874 --> 00:00:38,670
+Prinsip ketiga, seluruh gaya tekan itu langsung dibelokkan ke kiri dan kanan lalu ditanam masuk ke tebing batu keras di kedua sisi ngarai.
+
+7
+00:00:38,670 --> 00:00:46,636
+Prinsip keempat, makin deras air mendorong, busur beton justru makin rapat terjepit sehingga strukturnya kian kokoh dan hemat beton hingga tujuh puluh persen.
+
+8
+00:00:46,636 --> 00:00:51,343
+Hasilnya, dinding beton ramping mampu menahan lautan air selama puluhan tahun.
+
+9
+00:00:51,343 --> 00:00:54,243
+Rekayasa bendungan apa lagi yang mau kita bedah?
+
