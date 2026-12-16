@@ -4,6 +4,7 @@ import { DAM } from './timeline';
 
 export interface ArchDam3DProps {
   frame: number;
+  cutRightHalf?: boolean;
   showHydrostaticArrows: boolean;
   showArchCompression: boolean;
   showAbutmentReaction: boolean;
@@ -18,6 +19,7 @@ export interface ArchDam3DProps {
  */
 export const ArchDam3D: React.FC<ArchDam3DProps> = ({
   frame,
+  cutRightHalf = false,
   showHydrostaticArrows,
   showArchCompression,
   showAbutmentReaction,
@@ -74,21 +76,25 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
   return (
     <group>
       {/* 1. Concrete Foundation Plinth anchored into canyon floor */}
-      {slices.map((s) => (
-        <mesh
-          key={`plinth-${s.i}`}
-          position={[s.x, DAM.BASE_Y - 0.12, s.z + 0.35]}
-          rotation={[0, s.rotY, 0]}
-          receiveShadow
-          castShadow
-        >
-          <boxGeometry args={[s.segW * 1.04, 0.5, 2.0]} />
-          <meshStandardMaterial map={concreteTex} color={V36_COLORS.concreteDark} roughness={0.86} />
-        </mesh>
-      ))}
+      {slices.map((s) => {
+        if (cutRightHalf && s.theta > 0.06) return null;
+        return (
+          <mesh
+            key={`plinth-${s.i}`}
+            position={[s.x, DAM.BASE_Y - 0.12, s.z + 0.35]}
+            rotation={[0, s.rotY, 0]}
+            receiveShadow
+            castShadow
+          >
+            <boxGeometry args={[s.segW * 1.04, 0.5, 2.0]} />
+            <meshStandardMaterial map={concreteTex} color={V36_COLORS.concreteDark} roughness={0.86} />
+          </mesh>
+        );
+      })}
 
       {/* 2. Tapered Concrete Arch Dam Monoliths */}
       {slices.map((s) => {
+        if (cutRightHalf && s.theta > 0.06) return null;
         const isSpillwayNotch = Math.abs(s.theta) > 0.08 && Math.abs(s.theta) < 0.28;
         return (
           <group key={`slice-${s.i}`} position={[s.x, 0, s.z]} rotation={[0, s.rotY, 0]}>
@@ -126,6 +132,7 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
 
       {/* 2b. World-aligned upstream water fill columns conforming to curved arch without entering cliffs */}
       {slices.map((s) => {
+        if (cutRightHalf && s.theta > 0.06) return null;
         const upstreamFaceZ = s.z - 0.34 * Math.cos(s.theta);
         const gapDepth = upstreamFaceZ - -2.15;
         if (gapDepth <= 0.05) return null;
@@ -151,29 +158,28 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
       {/* 3. Scene 3: Hydrostatic Triangular Pressure Arrows on Center Cutaway */}
       {showHydrostaticArrows && (
         <group>
-          {/* Triangle outline envelope showing linear pressure gradient */}
           {pressureLevels.map((lv, idx) => {
-            const animShift = ((frame * 0.07 + idx * 0.25) % 0.5) * 0.45;
+            const animShift = ((frame * 0.08 + idx * 0.25) % 0.5) * 0.4;
             const zTip = -2.25;
             const shaftLen = lv.len;
             return (
-              <group key={idx} position={[0.15, lv.y, zTip - shaftLen / 2 + animShift * 0.25]}>
+              <group key={idx} position={[0.45, lv.y, zTip - shaftLen / 2 + animShift * 0.2]}>
                 {/* Glowing cyan arrow shaft pointing +Z toward upstream dam face */}
                 <mesh rotation={[Math.PI / 2, 0, 0]}>
-                  <cylinderGeometry args={[0.11, 0.11, shaftLen, 10]} />
+                  <cylinderGeometry args={[0.16, 0.16, shaftLen, 10]} />
                   <meshStandardMaterial
                     color="#38BDF8"
                     emissive="#0EA5E9"
-                    emissiveIntensity={0.65 + idx * 0.18}
+                    emissiveIntensity={1.1 + idx * 0.2}
                   />
                 </mesh>
                 {/* Cone tip pressing against dam face */}
-                <mesh position={[0, 0, shaftLen / 2 + 0.22]} rotation={[Math.PI / 2, 0, 0]}>
-                  <coneGeometry args={[0.25, 0.46, 10]} />
+                <mesh position={[0, 0, shaftLen / 2 + 0.26]} rotation={[Math.PI / 2, 0, 0]}>
+                  <coneGeometry args={[0.34, 0.58, 10]} />
                   <meshStandardMaterial
-                    color="#7DD3FC"
+                    color="#BAE6FD"
                     emissive="#38BDF8"
-                    emissiveIntensity={0.9 + idx * 0.18}
+                    emissiveIntensity={1.3 + idx * 0.2}
                   />
                 </mesh>
               </group>
@@ -185,21 +191,21 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
       {/* 4. Scene 4: Arch Compression Flow (Water push deflected into Amber Arch Stress) */}
       {showArchCompression && (
         <group>
-          {/* Incoming water push vectors at center */}
-          {[-1.5, 0, 1.5].map((xOff, i) => (
-            <group key={`in-${i}`} position={[xOff, 3.3, -3.5]}>
+          {/* Incoming water push vectors skimming above reservoir surface */}
+          {[-1.8, 0, 1.8].map((xOff, i) => (
+            <group key={`in-${i}`} position={[xOff, 4.95, -3.55]}>
               <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[0.1, 0.1, 1.2, 8]} />
-                <meshStandardMaterial color="#38BDF8" emissive="#0284C7" emissiveIntensity={0.9} />
+                <cylinderGeometry args={[0.15, 0.15, 1.35, 8]} />
+                <meshStandardMaterial color="#38BDF8" emissive="#0284C7" emissiveIntensity={1.2} />
               </mesh>
-              <mesh position={[0, 0, 0.72]} rotation={[Math.PI / 2, 0, 0]}>
-                <coneGeometry args={[0.22, 0.42, 8]} />
-                <meshStandardMaterial color="#7DD3FC" emissive="#38BDF8" emissiveIntensity={1.1} />
+              <mesh position={[0, 0, 0.85]} rotation={[Math.PI / 2, 0, 0]}>
+                <coneGeometry args={[0.32, 0.55, 8]} />
+                <meshStandardMaterial color="#BAE6FD" emissive="#38BDF8" emissiveIntensity={1.4} />
               </mesh>
             </group>
           ))}
 
-          {/* Symmetrical glowing amber compression pulses traveling along arch from center to wings */}
+          {/* Symmetrical glowing amber compression pulses riding ON TOP of arch crest */}
           {[-1, 1].map((side) =>
             [0, 1, 2, 3].map((p) => {
               const t = ((frame * 0.024 + p * 0.25) % 1);
@@ -210,20 +216,20 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
               return (
                 <group
                   key={`arc-pulse-${side}-${p}`}
-                  position={[px, 4.95, pz - 0.06]}
+                  position={[px, DAM.CREST_Y + 0.42, pz - 0.08]}
                   rotation={[0, rotY, 0]}
                 >
                   <mesh rotation={[0, 0, -side * (Math.PI / 2)]}>
-                    <coneGeometry args={[0.26, 0.58, 10]} />
+                    <coneGeometry args={[0.34, 0.72, 10]} />
                     <meshStandardMaterial
                       color="#FBBF24"
                       emissive="#F59E0B"
-                      emissiveIntensity={1.2}
+                      emissiveIntensity={1.45}
                     />
                   </mesh>
-                  <mesh position={[-side * 0.4, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.11, 0.11, 0.6, 8]} />
-                    <meshStandardMaterial color="#F59E0B" emissive="#D97706" emissiveIntensity={1.0} />
+                  <mesh position={[-side * 0.45, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.15, 0.15, 0.75, 8]} />
+                    <meshStandardMaterial color="#F59E0B" emissive="#D97706" emissiveIntensity={1.2} />
                   </mesh>
                 </group>
               );
@@ -243,35 +249,35 @@ export const ArchDam3D: React.FC<ArchDam3DProps> = ({
             const dirZ = Math.sin(Math.abs(wingTheta));
             return (
               <group key={`abut-${side}`}>
-                {[1.2, 3.6].map((hY, hi) => (
+                {[3.6, 5.75].map((hY, hi) => (
                   <group key={hi}>
                     {/* Outward Amber thrust arrow plunging deep into mountain abutment */}
                     <group
-                      position={[wx + dirX * 1.15, hY, wz + dirZ * 1.15]}
+                      position={[wx + dirX * 1.1, hY, wz + dirZ * 1.1]}
                       rotation={[0, -wingTheta, -side * (Math.PI / 2)]}
                     >
                       <mesh position={[0, -0.5, 0]}>
-                        <cylinderGeometry args={[0.14, 0.14, 1.5, 10]} />
-                        <meshStandardMaterial color="#FBBF24" emissive="#F59E0B" emissiveIntensity={1.2} />
+                        <cylinderGeometry args={[0.18, 0.18, 1.7, 10]} />
+                        <meshStandardMaterial color="#FDE047" emissive="#F59E0B" emissiveIntensity={1.45} />
                       </mesh>
-                      <mesh position={[0, 0.45, 0]}>
-                        <coneGeometry args={[0.3, 0.6, 10]} />
-                        <meshStandardMaterial color="#FEF08A" emissive="#F59E0B" emissiveIntensity={1.3} />
+                      <mesh position={[0, 0.55, 0]}>
+                        <coneGeometry args={[0.38, 0.72, 10]} />
+                        <meshStandardMaterial color="#FEF08A" emissive="#F59E0B" emissiveIntensity={1.6} />
                       </mesh>
                     </group>
 
                     {/* Opposite Green-Cyan Mountain Reaction Arrow pushing back */}
                     <group
-                      position={[wx + dirX * 3.1, hY + 0.55, wz + dirZ * 3.1]}
+                      position={[wx + dirX * 3.15, hY + 0.72, wz + dirZ * 3.15]}
                       rotation={[0, -wingTheta, side * (Math.PI / 2)]}
                     >
-                      <mesh position={[0, -0.4, 0]}>
-                        <cylinderGeometry args={[0.14, 0.14, 1.35, 10]} />
-                        <meshStandardMaterial color="#34D399" emissive="#10B981" emissiveIntensity={1.1} />
+                      <mesh position={[0, -0.45, 0]}>
+                        <cylinderGeometry args={[0.18, 0.18, 1.5, 10]} />
+                        <meshStandardMaterial color="#34D399" emissive="#10B981" emissiveIntensity={1.35} />
                       </mesh>
-                      <mesh position={[0, 0.42, 0]}>
-                        <coneGeometry args={[0.3, 0.58, 10]} />
-                        <meshStandardMaterial color="#A7F3D0" emissive="#22C55E" emissiveIntensity={1.2} />
+                      <mesh position={[0, 0.5, 0]}>
+                        <coneGeometry args={[0.38, 0.7, 10]} />
+                        <meshStandardMaterial color="#A7F3D0" emissive="#22C55E" emissiveIntensity={1.5} />
                       </mesh>
                     </group>
                   </group>

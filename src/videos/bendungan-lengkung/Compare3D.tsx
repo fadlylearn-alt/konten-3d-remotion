@@ -104,8 +104,8 @@ export const Compare3D: React.FC<{
 
       {/* ==================== BOTTOM DIORAMA: DINDING LENGKUNG (HOLDS) ==================== */}
       <group position={[0, -1.6, 0]}>
-        <mesh position={[0, -1.6, 0]} receiveShadow>
-          <boxGeometry args={[12.8, 0.8, 7.6]} />
+        <mesh position={[0, -3.3, 0]} receiveShadow>
+          <boxGeometry args={[13.2, 4.2, 8.0]} />
           <meshStandardMaterial map={cliffTex} roughness={0.95} />
         </mesh>
         {[-1, 1].map((s) => (

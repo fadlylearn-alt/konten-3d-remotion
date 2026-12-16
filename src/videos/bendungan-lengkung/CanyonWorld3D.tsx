@@ -114,8 +114,8 @@ export const CanyonWorld3D: React.FC<{
       {/* 2. Stepped V-Gorge Granite Cliffs (Left & Right) */}
       {canyonSteps.map((s, idx) =>
         [-1, 1].map((sign) => {
-          // In Scene 3 side-cutaway, hide right outer/mid cliff on foreground so camera sees inside reservoir cleanly
-          if (sideCutawayMode && sign === 1 && idx >= 1) {
+          // In Scene 3 side-cutaway, hide entire right granite cliff so camera sees cutaway reservoir + pressure triangle
+          if (sideCutawayMode && sign === 1) {
             return null;
           }
           const h = s.topY - DAM.BASE_Y;

@@ -87,15 +87,15 @@ export const Video36BendunganLengkungRaksasa: React.FC = () => {
     lookAt = [0, 0.9, -0.2];
     fov = 50;
   } else if (inS3) {
-    // Side cutaway peering through semi-transparent reservoir at hydrostatic pressure triangle
+    // Side cutaway peering from upstream-right at dam section & hydrostatic triangle
     const t = ease(frame, V36_SCENES.S3_PRESSURE.start, V36_SCENES.S3_PRESSURE.end - 10);
-    camPos = [lerp(11.4, 10.2, t), lerp(2.6, 1.8, t), lerp(5.4, 3.8, t)];
-    lookAt = [0, 0.3, -2.5];
+    camPos = [lerp(12.2, 11.2, t), lerp(2.2, 1.4, t), lerp(-5.8, -5.0, t)];
+    lookAt = [0, 0.4, -2.4];
   } else if (inS4) {
-    // Top-down angled highlighting convex curvature diverting push into arch compression
+    // Top-down angled looking directly onto curved dam crest + incoming water + amber pulses
     const t = ease(frame, V36_SCENES.S4_ARCH.start, V36_SCENES.S4_ARCH.end - 10);
-    camPos = [lerp(1.2, -0.8, t), lerp(14.8, 13.6, t), lerp(10.2, 8.8, t)];
-    lookAt = [0, 0.8, -0.6];
+    camPos = [lerp(0.8, -0.6, t), lerp(13.8, 12.6, t), lerp(7.2, 5.8, t)];
+    lookAt = [0, 2.2, -1.6];
   } else if (inS5) {
     // Pull-back with X-ray cliff abutments revealing force entering granite mountain walls
     const t = ease(frame, V36_SCENES.S5_ABUTMENT.start, V36_SCENES.S5_ABUTMENT.end - 10);
@@ -116,7 +116,7 @@ export const Video36BendunganLengkungRaksasa: React.FC = () => {
   /* 2. Engineering Physics State */
   const sideCutawayMode = inS3;
   const abutmentOpacity = inS5
-    ? ease(frame, V36_CUES.S5_XRAY_CLIFF, V36_CUES.S5_XRAY_CLIFF + 22, 1, 0.42)
+    ? ease(frame, V36_CUES.S5_XRAY_CLIFF, V36_CUES.S5_XRAY_CLIFF + 22, 1, 0.24)
     : 1;
   const waterLevelBoost = inS6
     ? ease(frame, V36_CUES.S6_CLAMP_SURGE, V36_CUES.S6_COMPARE_CARD, 0, 0.45)
@@ -194,6 +194,7 @@ export const Video36BendunganLengkungRaksasa: React.FC = () => {
             />
             <ArchDam3D
               frame={frame}
+              cutRightHalf={sideCutawayMode}
               showHydrostaticArrows={showHydrostaticArrows}
               showArchCompression={showArchCompression}
               showAbutmentReaction={showAbutmentReaction}
