@@ -24,6 +24,8 @@ import { Video36BendunganLengkungRaksasa } from './videos/bendungan-lengkung/Vid
 import { VIDEO36_TOTAL_FRAMES, VIDEO36_FPS } from './videos/bendungan-lengkung/timeline';
 import { Video38LantaiGranitMeledakPopping } from './videos/lantai-granit/Video38LantaiGranitMeledakPopping';
 import { VIDEO38_TOTAL_FRAMES, VIDEO38_FPS } from './videos/lantai-granit/timeline';
+import { Video39DakBetonRembesWaterproofing } from './videos/dak-beton-rembes/Video39DakBetonRembesWaterproofing';
+import { VIDEO39_TOTAL_FRAMES, VIDEO39_FPS } from './videos/dak-beton-rembes/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -120,6 +122,14 @@ export const Root: React.FC = () => (
       component={Video38LantaiGranitMeledakPopping}
       durationInFrames={VIDEO38_TOTAL_FRAMES}
       fps={VIDEO38_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video39DakBetonRembesWaterproofing"
+      component={Video39DakBetonRembesWaterproofing}
+      durationInFrames={VIDEO39_TOTAL_FRAMES}
+      fps={VIDEO39_FPS}
       width={1080}
       height={1920}
     />
