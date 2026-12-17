@@ -22,6 +22,8 @@ import { Video35JembatanKantileverSeimbang } from './videos/jembatan-kantilever/
 import { VIDEO35_TOTAL_FRAMES, VIDEO35_FPS } from './videos/jembatan-kantilever/timeline';
 import { Video36BendunganLengkungRaksasa } from './videos/bendungan-lengkung/Video36BendunganLengkungRaksasa';
 import { VIDEO36_TOTAL_FRAMES, VIDEO36_FPS } from './videos/bendungan-lengkung/timeline';
+import { Video38LantaiGranitMeledakPopping } from './videos/lantai-granit/Video38LantaiGranitMeledakPopping';
+import { VIDEO38_TOTAL_FRAMES, VIDEO38_FPS } from './videos/lantai-granit/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -110,6 +112,14 @@ export const Root: React.FC = () => (
       component={Video36BendunganLengkungRaksasa}
       durationInFrames={VIDEO36_TOTAL_FRAMES}
       fps={VIDEO36_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video38LantaiGranitMeledakPopping"
+      component={Video38LantaiGranitMeledakPopping}
+      durationInFrames={VIDEO38_TOTAL_FRAMES}
+      fps={VIDEO38_FPS}
       width={1080}
       height={1920}
     />
