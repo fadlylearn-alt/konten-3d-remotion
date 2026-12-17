@@ -26,6 +26,8 @@ import { Video38LantaiGranitMeledakPopping } from './videos/lantai-granit/Video3
 import { VIDEO38_TOTAL_FRAMES, VIDEO38_FPS } from './videos/lantai-granit/timeline';
 import { Video39DakBetonRembesWaterproofing } from './videos/dak-beton-rembes/Video39DakBetonRembesWaterproofing';
 import { VIDEO39_TOTAL_FRAMES, VIDEO39_FPS } from './videos/dak-beton-rembes/timeline';
+import { Video40LantaiKamarMandiMenggenang } from './videos/kamar-mandi-menggenang/Video40LantaiKamarMandiMenggenang';
+import { VIDEO40_TOTAL_FRAMES, VIDEO40_FPS } from './videos/kamar-mandi-menggenang/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -130,6 +132,14 @@ export const Root: React.FC = () => (
       component={Video39DakBetonRembesWaterproofing}
       durationInFrames={VIDEO39_TOTAL_FRAMES}
       fps={VIDEO39_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video40LantaiKamarMandiMenggenang"
+      component={Video40LantaiKamarMandiMenggenang}
+      durationInFrames={VIDEO40_TOTAL_FRAMES}
+      fps={VIDEO40_FPS}
       width={1080}
       height={1920}
     />
