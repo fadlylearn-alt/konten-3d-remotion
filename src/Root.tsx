@@ -28,6 +28,8 @@ import { Video39DakBetonRembesWaterproofing } from './videos/dak-beton-rembes/Vi
 import { VIDEO39_TOTAL_FRAMES, VIDEO39_FPS } from './videos/dak-beton-rembes/timeline';
 import { Video40LantaiKamarMandiMenggenang } from './videos/kamar-mandi-menggenang/Video40LantaiKamarMandiMenggenang';
 import { VIDEO40_TOTAL_FRAMES, VIDEO40_FPS } from './videos/kamar-mandi-menggenang/timeline';
+import { Video41RetakRambutVsRetakStruktur } from './videos/retak-dinding/Video41RetakRambutVsRetakStruktur';
+import { VIDEO41_TOTAL_FRAMES, VIDEO41_FPS } from './videos/retak-dinding/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -140,6 +142,14 @@ export const Root: React.FC = () => (
       component={Video40LantaiKamarMandiMenggenang}
       durationInFrames={VIDEO40_TOTAL_FRAMES}
       fps={VIDEO40_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video41RetakRambutVsRetakStruktur"
+      component={Video41RetakRambutVsRetakStruktur}
+      durationInFrames={VIDEO41_TOTAL_FRAMES}
+      fps={VIDEO41_FPS}
       width={1080}
       height={1920}
     />
