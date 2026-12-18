@@ -30,6 +30,8 @@ import { Video40LantaiKamarMandiMenggenang } from './videos/kamar-mandi-menggena
 import { VIDEO40_TOTAL_FRAMES, VIDEO40_FPS } from './videos/kamar-mandi-menggenang/timeline';
 import { Video41RetakRambutVsRetakStruktur } from './videos/retak-dinding/Video41RetakRambutVsRetakStruktur';
 import { VIDEO41_TOTAL_FRAMES, VIDEO41_FPS } from './videos/retak-dinding/timeline';
+import { Video42BahayaBorTembokAsalAsalan } from './videos/bor-tembok/Video42BahayaBorTembokAsalAsalan';
+import { VIDEO42_TOTAL_FRAMES, VIDEO42_FPS } from './videos/bor-tembok/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -150,6 +152,14 @@ export const Root: React.FC = () => (
       component={Video41RetakRambutVsRetakStruktur}
       durationInFrames={VIDEO41_TOTAL_FRAMES}
       fps={VIDEO41_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video42BahayaBorTembokAsalAsalan"
+      component={Video42BahayaBorTembokAsalAsalan}
+      durationInFrames={VIDEO42_TOTAL_FRAMES}
+      fps={VIDEO42_FPS}
       width={1080}
       height={1920}
     />
