@@ -34,6 +34,8 @@ import { Video42BahayaBorTembokAsalAsalan } from './videos/bor-tembok/Video42Bah
 import { VIDEO42_TOTAL_FRAMES, VIDEO42_FPS } from './videos/bor-tembok/timeline';
 import { Video43PakuCopotDiBataRinganHebel } from './videos/paku-hebel/Video43PakuCopotDiBataRinganHebel';
 import { VIDEO43_TOTAL_FRAMES, VIDEO43_FPS } from './videos/paku-hebel/timeline';
+import { Video44AturanSiku345PenggarisSiku } from './videos/aturan-siku/Video44AturanSiku345PenggarisSiku';
+import { VIDEO44_TOTAL_FRAMES, VIDEO44_FPS } from './videos/aturan-siku/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -170,6 +172,14 @@ export const Root: React.FC = () => (
       component={Video43PakuCopotDiBataRinganHebel}
       durationInFrames={VIDEO43_TOTAL_FRAMES}
       fps={VIDEO43_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video44AturanSiku345PenggarisSiku"
+      component={Video44AturanSiku345PenggarisSiku}
+      durationInFrames={VIDEO44_TOTAL_FRAMES}
+      fps={VIDEO44_FPS}
       width={1080}
       height={1920}
     />
