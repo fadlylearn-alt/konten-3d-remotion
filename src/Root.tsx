@@ -38,6 +38,8 @@ import { Video44AturanSiku345PenggarisSiku } from './videos/aturan-siku/Video44A
 import { VIDEO44_TOTAL_FRAMES, VIDEO44_FPS } from './videos/aturan-siku/timeline';
 import { Video45WaterpassLaser360PlafonKeramik } from './videos/waterpass-laser/Video45WaterpassLaser360PlafonKeramik';
 import { VIDEO45_TOTAL_FRAMES, VIDEO45_FPS } from './videos/waterpass-laser/timeline';
+import { Video46TekukanBegel135AntiGempa } from './videos/begel-135/Video46TekukanBegel135AntiGempa';
+import { VIDEO46_TOTAL_FRAMES, VIDEO46_FPS } from './videos/begel-135/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -190,6 +192,14 @@ export const Root: React.FC = () => (
       component={Video45WaterpassLaser360PlafonKeramik}
       durationInFrames={VIDEO45_TOTAL_FRAMES}
       fps={VIDEO45_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video46TekukanBegel135AntiGempa"
+      component={Video46TekukanBegel135AntiGempa}
+      durationInFrames={VIDEO46_TOTAL_FRAMES}
+      fps={VIDEO46_FPS}
       width={1080}
       height={1920}
     />

@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:08,390
+Saat bangun rumah, tukang sering menekuk ujung cincin besi begel cuma sembilan puluh derajat biar cepat—padahal kesalahan kecil ini bisa bikin kolom beton meledak saat gempa!
+
+2
+00:00:08,340 --> 00:00:13,502
+Kenapa standar bangunan tahan gempa mewajibkan tekukan seratus tiga puluh lima derajat masuk ke inti beton?
+
+3
+00:00:13,502 --> 00:00:17,502
+Begini bedanya kekuatan struktur kolom dalam empat langkah teknik sipil.
+
+4
+00:00:17,502 --> 00:00:24,352
+Pertama, saat gempa mengguncang, selimut beton tipis di sisi luar kolom adalah bagian pertama yang retak lalu rontok mengelupas.
+
+5
+00:00:24,352 --> 00:00:33,238
+Kedua, kalau ujung besi begel cuma ditekuk sembilan puluh derajat di pinggir, kaitnya kehilangan pegangan dan langsung terbuka lebar sehingga besi utama menekuk keluar dan bangunan ambruk.
+
+6
+00:00:33,238 --> 00:00:42,443
+Ketiga, dengan tekukan seratus tiga puluh lima derajat, kedua ujung kait besi tertanam jauh masuk ke dalam inti beton di tengah kolom sehingga tetap terkunci kuat walau selimut luarnya rontok.
+
+7
+00:00:42,443 --> 00:00:51,840
+Keempat, supaya semua cincin begel punya sudut seratus tiga puluh lima derajat yang rapi, cepat, dan tidak bikin tangan lecet, proyek modern memakai alat tekuk besi begel khusus.
+
+8
+00:00:51,840 --> 00:00:56,161
+Hasilnya, kolom rumah jauh lebih liat dan kuat menahan guncangan gempa.
+
+9
+00:00:56,161 --> 00:00:58,515
+Mau link alat tekuk besi begelnya?
+
+10
+00:00:58,515 --> 00:01:01,581
+Komen kata BEGEL atau cek link di bio nomor sembilan!
+
