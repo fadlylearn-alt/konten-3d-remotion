@@ -32,6 +32,8 @@ import { Video41RetakRambutVsRetakStruktur } from './videos/retak-dinding/Video4
 import { VIDEO41_TOTAL_FRAMES, VIDEO41_FPS } from './videos/retak-dinding/timeline';
 import { Video42BahayaBorTembokAsalAsalan } from './videos/bor-tembok/Video42BahayaBorTembokAsalAsalan';
 import { VIDEO42_TOTAL_FRAMES, VIDEO42_FPS } from './videos/bor-tembok/timeline';
+import { Video43PakuCopotDiBataRinganHebel } from './videos/paku-hebel/Video43PakuCopotDiBataRinganHebel';
+import { VIDEO43_TOTAL_FRAMES, VIDEO43_FPS } from './videos/paku-hebel/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -160,6 +162,14 @@ export const Root: React.FC = () => (
       component={Video42BahayaBorTembokAsalAsalan}
       durationInFrames={VIDEO42_TOTAL_FRAMES}
       fps={VIDEO42_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video43PakuCopotDiBataRinganHebel"
+      component={Video43PakuCopotDiBataRinganHebel}
+      durationInFrames={VIDEO43_TOTAL_FRAMES}
+      fps={VIDEO43_FPS}
       width={1080}
       height={1920}
     />
