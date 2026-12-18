@@ -36,6 +36,8 @@ import { Video43PakuCopotDiBataRinganHebel } from './videos/paku-hebel/Video43Pa
 import { VIDEO43_TOTAL_FRAMES, VIDEO43_FPS } from './videos/paku-hebel/timeline';
 import { Video44AturanSiku345PenggarisSiku } from './videos/aturan-siku/Video44AturanSiku345PenggarisSiku';
 import { VIDEO44_TOTAL_FRAMES, VIDEO44_FPS } from './videos/aturan-siku/timeline';
+import { Video45WaterpassLaser360PlafonKeramik } from './videos/waterpass-laser/Video45WaterpassLaser360PlafonKeramik';
+import { VIDEO45_TOTAL_FRAMES, VIDEO45_FPS } from './videos/waterpass-laser/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -180,6 +182,14 @@ export const Root: React.FC = () => (
       component={Video44AturanSiku345PenggarisSiku}
       durationInFrames={VIDEO44_TOTAL_FRAMES}
       fps={VIDEO44_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video45WaterpassLaser360PlafonKeramik"
+      component={Video45WaterpassLaser360PlafonKeramik}
+      durationInFrames={VIDEO45_TOTAL_FRAMES}
+      fps={VIDEO45_FPS}
       width={1080}
       height={1920}
     />
