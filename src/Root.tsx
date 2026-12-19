@@ -42,6 +42,8 @@ import { Video46TekukanBegel135AntiGempa } from './videos/begel-135/Video46Tekuk
 import { VIDEO46_TOTAL_FRAMES, VIDEO46_FPS } from './videos/begel-135/timeline';
 import { Video47BahayaTanamPipaDiKolomBeton } from './videos/pipa-kolom-beton/Video47BahayaTanamPipaDiKolomBeton';
 import { VIDEO47_TOTAL_FRAMES, VIDEO47_FPS } from './videos/pipa-kolom-beton/timeline';
+import { Video48TanggaRumahTerlaluCuram } from './videos/tangga-terlalu-curam/Video48TanggaRumahTerlaluCuram';
+import { VIDEO48_TOTAL_FRAMES, VIDEO48_FPS } from './videos/tangga-terlalu-curam/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -210,6 +212,14 @@ export const Root: React.FC = () => (
       component={Video47BahayaTanamPipaDiKolomBeton}
       durationInFrames={VIDEO47_TOTAL_FRAMES}
       fps={VIDEO47_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video48TanggaRumahTerlaluCuram"
+      component={Video48TanggaRumahTerlaluCuram}
+      durationInFrames={VIDEO48_TOTAL_FRAMES}
+      fps={VIDEO48_FPS}
       width={1080}
       height={1920}
     />
