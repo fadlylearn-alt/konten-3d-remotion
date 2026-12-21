@@ -46,6 +46,8 @@ import { Video48TanggaRumahTerlaluCuram } from './videos/tangga-terlalu-curam/Vi
 import { VIDEO48_TOTAL_FRAMES, VIDEO48_FPS } from './videos/tangga-terlalu-curam/timeline';
 import { Video49TambalAtapBocorPakaiSemen } from './videos/tambal-atap-lakban-butil/Video49TambalAtapBocorPakaiSemen';
 import { VIDEO49_TOTAL_FRAMES, VIDEO49_FPS } from './videos/tambal-atap-lakban-butil/timeline';
+import { Video50CorBetonEncerKuahSoto } from './videos/cor-beton-encer/Video50CorBetonEncerKuahSoto';
+import { VIDEO50_TOTAL_FRAMES, VIDEO50_FPS } from './videos/cor-beton-encer/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -230,6 +232,14 @@ export const Root: React.FC = () => (
       component={Video49TambalAtapBocorPakaiSemen}
       durationInFrames={VIDEO49_TOTAL_FRAMES}
       fps={VIDEO49_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video50CorBetonEncerKuahSoto"
+      component={Video50CorBetonEncerKuahSoto}
+      durationInFrames={VIDEO50_TOTAL_FRAMES}
+      fps={VIDEO50_FPS}
       width={1080}
       height={1920}
     />
