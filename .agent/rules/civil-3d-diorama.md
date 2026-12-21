@@ -23,6 +23,7 @@ Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-
   ```bash
   python scripts/generate_vo_cloud.py --episode <N>
   ```
+  - Default parameter stabil anti-dengung: `exaggeration=0.50`, `cfg_weight=0.50`, jeda antar kalimat `0.18s` (plus auto-trim ujung kalimat & fade-in `10ms` / fade-out `40ms` di cloud).
   - Skrip ini memicu workflow GitHub Actions **`Generate Custom VO`** (`Dzakiamriz22/Indonesian-TTS-Microservice` CPU-only + `faster-whisper` `base` `int8` `language="id"` `word_timestamps=True`), menunggu sampai selesai, lalu menjalankan `git pull origin main` sehingga `public/audio/video_<N>.mp3` dan `public/audio/video_<N>.srt` langsung siap di lokal.
   - Fallback darurat (hanya jika diminta eksplisit): `python scripts/generate_vo_cloud.py --episode <N> --fallback-edge`.
 

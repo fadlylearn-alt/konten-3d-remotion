@@ -179,8 +179,8 @@ def wait_for_run(triggered_after: datetime, existing_ids: set[int], poll_interva
 def main() -> int:
     parser = argparse.ArgumentParser(description="Trigger Custom VO generation on GitHub Actions Cloud.")
     parser.add_argument("--episode", required=True, help="Nomor episode (mis. 50)")
-    parser.add_argument("--exaggeration", default="0.70", help="Chatterbox exaggeration (default: 0.70)")
-    parser.add_argument("--cfg-weight", default="0.30", help="Chatterbox cfg_weight (default: 0.30)")
+    parser.add_argument("--exaggeration", default="0.50", help="Chatterbox exaggeration (default: 0.50)")
+    parser.add_argument("--cfg-weight", default="0.50", help="Chatterbox cfg_weight (default: 0.50)")
     parser.add_argument(
         "--fallback-edge",
         action="store_true",

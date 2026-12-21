@@ -8,14 +8,14 @@ on:
         required: true
         type: string
       exaggeration:
-        description: 'Chatterbox exaggeration (default 0.70)'
+        description: 'Chatterbox exaggeration (default 0.50)'
         required: false
-        default: '0.70'
+        default: '0.50'
         type: string
       cfg_weight:
-        description: 'Chatterbox cfg_weight (default 0.30)'
+        description: 'Chatterbox cfg_weight (default 0.50)'
         required: false
-        default: '0.30'
+        default: '0.50'
         type: string
 
 permissions:

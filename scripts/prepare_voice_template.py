@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 DEFAULT_OUTPUT = Path("assets/voices/voice_template.wav")
-SUPPORTED_EXTS = {".m4a", ".mp3", ".ogg", ".wav", ".aac", ".flac", ".opus", ".webm"}
+SUPPORTED_EXTS = {".m4a", ".mp3", ".ogg", ".wav", ".aac", ".flac", ".opus", ".webm", ".mp4", ".mov", ".mkv"}
 
 
 def require_binary(name: str) -> str:

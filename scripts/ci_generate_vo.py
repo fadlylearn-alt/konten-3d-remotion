@@ -73,6 +73,61 @@ def check_hf_auth_error(exc: Exception) -> None:
         ) from exc
 
 
+def clean_chunk_wav(
+    wav,
+    sr: int,
+    top_db: float = 30.0,
+    pad_ms: float = 35.0,
+    fade_in_ms: float = 10.0,
+    fade_out_ms: float = 40.0,
+):
+    """Trim leading/trailing silence/hallucination hum safely and apply micro fades."""
+    import numpy as np
+    import torch
+
+    raw_samples = wav.squeeze(0).detach().cpu().numpy().astype(np.float32, copy=True)
+    if raw_samples.size == 0:
+        return wav
+
+    start_idx = 0
+    end_idx = raw_samples.size
+    try:
+        import librosa
+
+        _, (s_idx, e_idx) = librosa.effects.trim(raw_samples, top_db=top_db, frame_length=1024, hop_length=256)
+        if e_idx > s_idx:
+            start_idx, end_idx = int(s_idx), int(e_idx)
+    except Exception:
+        # Energy-based fallback if librosa is unavailable
+        peak = float(np.max(np.abs(raw_samples)))
+        if peak > 0.0:
+            thresh = peak * (10.0 ** (-top_db / 20.0))
+            active = np.flatnonzero(np.abs(raw_samples) >= thresh)
+            if active.size > 0:
+                start_idx, end_idx = int(active[0]), int(active[-1]) + 1
+
+    # Add small safety padding so initial/final consonants are never clipped
+    pad_samples = int(sr * (pad_ms / 1000.0))
+    start_idx = max(0, start_idx - pad_samples)
+    end_idx = min(raw_samples.size, end_idx + pad_samples)
+    trimmed = raw_samples[start_idx:end_idx].copy()
+    if trimmed.size == 0:
+        trimmed = raw_samples.copy()
+
+    # Apply short fade-in (10 ms) and smooth fade-out (40 ms) to remove clicks/buzz tails
+    fi = min(int(sr * (fade_in_ms / 1000.0)), trimmed.size // 2)
+    if fi > 1:
+        trimmed[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)
+
+    fo = min(int(sr * (fade_out_ms / 1000.0)), trimmed.size // 2)
+    if fo > 1:
+        # Smooth raised-cosine fade-out for natural decay
+        t = np.linspace(0.0, np.pi, fo, dtype=np.float32)
+        trimmed[-fo:] *= 0.5 * (1.0 + np.cos(t))
+
+    return torch.from_numpy(trimmed).unsqueeze(0).to(torch.float32)
+
+
 def synthesize_wav(
     tts_repo_dir: Path,
     text: str,
@@ -144,6 +199,11 @@ def synthesize_wav(
                 wav = wav.unsqueeze(0)
             elif wav.shape[0] > 1:
                 wav = wav.mean(dim=0, keepdim=True)
+
+            raw_dur = wav.shape[1] / float(sr)
+            wav = clean_chunk_wav(wav, sr=sr, top_db=30.0, pad_ms=35.0, fade_in_ms=10.0, fade_out_ms=40.0)
+            clean_dur = wav.shape[1] / float(sr)
+            print(f"[TTS]   -> trimmed chunk {idx}: {raw_dur:.2f}s -> {clean_dur:.2f}s (fade 10ms/40ms)")
 
             chunks.append(wav)
             if idx < len(sentences) and silence_sec > 0:
@@ -306,8 +366,8 @@ def main() -> int:
     )
     parser.add_argument("--out-mp3", required=True, help="Path output MP3")
     parser.add_argument("--out-srt", required=True, help="Path output SRT")
-    parser.add_argument("--exaggeration", type=float, default=0.70, help="Chatterbox exaggeration (default: 0.70)")
-    parser.add_argument("--cfg-weight", type=float, default=0.30, help="Chatterbox cfg_weight (default: 0.30)")
+    parser.add_argument("--exaggeration", type=float, default=0.50, help="Chatterbox exaggeration (default: 0.50)")
+    parser.add_argument("--cfg-weight", type=float, default=0.50, help="Chatterbox cfg_weight (default: 0.50)")
     parser.add_argument(
         "--tts-repo-dir",
         default="/tmp/indonesian-tts",
@@ -316,8 +376,8 @@ def main() -> int:
     parser.add_argument(
         "--silence-sec",
         type=float,
-        default=0.40,
-        help="Jeda hening antar kalimat dalam detik (default: 0.40)",
+        default=0.18,
+        help="Jeda hening antar kalimat dalam detik (default: 0.18)",
     )
     args = parser.parse_args()
 
