@@ -30,8 +30,8 @@ Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-
 ## 3. Urutan Wajib Produksi Setiap Episode
 1. Simpan naskah episode ke `scripts/naskah/video_<N>.txt`.
 2. Jalankan `python scripts/generate_vo_cloud.py --episode <N>` untuk membuat & menarik audio VO custom + SRT presisi dari GitHub Actions Cloud.
-3. Baca `public/audio/video_<N>.srt` dan cek durasi eksak via `ffprobe` (`public/audio/video_<N>.mp3`).
-4. Bangun komponen Remotion 3D + data subtitle karaoke (berdasarkan SRT/durasi baru), daftarkan composition di `src/Root.tsx`, lalu jalankan pengecekan tipe: `npx tsc --noEmit`.
+3. Audit & rapikan `public/audio/video_<N>.srt` hasil Whisper terhadap naskah TANPA mengubah timestamp, lalu cek durasi eksak via `ffprobe` (`public/audio/video_<N>.mp3`).
+4. Bangun komponen Remotion 3D V2 + data subtitle karaoke (berdasarkan SRT/durasi baru, spasi `columnGap: 16`, `rowGap: 8`, tanpa kotak hitam), daftarkan composition di `src/Root.tsx`, lalu jalankan pengecekan tipe: `npx tsc --noEmit`.
 5. `git commit` dan `git push` seluruh perubahan ke `main`.
 6. Picu workflow GitHub Actions **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug>`).
 7. Setelah render selesai, unduh dan simpan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project` atau resolve via Windows Known Folder `MyDocuments`). Jangan tinggalkan file sementara di folder tersebut.
