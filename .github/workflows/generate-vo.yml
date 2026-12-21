@@ -1,0 +1,139 @@
+name: Generate Custom VO
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_number:
+        description: 'Episode number (e.g. "50")'
+        required: true
+        type: string
+      exaggeration:
+        description: 'Chatterbox exaggeration (default 0.70)'
+        required: false
+        default: '0.70'
+        type: string
+      cfg_weight:
+        description: 'Chatterbox cfg_weight (default 0.30)'
+        required: false
+        default: '0.30'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EPISODE_NUMBER: ${{ github.event.inputs.episode_number }}
+      EXAGGERATION: ${{ github.event.inputs.exaggeration }}
+      CFG_WEIGHT: ${{ github.event.inputs.cfg_weight }}
+      TTS_REPO_DIR: /tmp/indonesian-tts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Validate episode script and master voice template
+        run: |
+          if [ -z "$EPISODE_NUMBER" ]; then
+            echo "::error::episode_number wajib diisi."
+            exit 1
+          fi
+          TEXT_FILE="scripts/naskah/video_${EPISODE_NUMBER}.txt"
+          REF_AUDIO="assets/voices/voice_template.wav"
+          if [ ! -s "$TEXT_FILE" ]; then
+            echo "::error::File naskah tidak ditemukan atau kosong: $TEXT_FILE"
+            exit 1
+          fi
+          if [ ! -s "$REF_AUDIO" ]; then
+            echo "::error::Master suara tidak ditemukan atau kosong: $REF_AUDIO. Konversi rekaman HP dengan scripts/prepare_voice_template.py lalu commit & push."
+            exit 1
+          fi
+          echo "Validated: $TEXT_FILE and $REF_AUDIO"
+
+      - name: Setup Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install OS audio dependencies (ffmpeg, libsndfile1)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libsndfile1
+
+      - name: Clone Indonesian-TTS-Microservice
+        run: |
+          rm -rf "$TTS_REPO_DIR"
+          git clone --depth 1 https://github.com/Dzakiamriz22/Indonesian-TTS-Microservice.git "$TTS_REPO_DIR"
+          mkdir -p "$TTS_REPO_DIR/models" ~/.cache/huggingface ~/.cache/torch
+
+      - name: Cache pip wheels
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-indonesian-tts-py310-${{ hashFiles('.github/workflows/generate-vo.yml') }}
+          restore-keys: |
+            pip-indonesian-tts-py310-
+
+      - name: Cache AI model weights (anonymous Hugging Face + Torch + repo models)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+            /tmp/indonesian-tts/models
+          key: models-chatterbox-id-whisper-base-v1
+          restore-keys: |
+            models-chatterbox-id-
+
+      - name: Install PyTorch CPU-only, TTS dependencies, and faster-whisper
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r "$TTS_REPO_DIR/requirements.txt"
+          pip install faster-whisper "numpy==1.26.0"
+          python -c "import torch, torchaudio, faster_whisper; print('torch:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'torchaudio:', torchaudio.__version__)"
+
+      - name: Generate Custom VO MP3 and SRT
+        env:
+          HF_TOKEN: ''
+          HUGGING_FACE_HUB_TOKEN: ''
+          HUGGINGFACE_HUB_TOKEN: ''
+        run: |
+          python scripts/ci_generate_vo.py \
+            --episode "$EPISODE_NUMBER" \
+            --text-file "scripts/naskah/video_${EPISODE_NUMBER}.txt" \
+            --ref-audio "assets/voices/voice_template.wav" \
+            --out-mp3 "public/audio/video_${EPISODE_NUMBER}.mp3" \
+            --out-srt "public/audio/video_${EPISODE_NUMBER}.srt" \
+            --exaggeration "$EXAGGERATION" \
+            --cfg-weight "$CFG_WEIGHT" \
+            --tts-repo-dir "$TTS_REPO_DIR"
+
+      - name: Upload VO artifact (MP3 + SRT)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo-video-${{ github.event.inputs.episode_number }}
+          path: |
+            public/audio/video_${{ github.event.inputs.episode_number }}.mp3
+            public/audio/video_${{ github.event.inputs.episode_number }}.srt
+          retention-days: 14
+
+      - name: Commit and push generated audio back to main
+        run: |
+          MP3_FILE="public/audio/video_${EPISODE_NUMBER}.mp3"
+          SRT_FILE="public/audio/video_${EPISODE_NUMBER}.srt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$MP3_FILE" "$SRT_FILE"
+          if git diff --cached --quiet; then
+            echo "No changes to audio/srt files; skipping commit."
+            exit 0
+          fi
+          git commit -m "audio: generate custom VO video ${EPISODE_NUMBER} [skip ci]"
+          git pull --rebase origin main
+          git push origin main
