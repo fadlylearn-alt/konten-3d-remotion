@@ -1,0 +1,171 @@
+name: Render Longform 16x9 Matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_slug:
+        description: 'Longform episode slug (e.g. "long01")'
+        required: true
+        type: string
+      compositions_json:
+        description: 'JSON array of chapter Composition IDs in order (e.g. ["Long01Ch01","Long01Ch02"])'
+        required: true
+        type: string
+      output_name:
+        description: 'Output base filename without extension (e.g. "long01-5-kesalahan-fatal-bangun-rumah")'
+        required: true
+        type: string
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix_json: ${{ steps.build-matrix.outputs.matrix_json }}
+      chapter_count: ${{ steps.build-matrix.outputs.chapter_count }}
+    steps:
+      - name: Validate inputs and build indexed matrix
+        id: build-matrix
+        env:
+          EPISODE_SLUG: ${{ github.event.inputs.episode_slug }}
+          COMPOSITIONS_JSON: ${{ github.event.inputs.compositions_json }}
+          OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+
+          slug = os.environ["EPISODE_SLUG"].strip()
+          out_name = os.environ["OUTPUT_NAME"].strip()
+          comps_raw = os.environ["COMPOSITIONS_JSON"].strip()
+
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+              raise SystemExit(f"Invalid episode_slug: {slug!r}")
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", out_name):
+              raise SystemExit(f"Invalid output_name: {out_name!r}")
+
+          comps = json.loads(comps_raw)
+          if not isinstance(comps, list) or not comps or not all(isinstance(c, str) and c.strip() for c in comps):
+              raise SystemExit("compositions_json harus berupa JSON array non-kosong berisi string Composition ID.")
+
+          matrix = [
+              {"index": f"{i:02d}", "comp_id": c.strip()}
+              for i, c in enumerate(comps, start=1)
+          ]
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          with open(gh_out, "a", encoding="utf-8") as f:
+              f.write(f"matrix_json={json.dumps(matrix)}\n")
+              f.write(f"chapter_count={len(matrix)}\n")
+          print("Matrix:", json.dumps(matrix, indent=2))
+          PY
+
+  render-chapters:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: true
+      matrix:
+        chapter: ${{ fromJson(needs.prepare.outputs.matrix_json) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-longform-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-chromium-longform-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-chromium-longform-${{ runner.os }}-
+
+      - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Install Linux, ffmpeg, and software WebGL libraries
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render chapter MP4 (1920x1080 Software WebGL)
+        env:
+          COMP_ID: ${{ matrix.chapter.comp_id }}
+          PART_INDEX: ${{ matrix.chapter.index }}
+        run: |
+          mkdir -p out
+          OUT_FILE="out/part_${PART_INDEX}.mp4"
+          npx remotion render "$COMP_ID" "$OUT_FILE" --codec=h264 --gl=swangle --concurrency=2 || npx remotion render "$COMP_ID" "$OUT_FILE" --codec=h264 --gl=swiftshader --concurrency=2
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 "$OUT_FILE"
+
+      - name: Upload chapter MP4 part
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ github.event.inputs.episode_slug }}-${{ matrix.chapter.index }}
+          path: out/part_${{ matrix.chapter.index }}.mp4
+          retention-days: 1
+
+  merge-final:
+    needs: render-chapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Download all rendered chapter parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ github.event.inputs.episode_slug }}-*
+          path: parts
+          merge-multiple: true
+
+      - name: Merge MP4, offset-merge SRT, and generate YouTube chapters.txt
+        env:
+          EPISODE_SLUG: ${{ github.event.inputs.episode_slug }}
+          OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+        run: |
+          ls -lh parts
+          python3 scripts/ci_merge_longform.py \
+            --episode "$EPISODE_SLUG" \
+            --output-name "$OUTPUT_NAME" \
+            --parts-dir parts \
+            --out-dir final
+          ls -lh final
+
+      - name: Upload final 16:9 delivery bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.output_name }}
+          path: |
+            final/${{ github.event.inputs.output_name }}.mp4
+            final/${{ github.event.inputs.output_name }}.srt
+            final/${{ github.event.inputs.output_name }}-chapters.txt
+          retention-days: 7
