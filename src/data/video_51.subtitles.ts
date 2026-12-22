@@ -19,716 +19,784 @@ export interface SrtCue {
 }
 
 export const AUDIO_SRC = 'audio/video_51.mp3';
-export const SRT_END_SEC = 36.32;
-export const AUDIO_DURATION_SEC = 36.529;
-export const VIDEO51_DURATION_FRAMES = 1111;
+export const SRT_END_SEC = 36.17;
+export const AUDIO_DURATION_SEC = 36.409;
+export const VIDEO51_DURATION_FRAMES = 1108;
 
 export const SRT_CUES: SrtCue[] = [
   {
     "startSec": 0,
-    "endSec": 2.2800000000000002,
-    "text": "Naruh besi fondasi langsung nempel tanah becek?"
+    "endSec": 1.08,
+    "text": "Naruh besi fondasi"
   },
   {
-    "startSec": 2.94,
-    "endSec": 4.02,
+    "startSec": 1.08,
+    "endSec": 2.82,
+    "text": "langsung nempel tanah becek?"
+  },
+  {
+    "startSec": 3.06,
+    "endSec": 4.1,
     "text": "Itu bukan bangun rumah,"
   },
   {
-    "startSec": 4.42,
-    "endSec": 6.04,
-    "text": "tapi sedekah besi buat karat!"
+    "startSec": 5,
+    "endSec": 6.14,
+    "text": "tapi sedekah besi"
   },
   {
-    "startSec": 6.38,
-    "endSec": 7.26,
+    "startSec": 6.14,
+    "endSec": 6.9,
+    "text": "buat karat!"
+  },
+  {
+    "startSec": 7.12,
+    "endSec": 8.08,
     "text": "Tukangnya pasti bilang:"
   },
   {
-    "startSec": 7.62,
-    "endSec": 9.06,
-    "text": "tenang bos, ketutup beton aman!"
+    "startSec": 8.72,
+    "endSec": 9.72,
+    "text": "tenang bos,"
   },
   {
-    "startSec": 9.52,
-    "endSec": 9.96,
-    "text": "Padahal,"
+    "startSec": 10.12,
+    "endSec": 11.32,
+    "text": "ketutup beton aman!"
   },
   {
-    "startSec": 10.38,
-    "endSec": 13.84,
-    "text": "air tanah langsung meresap masuk ke besi yang telanjang di dasar galian."
+    "startSec": 11.8,
+    "endSec": 13.16,
+    "text": "Padahal, air tanah"
   },
   {
-    "startSec": 14.58,
-    "endSec": 15.78,
+    "startSec": 13.16,
+    "endSec": 14.24,
+    "text": "langsung meresap masuk"
+  },
+  {
+    "startSec": 14.24,
+    "endSec": 14.8,
+    "text": "ke besi yang"
+  },
+  {
+    "startSec": 14.8,
+    "endSec": 16.28,
+    "text": "telanjang di dasar galian."
+  },
+  {
+    "startSec": 16.46,
+    "endSec": 17.6,
     "text": "Begitu besi berkarat,"
   },
   {
-    "startSec": 16.3,
-    "endSec": 17.9,
-    "text": "volumenya melar 4× lipat,"
+    "startSec": 17.9,
+    "endSec": 18.84,
+    "text": "volumenya melar 4×"
   },
   {
-    "startSec": 18.46,
-    "endSec": 20.84,
-    "text": "mendorong beton dari dalam sampai pecah!"
+    "startSec": 18.84,
+    "endSec": 19.42,
+    "text": "lipat,"
   },
   {
-    "startSec": 22.18,
-    "endSec": 27.46,
-    "text": "Standar sipil wajib kasih lantai kerja 5 cm, lalu ganjal pakai tahu beton biar"
+    "startSec": 19.7,
+    "endSec": 20.62,
+    "text": "mendorong beton dari"
   },
   {
-    "startSec": 27.46,
-    "endSec": 28.78,
-    "text": "besi terbungkus rapat."
+    "startSec": 20.62,
+    "endSec": 22.16,
+    "text": "dalam sampai pecah!"
   },
   {
-    "startSec": 30.18,
-    "endSec": 33.84,
-    "text": "Fondasi rumahmu dulu pakai tahu beton, atau langsung cium tanah?"
+    "startSec": 22.48,
+    "endSec": 23.24,
+    "text": "Standar sipil,"
   },
   {
-    "startSec": 34.12,
-    "endSec": 36.32,
-    "text": "Komen di bawah, dan follow biar nggak boncos!"
+    "startSec": 23.54,
+    "endSec": 24.3,
+    "text": "wajib kasih lantai"
+  },
+  {
+    "startSec": 24.3,
+    "endSec": 25.36,
+    "text": "kerja 5 cm,"
+  },
+  {
+    "startSec": 25.86,
+    "endSec": 26.74,
+    "text": "lalu ganjal pakai"
+  },
+  {
+    "startSec": 26.74,
+    "endSec": 27.38,
+    "text": "tahu beton,"
+  },
+  {
+    "startSec": 27.72,
+    "endSec": 29.06,
+    "text": "biar besi terbungkus rapat."
+  },
+  {
+    "startSec": 29.06,
+    "endSec": 30.08,
+    "text": "Fondasi rumahmu dulu"
+  },
+  {
+    "startSec": 30.08,
+    "endSec": 31.02,
+    "text": "pakai tahu beton,"
+  },
+  {
+    "startSec": 31.02,
+    "endSec": 32.68,
+    "text": "atau langsung cium tanah?"
+  },
+  {
+    "startSec": 33.31,
+    "endSec": 34.29,
+    "text": "Komen di bawah,"
+  },
+  {
+    "startSec": 34.29,
+    "endSec": 35.57,
+    "text": "dan follow biar"
+  },
+  {
+    "startSec": 35.57,
+    "endSec": 36.17,
+    "text": "nggak boncos!"
   }
 ];
 
 export const SUBTITLES: CaptionChunk[] = [
   {
     "startSec": 0,
-    "endSec": 0.89,
+    "endSec": 1.08,
     "text": "Naruh besi fondasi",
     "tokens": [
       {
         "text": "NARUH",
         "startSec": 0,
-        "endSec": 0.278
+        "endSec": 0.338
       },
       {
         "text": "BESI",
-        "startSec": 0.278,
-        "endSec": 0.501
+        "startSec": 0.338,
+        "endSec": 0.608
       },
       {
         "text": "FONDASI",
-        "startSec": 0.501,
-        "endSec": 0.89
+        "startSec": 0.608,
+        "endSec": 1.08
       }
     ]
   },
   {
-    "startSec": 0.89,
-    "endSec": 2.28,
+    "startSec": 1.08,
+    "endSec": 2.82,
     "text": "langsung nempel tanah becek?",
     "tokens": [
       {
         "text": "LANGSUNG",
-        "startSec": 0.89,
-        "endSec": 1.335
+        "startSec": 1.08,
+        "endSec": 1.637
       },
       {
         "text": "NEMPEL",
-        "startSec": 1.335,
-        "endSec": 1.669
+        "startSec": 1.637,
+        "endSec": 2.055
       },
       {
         "text": "TANAH",
-        "startSec": 1.669,
-        "endSec": 1.947
+        "startSec": 2.055,
+        "endSec": 2.403
       },
       {
         "text": "BECEK?",
-        "startSec": 1.947,
-        "endSec": 2.28
+        "startSec": 2.403,
+        "endSec": 2.82
       }
     ]
   },
   {
-    "startSec": 2.94,
-    "endSec": 4.02,
+    "startSec": 3.06,
+    "endSec": 4.1,
     "text": "Itu bukan bangun rumah,",
     "tokens": [
       {
         "text": "ITU",
-        "startSec": 2.94,
-        "endSec": 3.102
+        "startSec": 3.06,
+        "endSec": 3.216
       },
       {
         "text": "BUKAN",
-        "startSec": 3.102,
-        "endSec": 3.372
+        "startSec": 3.216,
+        "endSec": 3.476
       },
       {
         "text": "BANGUN",
-        "startSec": 3.372,
-        "endSec": 3.696
+        "startSec": 3.476,
+        "endSec": 3.788
       },
       {
         "text": "RUMAH,",
-        "startSec": 3.696,
-        "endSec": 4.02
+        "startSec": 3.788,
+        "endSec": 4.1
       }
     ]
   },
   {
-    "startSec": 4.42,
-    "endSec": 5.392,
+    "startSec": 5,
+    "endSec": 6.14,
     "text": "tapi sedekah besi",
     "tokens": [
       {
         "text": "TAPI",
-        "startSec": 4.42,
-        "endSec": 4.679
+        "startSec": 5,
+        "endSec": 5.304
       },
       {
         "text": "SEDEKAH",
-        "startSec": 4.679,
-        "endSec": 5.133
+        "startSec": 5.304,
+        "endSec": 5.836
       },
       {
         "text": "BESI",
-        "startSec": 5.133,
-        "endSec": 5.392
+        "startSec": 5.836,
+        "endSec": 6.14
       }
     ]
   },
   {
-    "startSec": 5.392,
-    "endSec": 6.04,
+    "startSec": 6.14,
+    "endSec": 6.9,
     "text": "buat karat!",
     "tokens": [
       {
         "text": "BUAT",
-        "startSec": 5.392,
-        "endSec": 5.651
+        "startSec": 6.14,
+        "endSec": 6.444
       },
       {
         "text": "KARAT!",
-        "startSec": 5.651,
-        "endSec": 6.04
+        "startSec": 6.444,
+        "endSec": 6.9
       }
     ]
   },
   {
-    "startSec": 6.38,
-    "endSec": 7.26,
+    "startSec": 7.12,
+    "endSec": 8.08,
     "text": "Tukangnya pasti bilang:",
     "tokens": [
       {
         "text": "TUKANGNYA",
-        "startSec": 6.38,
-        "endSec": 6.757
+        "startSec": 7.12,
+        "endSec": 7.531
       },
       {
         "text": "PASTI",
-        "startSec": 6.757,
-        "endSec": 6.967
+        "startSec": 7.531,
+        "endSec": 7.76
       },
       {
         "text": "BILANG:",
-        "startSec": 6.967,
-        "endSec": 7.26
+        "startSec": 7.76,
+        "endSec": 8.08
       }
     ]
   },
   {
-    "startSec": 7.62,
-    "endSec": 8.153,
+    "startSec": 8.72,
+    "endSec": 9.72,
     "text": "tenang bos,",
     "tokens": [
       {
         "text": "TENANG",
-        "startSec": 7.62,
-        "endSec": 7.94
+        "startSec": 8.72,
+        "endSec": 9.32
       },
       {
         "text": "BOS,",
-        "startSec": 7.94,
-        "endSec": 8.153
+        "startSec": 9.32,
+        "endSec": 9.72
       }
     ]
   },
   {
-    "startSec": 8.153,
-    "endSec": 9.06,
+    "startSec": 10.12,
+    "endSec": 11.32,
     "text": "ketutup beton aman!",
     "tokens": [
       {
         "text": "KETUTUP",
-        "startSec": 8.153,
-        "endSec": 8.526
+        "startSec": 10.12,
+        "endSec": 10.614
       },
       {
         "text": "BETON",
-        "startSec": 8.526,
-        "endSec": 8.793
+        "startSec": 10.614,
+        "endSec": 10.967
       },
       {
         "text": "AMAN!",
-        "startSec": 8.793,
-        "endSec": 9.06
+        "startSec": 10.967,
+        "endSec": 11.32
       }
     ]
   },
   {
-    "startSec": 9.52,
-    "endSec": 9.96,
-    "text": "Padahal,",
+    "startSec": 11.8,
+    "endSec": 13.16,
+    "text": "Padahal, air tanah",
     "tokens": [
       {
         "text": "PADAHAL,",
-        "startSec": 9.52,
-        "endSec": 9.96
-      }
-    ]
-  },
-  {
-    "startSec": 10.38,
-    "endSec": 10.834,
-    "text": "air tanah",
-    "tokens": [
+        "startSec": 11.8,
+        "endSec": 12.48
+      },
       {
         "text": "AIR",
-        "startSec": 10.38,
-        "endSec": 10.55
+        "startSec": 12.48,
+        "endSec": 12.735
       },
       {
         "text": "TANAH",
-        "startSec": 10.55,
-        "endSec": 10.834
+        "startSec": 12.735,
+        "endSec": 13.16
       }
     ]
   },
   {
-    "startSec": 10.834,
-    "endSec": 11.968,
+    "startSec": 13.16,
+    "endSec": 14.24,
     "text": "langsung meresap masuk",
     "tokens": [
       {
         "text": "LANGSUNG",
-        "startSec": 10.834,
-        "endSec": 11.288
+        "startSec": 13.16,
+        "endSec": 13.592
       },
       {
         "text": "MERESAP",
-        "startSec": 11.288,
-        "endSec": 11.685
+        "startSec": 13.592,
+        "endSec": 13.97
       },
       {
         "text": "MASUK",
-        "startSec": 11.685,
-        "endSec": 11.968
+        "startSec": 13.97,
+        "endSec": 14.24
       }
     ]
   },
   {
-    "startSec": 11.968,
-    "endSec": 12.308,
-    "text": "ke besi",
+    "startSec": 14.24,
+    "endSec": 14.8,
+    "text": "ke besi yang",
     "tokens": [
       {
         "text": "KE",
-        "startSec": 11.968,
-        "endSec": 12.081
+        "startSec": 14.24,
+        "endSec": 14.352
       },
       {
         "text": "BESI",
-        "startSec": 12.081,
-        "endSec": 12.308
-      }
-    ]
-  },
-  {
-    "startSec": 12.308,
-    "endSec": 13.045,
-    "text": "yang telanjang",
-    "tokens": [
-      {
-        "text": "YANG",
-        "startSec": 12.308,
-        "endSec": 12.535
+        "startSec": 14.352,
+        "endSec": 14.576
       },
       {
-        "text": "TELANJANG",
-        "startSec": 12.535,
-        "endSec": 13.045
+        "text": "YANG",
+        "startSec": 14.576,
+        "endSec": 14.8
       }
     ]
   },
   {
-    "startSec": 13.045,
-    "endSec": 13.84,
-    "text": "di dasar galian.",
+    "startSec": 14.8,
+    "endSec": 16.28,
+    "text": "telanjang di dasar galian.",
     "tokens": [
       {
+        "text": "TELANJANG",
+        "startSec": 14.8,
+        "endSec": 15.379
+      },
+      {
         "text": "DI",
-        "startSec": 13.045,
-        "endSec": 13.159
+        "startSec": 15.379,
+        "endSec": 15.508
       },
       {
         "text": "DASAR",
-        "startSec": 13.159,
-        "endSec": 13.443
+        "startSec": 15.508,
+        "endSec": 15.83
       },
       {
         "text": "GALIAN.",
-        "startSec": 13.443,
-        "endSec": 13.84
+        "startSec": 15.83,
+        "endSec": 16.28
       }
     ]
   },
   {
-    "startSec": 14.58,
-    "endSec": 15.78,
+    "startSec": 16.46,
+    "endSec": 17.6,
     "text": "Begitu besi berkarat,",
     "tokens": [
       {
         "text": "BEGITU",
-        "startSec": 14.58,
-        "endSec": 14.959
+        "startSec": 16.46,
+        "endSec": 16.82
       },
       {
         "text": "BESI",
-        "startSec": 14.959,
-        "endSec": 15.212
+        "startSec": 16.82,
+        "endSec": 17.06
       },
       {
         "text": "BERKARAT,",
-        "startSec": 15.212,
-        "endSec": 15.78
+        "startSec": 17.06,
+        "endSec": 17.6
       }
     ]
   },
   {
-    "startSec": 16.3,
-    "endSec": 17.9,
-    "text": "volumenya melar 4× lipat,",
+    "startSec": 17.9,
+    "endSec": 18.84,
+    "text": "volumenya melar 4×",
     "tokens": [
       {
         "text": "VOLUMENYA",
-        "startSec": 16.3,
-        "endSec": 16.955
+        "startSec": 17.9,
+        "endSec": 18.429
       },
       {
         "text": "MELAR",
-        "startSec": 16.955,
-        "endSec": 17.319
+        "startSec": 18.429,
+        "endSec": 18.723
       },
       {
         "text": "4×",
-        "startSec": 17.319,
-        "endSec": 17.464
-      },
-      {
-        "text": "LIPAT,",
-        "startSec": 17.464,
-        "endSec": 17.9
+        "startSec": 18.723,
+        "endSec": 18.84
       }
     ]
   },
   {
-    "startSec": 18.46,
-    "endSec": 19.412,
-    "text": "mendorong beton",
+    "startSec": 18.84,
+    "endSec": 19.42,
+    "text": "lipat,",
+    "tokens": [
+      {
+        "text": "LIPAT,",
+        "startSec": 18.84,
+        "endSec": 19.42
+      }
+    ]
+  },
+  {
+    "startSec": 19.7,
+    "endSec": 20.62,
+    "text": "mendorong beton dari",
     "tokens": [
       {
         "text": "MENDORONG",
-        "startSec": 18.46,
-        "endSec": 19.072
+        "startSec": 19.7,
+        "endSec": 20.16
       },
       {
         "text": "BETON",
-        "startSec": 19.072,
-        "endSec": 19.412
+        "startSec": 20.16,
+        "endSec": 20.416
+      },
+      {
+        "text": "DARI",
+        "startSec": 20.416,
+        "endSec": 20.62
       }
     ]
   },
   {
-    "startSec": 19.412,
-    "endSec": 20.84,
-    "text": "dari dalam sampai pecah!",
+    "startSec": 20.62,
+    "endSec": 22.16,
+    "text": "dalam sampai pecah!",
     "tokens": [
       {
-        "text": "DARI",
-        "startSec": 19.412,
-        "endSec": 19.684
-      },
-      {
         "text": "DALAM",
-        "startSec": 19.684,
-        "endSec": 20.024
+        "startSec": 20.62,
+        "endSec": 21.073
       },
       {
         "text": "SAMPAI",
-        "startSec": 20.024,
-        "endSec": 20.432
+        "startSec": 21.073,
+        "endSec": 21.617
       },
       {
         "text": "PECAH!",
-        "startSec": 20.432,
-        "endSec": 20.84
+        "startSec": 21.617,
+        "endSec": 22.16
       }
     ]
   },
   {
-    "startSec": 22.18,
-    "endSec": 23.155,
-    "text": "Standar sipil",
+    "startSec": 22.48,
+    "endSec": 23.24,
+    "text": "Standar sipil,",
     "tokens": [
       {
         "text": "STANDAR",
-        "startSec": 22.18,
-        "endSec": 22.749
+        "startSec": 22.48,
+        "endSec": 22.889
       },
       {
-        "text": "SIPIL",
-        "startSec": 22.749,
-        "endSec": 23.155
+        "text": "SIPIL,",
+        "startSec": 22.889,
+        "endSec": 23.24
       }
     ]
   },
   {
-    "startSec": 23.155,
-    "endSec": 24.861,
-    "text": "wajib kasih lantai kerja",
+    "startSec": 23.54,
+    "endSec": 24.3,
+    "text": "wajib kasih lantai",
     "tokens": [
       {
         "text": "WAJIB",
-        "startSec": 23.155,
-        "endSec": 23.561
+        "startSec": 23.54,
+        "endSec": 23.777
       },
       {
         "text": "KASIH",
-        "startSec": 23.561,
-        "endSec": 23.967
+        "startSec": 23.777,
+        "endSec": 24.015
       },
       {
         "text": "LANTAI",
-        "startSec": 23.967,
-        "endSec": 24.454
-      },
-      {
-        "text": "KERJA",
-        "startSec": 24.454,
-        "endSec": 24.861
+        "startSec": 24.015,
+        "endSec": 24.3
       }
     ]
   },
   {
-    "startSec": 24.861,
-    "endSec": 25.186,
-    "text": "5 cm,",
+    "startSec": 24.3,
+    "endSec": 25.36,
+    "text": "kerja 5 cm,",
     "tokens": [
       {
+        "text": "KERJA",
+        "startSec": 24.3,
+        "endSec": 24.889
+      },
+      {
         "text": "5",
-        "startSec": 24.861,
-        "endSec": 24.942
+        "startSec": 24.889,
+        "endSec": 25.007
       },
       {
         "text": "cm,",
-        "startSec": 24.942,
-        "endSec": 25.186
+        "startSec": 25.007,
+        "endSec": 25.36
       }
     ]
   },
   {
-    "startSec": 25.186,
-    "endSec": 25.998,
-    "text": "lalu ganjal",
+    "startSec": 25.86,
+    "endSec": 26.74,
+    "text": "lalu ganjal pakai",
     "tokens": [
       {
         "text": "LALU",
-        "startSec": 25.186,
-        "endSec": 25.511
+        "startSec": 25.86,
+        "endSec": 26.095
       },
       {
         "text": "GANJAL",
-        "startSec": 25.511,
-        "endSec": 25.998
-      }
-    ]
-  },
-  {
-    "startSec": 25.998,
-    "endSec": 27.46,
-    "text": "pakai tahu beton biar",
-    "tokens": [
-      {
-        "text": "PAKAI",
-        "startSec": 25.998,
-        "endSec": 26.404
-      },
-      {
-        "text": "TAHU",
-        "startSec": 26.404,
-        "endSec": 26.729
-      },
-      {
-        "text": "BETON",
-        "startSec": 26.729,
-        "endSec": 27.135
-      },
-      {
-        "text": "BIAR",
-        "startSec": 27.135,
-        "endSec": 27.46
-      }
-    ]
-  },
-  {
-    "startSec": 27.46,
-    "endSec": 28.78,
-    "text": "besi terbungkus rapat.",
-    "tokens": [
-      {
-        "text": "BESI",
-        "startSec": 27.46,
-        "endSec": 27.724
-      },
-      {
-        "text": "TERBUNGKUS",
-        "startSec": 27.724,
-        "endSec": 28.384
-      },
-      {
-        "text": "RAPAT.",
-        "startSec": 28.384,
-        "endSec": 28.78
-      }
-    ]
-  },
-  {
-    "startSec": 30.18,
-    "endSec": 31.112,
-    "text": "Fondasi rumahmu",
-    "tokens": [
-      {
-        "text": "FONDASI",
-        "startSec": 30.18,
-        "endSec": 30.646
-      },
-      {
-        "text": "RUMAHMU",
-        "startSec": 30.646,
-        "endSec": 31.112
-      }
-    ]
-  },
-  {
-    "startSec": 31.112,
-    "endSec": 32.376,
-    "text": "dulu pakai tahu beton,",
-    "tokens": [
-      {
-        "text": "DULU",
-        "startSec": 31.112,
-        "endSec": 31.378
+        "startSec": 26.095,
+        "endSec": 26.447
       },
       {
         "text": "PAKAI",
-        "startSec": 31.378,
-        "endSec": 31.711
-      },
+        "startSec": 26.447,
+        "endSec": 26.74
+      }
+    ]
+  },
+  {
+    "startSec": 26.74,
+    "endSec": 27.38,
+    "text": "tahu beton,",
+    "tokens": [
       {
         "text": "TAHU",
-        "startSec": 31.711,
-        "endSec": 31.977
+        "startSec": 26.74,
+        "endSec": 26.996
       },
       {
         "text": "BETON,",
-        "startSec": 31.977,
-        "endSec": 32.376
+        "startSec": 26.996,
+        "endSec": 27.38
       }
     ]
   },
   {
-    "startSec": 32.376,
-    "endSec": 33.84,
+    "startSec": 27.72,
+    "endSec": 29.06,
+    "text": "biar besi terbungkus rapat.",
+    "tokens": [
+      {
+        "text": "BIAR",
+        "startSec": 27.72,
+        "endSec": 27.943
+      },
+      {
+        "text": "BESI",
+        "startSec": 27.943,
+        "endSec": 28.166
+      },
+      {
+        "text": "TERBUNGKUS",
+        "startSec": 28.166,
+        "endSec": 28.724
+      },
+      {
+        "text": "RAPAT.",
+        "startSec": 28.724,
+        "endSec": 29.06
+      }
+    ]
+  },
+  {
+    "startSec": 29.06,
+    "endSec": 30.08,
+    "text": "Fondasi rumahmu dulu",
+    "tokens": [
+      {
+        "text": "FONDASI",
+        "startSec": 29.06,
+        "endSec": 29.457
+      },
+      {
+        "text": "RUMAHMU",
+        "startSec": 29.457,
+        "endSec": 29.854
+      },
+      {
+        "text": "DULU",
+        "startSec": 29.854,
+        "endSec": 30.08
+      }
+    ]
+  },
+  {
+    "startSec": 30.08,
+    "endSec": 31.02,
+    "text": "pakai tahu beton,",
+    "tokens": [
+      {
+        "text": "PAKAI",
+        "startSec": 30.08,
+        "endSec": 30.393
+      },
+      {
+        "text": "TAHU",
+        "startSec": 30.393,
+        "endSec": 30.644
+      },
+      {
+        "text": "BETON,",
+        "startSec": 30.644,
+        "endSec": 31.02
+      }
+    ]
+  },
+  {
+    "startSec": 31.02,
+    "endSec": 32.68,
     "text": "atau langsung cium tanah?",
     "tokens": [
       {
         "text": "ATAU",
-        "startSec": 32.376,
-        "endSec": 32.642
+        "startSec": 31.02,
+        "endSec": 31.322
       },
       {
         "text": "LANGSUNG",
-        "startSec": 32.642,
-        "endSec": 33.174
+        "startSec": 31.322,
+        "endSec": 31.926
       },
       {
         "text": "CIUM",
-        "startSec": 33.174,
-        "endSec": 33.44
+        "startSec": 31.926,
+        "endSec": 32.228
       },
       {
         "text": "TANAH?",
-        "startSec": 33.44,
-        "endSec": 33.84
+        "startSec": 32.228,
+        "endSec": 32.68
       }
     ]
   },
   {
-    "startSec": 34.12,
-    "endSec": 34.873,
+    "startSec": 33.31,
+    "endSec": 34.29,
     "text": "Komen di bawah,",
     "tokens": [
       {
         "text": "KOMEN",
-        "startSec": 34.12,
-        "endSec": 34.41
+        "startSec": 33.31,
+        "endSec": 33.687
       },
       {
         "text": "DI",
-        "startSec": 34.41,
-        "endSec": 34.526
+        "startSec": 33.687,
+        "endSec": 33.838
       },
       {
         "text": "BAWAH,",
-        "startSec": 34.526,
-        "endSec": 34.873
+        "startSec": 33.838,
+        "endSec": 34.29
       }
     ]
   },
   {
-    "startSec": 34.873,
-    "endSec": 35.394,
-    "text": "dan follow",
+    "startSec": 34.29,
+    "endSec": 35.57,
+    "text": "dan follow biar",
     "tokens": [
       {
         "text": "DAN",
-        "startSec": 34.873,
-        "endSec": 35.047
+        "startSec": 34.29,
+        "endSec": 34.585
       },
       {
         "text": "FOLLOW",
-        "startSec": 35.047,
-        "endSec": 35.394
+        "startSec": 34.585,
+        "endSec": 35.176
+      },
+      {
+        "text": "BIAR",
+        "startSec": 35.176,
+        "endSec": 35.57
       }
     ]
   },
   {
-    "startSec": 35.394,
-    "endSec": 36.32,
-    "text": "biar nggak boncos!",
+    "startSec": 35.57,
+    "endSec": 36.17,
+    "text": "nggak boncos!",
     "tokens": [
       {
-        "text": "BIAR",
-        "startSec": 35.394,
-        "endSec": 35.626
-      },
-      {
         "text": "NGGAK",
-        "startSec": 35.626,
-        "endSec": 35.915
+        "startSec": 35.57,
+        "endSec": 35.82
       },
       {
         "text": "BONCOS!",
-        "startSec": 35.915,
-        "endSec": 36.32
+        "startSec": 35.82,
+        "endSec": 36.17
       }
     ]
   }

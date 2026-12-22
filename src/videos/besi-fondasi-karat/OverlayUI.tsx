@@ -379,7 +379,8 @@ export const CleanCtaPill: React.FC<{
 };
 
 /* ------------------------------------------------------------------ */
-/* 6. Karaoke Subtitle V2 (FIX SPASI WAJIB: flexWrap + columnGap: 16) */
+/* 6. Karaoke Subtitle V2 (FIX SPASI PERMANEN: split(/\s+/) +         */
+/*    flexWrap + columnGap: 20, rowGap: 10, padding: '0 4px')         */
 /*    TANPA Kotak Hitam — Aktif kuning #FACC15 + scale(1.08)          */
 /* ------------------------------------------------------------------ */
 export const KaraokeSubtitleV2: React.FC<{
@@ -390,15 +391,30 @@ export const KaraokeSubtitleV2: React.FC<{
   if (currentSec >= SRT_END_SEC + 0.15) return null;
 
   const active = subtitles.find((seg) => currentSec >= seg.startSec && currentSec < seg.endSec);
-  if (!active || !active.tokens || active.tokens.length === 0) return null;
+  if (!active) return null;
+
+  const rawWords = active.text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (rawWords.length === 0) return null;
+
+  const spanSec = Math.max(0.08, active.endSec - active.startSec);
+  const wordTiming = rawWords.map((w, idx) => {
+    const tok = active.tokens && active.tokens.length === rawWords.length ? active.tokens[idx] : undefined;
+    const display = tok?.text ?? (/^cm[.,?!:]*$/i.test(w) ? w.toLowerCase() : w.toUpperCase());
+    const startSec = tok ? tok.startSec : active.startSec + (spanSec * idx) / rawWords.length;
+    const endSec = tok ? tok.endSec : active.startSec + (spanSec * (idx + 1)) / rawWords.length;
+    return { text: display.trim(), startSec, endSec };
+  });
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: 56,
+        left: 48,
         top: 1365,
-        width: 968,
+        width: 984,
         height: 220,
         display: 'flex',
         alignItems: 'center',
@@ -411,24 +427,25 @@ export const KaraokeSubtitleV2: React.FC<{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          alignItems: 'baseline',
-          columnGap: 16,
-          rowGap: 8,
-          maxWidth: 920,
+          alignItems: 'center',
+          columnGap: 20,
+          rowGap: 10,
+          maxWidth: 960,
           lineHeight: 1.24,
           fontFamily: "'Arial Black', 'Impact', 'Inter', system-ui, sans-serif",
           fontWeight: 900,
-          fontSize: 56,
-          letterSpacing: '0.01em',
+          fontSize: 54,
+          letterSpacing: '0.015em',
         }}
       >
-        {active.tokens.map((word, idx) => {
+        {wordTiming.map((word, idx) => {
           const isCurrentWord = currentSec >= word.startSec && currentSec <= word.endSec;
           return (
             <span
               key={`${idx}-${word.text}`}
               style={{
                 display: 'inline-block',
+                padding: '0 4px',
                 color: isCurrentWord ? '#FACC15' : '#FFFFFF',
                 transform: isCurrentWord ? 'scale(1.08)' : 'scale(1.0)',
                 transformOrigin: 'center center',
