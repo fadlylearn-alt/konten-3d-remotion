@@ -1,7 +1,7 @@
 import React, { useLayoutEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export type Vec3 = [number, number, number];
 
@@ -387,20 +387,87 @@ export interface SfxCue {
   volume?: number;
 }
 
+const LONG01_BGM_START_FROM: Record<number, number> = {
+  1: 0,
+  2: 450,  // 15s — steady pulse after title card
+  3: 750,  // 25s
+  4: 1050, // 35s
+  5: 600,  // 20s
+  6: 900,  // 30s
+  7: 1200, // 40s
+};
+
+const BGM_BASE_VOL = 0.055;
+const BGM_DUCK_VOL = 0.02;
+const BGM_FADE_FRAMES = 30; // 1.0s @ 30fps
+
 /**
- * Audio mixer strictly compliant with NO-BGM standard:
+ * Audio mixer compliant with long-form 16:9 standard:
  * - VO CapCut at volume 1.0 (starts at voStartFrame)
+ * - Subtle looped BGM (bgm_longform.mp3) at 0.055 with 1s fade-in after ChapterTitleCard,
+ *   1s fade-out at chapter end, staggered startFrom, and smooth ducking to 0.02 on crack/impact SFX
  * - Measured SFX from public/audio/sfx_v2/ at volume 0.32 - 0.40
- * - ZERO BGM tracks ever.
  */
 export const Long01AudioTrack: React.FC<{
   chapterNum: number;
   voStartFrame: number;
   sfx: SfxCue[];
-}> = ({ chapterNum, voStartFrame, sfx }) => {
+  bgmStartFrom?: number;
+}> = ({ chapterNum, voStartFrame, sfx, bgmStartFrom }) => {
+  const { durationInFrames } = useVideoConfig();
   const ch = String(chapterNum).padStart(2, '0');
+  const bgmLength = Math.max(1, durationInFrames - voStartFrame);
+  const startFrom = bgmStartFrom ?? LONG01_BGM_START_FROM[chapterNum] ?? 450;
+
+  // Local frames (relative to voStartFrame) where strong SFX hit -> duck BGM to 0.02
+  const duckCenters = sfx
+    .filter((item) => item.name === 'crack' || item.name === 'impact')
+    .map((item) => item.frame - voStartFrame)
+    .filter((f) => f >= 0 && f < bgmLength);
+
+  const bgmVolume = (f: number): number => {
+    const fadeIn = interpolate(f, [0, BGM_FADE_FRAMES], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const fadeOut = interpolate(
+      f,
+      [Math.max(0, bgmLength - BGM_FADE_FRAMES), bgmLength],
+      [1, 0],
+      {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      },
+    );
+    const envelope = Math.min(fadeIn, fadeOut);
+
+    let targetVol = BGM_BASE_VOL;
+    for (const c of duckCenters) {
+      // Smooth duck: 4f dip down, ~22f hold at 0.02, 10f recovery (~1s total)
+      if (f >= c - 4 && f <= c + 32) {
+        const duckVol = interpolate(
+          f,
+          [c - 4, c + 1, c + 22, c + 32],
+          [BGM_BASE_VOL, BGM_DUCK_VOL, BGM_DUCK_VOL, BGM_BASE_VOL],
+          { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+        );
+        targetVol = Math.min(targetVol, duckVol);
+      }
+    }
+
+    return targetVol * envelope;
+  };
+
   return (
     <>
+      <Sequence from={voStartFrame} durationInFrames={bgmLength} name={`BGM-ch${ch}`}>
+        <Audio
+          src={staticFile('audio/longform/bgm_longform.mp3')}
+          loop
+          startFrom={startFrom}
+          volume={bgmVolume}
+        />
+      </Sequence>
       <Sequence from={voStartFrame} name={`VO-ch${ch}`}>
         <Audio src={staticFile(`audio/longform/long01/ch${ch}.mp3`)} volume={1.0} />
       </Sequence>
