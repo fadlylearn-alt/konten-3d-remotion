@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: Aturan produksi episode civil-3d-diorama: Custom VO 100% di GitHub Actions Cloud, tanpa instal AI lokal atau render lokal.
+description: Aturan produksi episode civil-3d-diorama: VO CapCut + Auto-SRT Cloud (GitHub Actions), render 100% cloud tanpa instal AI lokal atau render lokal.
 ---
 
 # ATURAN PRODUKSI `civil-3d-diorama` (`konten-3d-remotion`)
@@ -8,30 +8,34 @@ description: Aturan produksi episode civil-3d-diorama: Custom VO 100% di GitHub 
 Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-alt/konten-3d-remotion`.
 
 ## 1. Aturan Keras Hardware & Cloud-Only
-1. **DILARANG** menginstal PyTorch, Chatterbox, `faster-whisper`, Docker, atau mengunduh model AI suara secara lokal di laptop Windows.
-2. **DILARANG** menjalankan `npm run dev`, Remotion Studio, browser preview 3D, atau render video lokal. Seluruh inferensi suara dan render video berjalan 100% di **GitHub Actions Cloud**.
-3. **TANPA** token/login Hugging Face — bobot model publik diunduh secara anonim di runner GitHub Actions.
-4. `edge-tts` lokal (`id-ID-ArdiNeural`, `--rate=+15%`) **HANYA** boleh dipakai sebagai fallback darurat jika diminta eksplisit (`--fallback-edge`).
+1. **DILARANG** menginstal atau menjalankan PyTorch, Chatterbox, `faster-whisper`, Docker, atau model AI apa pun secara lokal di laptop Windows.
+2. **DILARANG** menjalankan `npm run dev`, Remotion Studio, browser preview 3D, `npx remotion still`, mengunduh Chromium, atau render MP4 lokal.
+3. Pembuatan SRT otomatis WAJIB berjalan di GitHub Actions (**`Generate SRT Cloud`**), dan render video WAJIB di GitHub Actions (**`Render 3D Video Remotion`**, `--gl=swangle`).
+4. WAJIB menjalankan `git pull origin main` sebelum memulai pekerjaan dan wajib lulus `npx tsc --noEmit` (0 error) sebelum commit & push tahap render.
 
-## 2. Generator Voiceover Default (Master Suara Permanen)
-- Master suara tetap: `assets/voices/voice_template.wav` (mono, 24000 Hz, PCM 16-bit, trim hening awal/akhir, loudnorm).
-  - Buat/perbarui master dari rekaman HP dengan:
-    ```bash
-    python scripts/prepare_voice_template.py "<path_rekaman.m4a>"
-    ```
-- Generator VO default setiap episode baru:
+## 2. Alur Voiceover Default: VO CapCut + Auto-SRT Cloud
+- File sumber VO diekspor dari CapCut ke folder `%USERPROFILE%\Downloads` dengan nama `vo-<N>.*` (ekstensi audio/video apa saja: `.mp3`, `.wav`, `.m4a`, `.aac`, `.mp4`, `.mov`, dll.).
+- Impor VO & buat SRT otomatis di cloud dengan:
   ```bash
-  python scripts/generate_vo_cloud.py --episode <N>
+  python scripts/import_capcut_vo.py --episode <N>
   ```
-  - Default parameter stabil anti-dengung: `exaggeration=0.50`, `cfg_weight=0.50`, jeda antar kalimat `0.18s` (plus auto-trim ujung kalimat & fade-in `10ms` / fade-out `40ms` di cloud).
-  - Skrip ini memicu workflow GitHub Actions **`Generate Custom VO`** (`Dzakiamriz22/Indonesian-TTS-Microservice` CPU-only + `faster-whisper` `base` `int8` `language="id"` `word_timestamps=True`), menunggu sampai selesai, lalu menjalankan `git pull origin main` sehingga `public/audio/video_<N>.mp3` dan `public/audio/video_<N>.srt` langsung siap di lokal.
-  - Fallback darurat (hanya jika diminta eksplisit): `python scripts/generate_vo_cloud.py --episode <N> --fallback-edge`.
+  - Skrip ini mengekstrak & mengonversi audio ke `public/audio/video_<N>.mp3` (`44100 Hz`, `128k`, normalisasi `loudnorm`, trim hening panjang >0.4s di awal/akhir saja tanpa memotong huruf dan tanpa menghapus file asli di Downloads).
+  - Melakukan `git commit` & `git push` file `public/audio/video_<N>.mp3` dan `scripts/naskah/video_<N>.txt` ke `main`.
+  - Memicu workflow GitHub Actions **`Generate SRT Cloud`** (`faster-whisper`, `model="base"`, `cpu`, `int8`, `language="id"`, `word_timestamps=True`, `vad_filter=True`, non-overlap, 2–4 kata/cue — tanpa PyTorch & tanpa Chatterbox).
+  - Menarik `public/audio/video_<N>.srt` kembali ke lokal dan mencetak durasi eksak MP3 via `ffprobe`.
 
-## 3. Urutan Wajib Produksi Setiap Episode
-1. Simpan naskah episode ke `scripts/naskah/video_<N>.txt`.
-2. Jalankan `python scripts/generate_vo_cloud.py --episode <N>` untuk membuat & menarik audio VO custom + SRT presisi dari GitHub Actions Cloud.
-3. Audit & rapikan `public/audio/video_<N>.srt` hasil Whisper terhadap naskah TANPA mengubah timestamp, lalu cek durasi eksak via `ffprobe` (`public/audio/video_<N>.mp3`).
-4. Bangun komponen Remotion 3D V2 + data subtitle karaoke (berdasarkan SRT/durasi baru, spasi `columnGap: 16`, `rowGap: 8`, tanpa kotak hitam), daftarkan composition di `src/Root.tsx`, lalu jalankan pengecekan tipe: `npx tsc --noEmit`.
+## 3. Aturan UI V2 Viral (WAJIB)
+1. **DILARANG** memasang kotak Header/Eyebrow permanen di atas layar.
+2. **DILARANG** memasang Stepper 4 tahap di atas/tengah layar.
+3. **DILARANG** memasang layar End CTA gelap 3.5 detik atau buffer panjang di akhir video.
+4. **DILARANG** memasang kotak hitam tebal di belakang subtitle — gunakan teks putih tebal dengan stroke/drop-shadow gelap pekat + highlight kata aktif kuning (`#FACC15`) langsung di atas visual 3D, spasi bersih (`display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 20, rowGap: 10`, setiap `<span>` kata `display: 'inline-block', padding: '0 4px'`).
+5. **DILARANG** memasang kartu Affiliate / tombol keranjang.
+
+## 4. Urutan Wajib Produksi Setiap Episode
+1. Simpan naskah `scripts/naskah/video_<N>.txt`.
+2. Jalankan `python scripts/import_capcut_vo.py --episode <N>` (ambil VO CapCut dari Downloads + generate SRT via **`Generate SRT Cloud`**).
+3. Audit & rapikan typo `public/audio/video_<N>.srt` terhadap naskah **TANPA mengubah timestamp**, lalu cek durasi eksak via `ffprobe` (`public/audio/video_<N>.mp3`).
+4. Build komponen Remotion 3D V2 + data subtitle karaoke (berdasarkan SRT/durasi baru), daftarkan composition di `src/Root.tsx`, lalu lulus `npx tsc --noEmit` (0 error).
 5. `git commit` dan `git push` seluruh perubahan ke `main`.
-6. Picu workflow GitHub Actions **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug>`).
-7. Setelah render selesai, unduh dan simpan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project` atau resolve via Windows Known Folder `MyDocuments`). Jangan tinggalkan file sementara di folder tersebut.
+6. Picu workflow **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug>`).
+7. Setelah render selesai, unduh dan simpan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`). Hapus semua zip/folder ekstrak sementara.
