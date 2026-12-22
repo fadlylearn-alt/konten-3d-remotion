@@ -6,12 +6,12 @@ bangun atau renovasi rumah,
 2
 00:00:03,260 --> 00:00:05,620
 silakan tangkap layar lima
-cek listan dar wajib di
+ceklis standar wajib di
 
 3
 00:00:05,620 --> 00:00:07,960
 layar ini biar gampang
-di cek barang tukang di
+dicek bareng tukang di
 
 4
 00:00:07,960 --> 00:00:08,320
@@ -23,95 +23,95 @@ Pertama,
 
 6
 00:00:09,500 --> 00:00:09,940
-fundasi,
+fondasi:
 
 7
 00:00:10,580 --> 00:00:12,460
-wajib pake lantai kerja lima centimeter,
+wajib pakai lantai kerja 5 cm,
 
 8
 00:00:12,820 --> 00:00:14,620
-dan ganjal besi pake tahu beton,
+dan ganjal besi pakai tahu beton,
 
 9
 00:00:14,980 --> 00:00:16,460
-haram menempel langsung ketana.
+haram menempel langsung ke tanah.
 
 10
 00:00:16,940 --> 00:00:18,220
-Kedua, struktur kolom,
+Kedua, struktur kolom:
 
 11
 00:00:18,720 --> 00:00:21,720
-sembuhkan besi minimal 40
-kali di meter dan selang
+sambungan besi minimal 40
+kali diameter dan selang-
 
 12
 00:00:21,720 --> 00:00:26,760
-seling, bagel terkuk 135°C, Setadilara
-asal membobo kolom struktur,
+seling, begel tekuk 135 derajat, serta dilarang
+asal membobok kolom struktur.
 
 13
 00:00:27,140 --> 00:00:27,560
-ketiga.
+Ketiga,
 
 14
 00:00:28,180 --> 00:00:28,780
-Dinding Hebel,
+dinding hebel:
 
 15
 00:00:29,360 --> 00:00:32,320
-wajib pakai mortar perakat
-instant tipis 3 mm,
+wajib pakai mortar perekat
+instan tipis 3 mm,
 
 16
 00:00:32,860 --> 00:00:36,760
-pakai roskom bergigi, jangan
-pakai adukan semen pasir tebal,
+pakai roskam bergigi, jangan
+pakai adukan semen pasir tebal.
 
 17
 00:00:37,160 --> 00:00:37,500
-keempat,
+Keempat,
 
 18
 00:00:37,980 --> 00:00:41,040
-lantai keramik dan granit,
-wajib beri celah natt 2
+lantai keramik dan granit:
+wajib beri celah nat 2–
 
 19
 00:00:41,040 --> 00:00:42,220
--3 mm,
+3 mm,
 
 20
 00:00:42,760 --> 00:00:44,920
-dan olis perakat penuh tanpa kopong,
+dan oles perekat penuh tanpa kopong.
 
 21
 00:00:45,220 --> 00:00:46,940
-kelima, dak beton atap,
+Kelima, dak beton atap:
 
 22
 00:00:47,400 --> 00:00:50,440
 wajib punya kemiringan
-1 -2 % ke arah saluran
+1–2% ke arah saluran
 
 23
 00:00:50,440 --> 00:00:53,460
-buang, plus water proving
-rapi sampai sudut dinding,
+buang, plus waterproofing
+rapi sampai sudut dinding.
 
 24
 00:00:53,460 --> 00:00:56,340
 Memperbaiki kesalahan
-konstruksi setelah rumah jadi,
+konstruksi setelah rumah jadi
 
 25
 00:00:56,720 --> 00:00:59,520
-itu biayanya bisa 3 -5 kali.
+itu biayanya bisa 3–5 kali
 
 26
 00:00:59,840 --> 00:01:02,980
-Lebih mahal daripada mengerjakannya
+lebih mahal daripada mengerjakannya
 dengan benar sejak awal.
 
 27
@@ -126,17 +126,17 @@ atau di proyek sekitar?
 
 29
 00:01:08,680 --> 00:01:09,380
-Tulis ceritamu?
+Tulis ceritamu
 
 30
 00:01:09,680 --> 00:01:12,220
-Di kolom komentar ya, jangan
-lupa subscribe channel dikit
+di kolom komentar ya! Jangan
+lupa subscribe channel Dikit
 
 31
 00:01:12,220 --> 00:01:15,820
-lagi engineer, biar nggak ketinggalan
-pembahasan teknik sibil praktis
+Lagi Engineer biar nggak ketinggalan
+pembahasan teknik sipil praktis
 
 32
 00:01:15,820 --> 00:01:19,040
@@ -145,4 +145,4 @@ dimensi singkat setiap hari.
 
 33
 00:01:19,460 --> 00:01:20,960
-Sampai ketemu di video berikutnya.
+Sampai ketemu di video berikutnya!

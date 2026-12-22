@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:02,820
-kesalahan fatal pertama ada
+Kesalahan fatal pertama ada
 di bagian yang paling jarang
 
 2
@@ -10,44 +10,44 @@ berdiri, yaitu fondasi.
 
 3
 00:00:06,260 --> 00:00:09,540
-Coba perhatikan, pas tukang
+Coba perhatikan pas tukang
 lagi merakit besi fondasi cakar
 
 4
 00:00:09,540 --> 00:00:12,060
-ayam atau tapak di dalam lubang galihan.
+ayam atau tapak di dalam lubang galian.
 
 5
 00:00:12,320 --> 00:00:14,780
 Sering banget kita lihat
-anyaman besinya di taruh begitu
+anyaman besinya ditaruh begitu
 
 6
 00:00:14,780 --> 00:00:15,180
-saja.
+saja,
 
 7
 00:00:15,680 --> 00:00:18,160
-Langsung menempel di atas
-tanah galihan yang lembab dan
+langsung menempel di atas
+tanah galian yang lembap dan
 
 8
 00:00:18,160 --> 00:00:20,820
-becak, pas ditanya jawabannya
-hampir selalu sama.
+becek. Pas ditanya, jawabannya
+hampir selalu sama:
 
 9
 00:00:21,420 --> 00:00:21,920
-Tenang bos,
+tenang bos,
 
 10
 00:00:22,440 --> 00:00:23,820
-nanti juga ketutup coron beton,
+nanti juga ketutup coran beton,
 
 11
 00:00:24,140 --> 00:00:27,640
-aman, masalahnya, beton itu
-sifatnya punya pori -pori,
+aman! Masalahnya, beton itu
+sifatnya punya pori-pori,
 
 12
 00:00:27,980 --> 00:00:29,360
@@ -56,7 +56,7 @@ bukan plastik kedap air.
 13
 00:00:29,360 --> 00:00:31,780
 Kalau besi tulangan
-menempel langsung ke tanah,
+menempel langsung ke tanah
 
 14
 00:00:31,980 --> 00:00:35,420
@@ -74,7 +74,7 @@ fondasi.
 
 17
 00:00:39,200 --> 00:00:40,820
-Nah, secara ilmu teknik si pil,
+Nah, secara ilmu teknik sipil,
 
 18
 00:00:41,120 --> 00:00:43,820
@@ -87,11 +87,11 @@ berkarat?
 
 20
 00:00:44,520 --> 00:00:47,140
-Karat itu bukan cuma bikin besi kropos.
+Karat itu bukan cuma bikin besi keropos.
 
 21
 00:00:47,440 --> 00:00:49,060
-Saat bajah berubah jadi karat,
+Saat baja berubah jadi karat,
 
 22
 00:00:49,420 --> 00:00:52,440
@@ -104,12 +104,12 @@ aslinya.
 
 24
 00:00:53,280 --> 00:00:56,380
-Expansi ini menciptakan tekanan
+Ekspansi ini menciptakan tekanan
 luar biasa besar dari dalam
 
 25
 00:00:56,380 --> 00:00:58,360
-beton, mendorong beton sampai ratak,
+beton, mendorong beton sampai retak,
 
 26
 00:00:58,700 --> 00:01:00,080
@@ -117,57 +117,57 @@ pecah, dan terkelupas.
 
 27
 00:01:00,240 --> 00:01:02,700
-Akibatnya ikatan antara
-besi dan beton hilang.
+Akibatnya, ikatan antara
+besi dan beton hilang,
 
 28
 00:01:02,920 --> 00:01:06,080
-daya dukung fondasi angelok, dan
+daya dukung fondasi anjlok, dan
 rumahmu berisiko turun sebelah
 
 29
 00:01:06,080 --> 00:01:08,420
 yang bikin seluruh dinding
-atas ikotretak miring.
+atas ikut retak miring.
 
 30
 00:01:08,640 --> 00:01:10,980
-Solusi standarnya sebenarnya sangat murah,
+Solusi standarnya sebenarnya sangat murah
 
 31
 00:01:11,180 --> 00:01:12,380
-dan simpel, pertama,
+dan simpel. Pertama,
 
 32
 00:01:12,960 --> 00:01:13,840
-sebelum besi masuk.
+sebelum besi masuk,
 
 33
 00:01:14,080 --> 00:01:16,120
-Dasar galihan wajib di berilan taykerja,
+dasar galian wajib diberi lantai kerja
 
 34
 00:01:16,560 --> 00:01:19,400
 berupa adukan semen
-pasir tipi setebali 5 cm,
+pasir tipis setebal 5 cm
 
 35
 00:01:19,920 --> 00:01:23,460
 supaya permukaan rata dan
-lumpur tidak tercampur coraan.
+lumpur tidak tercampur coran.
 
 36
 00:01:23,460 --> 00:01:26,360
-Kedua, ganjel anjel anjeman
-besi memakai tahuh beton atau
+Kedua, ganjal anyaman
+besi memakai tahu beton atau
 
 37
 00:01:26,360 --> 00:01:29,020
-beton decking setebal 4 -5 cm.
+beton decking setebal 4–5 cm,
 
 38
 00:01:29,420 --> 00:01:32,120
-Bukan pake pecahan batamera
+bukan pakai pecahan bata merah
 yang mudah menyerap air.
 
 39
@@ -176,7 +176,7 @@ Dengan begitu,
 
 40
 00:01:33,600 --> 00:01:36,580
-seluruh sisi -besi terbungkus
+seluruh sisi besi terbungkus
 rapat oleh selimut beton dan
 
 41

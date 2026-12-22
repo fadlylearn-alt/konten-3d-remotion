@@ -54,6 +54,23 @@ import { Video52HebelRasaMartabak } from './videos/hebel-martabak/Video52HebelRa
 import { VIDEO52_TOTAL_FRAMES, VIDEO52_FPS } from './videos/hebel-martabak/timeline';
 import { Video53BobokKolomStrukturRuangTamu } from './videos/bobok-kolom-struktur/Video53BobokKolomStrukturRuangTamu';
 import { VIDEO53_TOTAL_FRAMES, VIDEO53_FPS } from './videos/bobok-kolom-struktur/timeline';
+import {
+  Long01Ch01,
+  Long01Ch02,
+  Long01Ch03,
+  Long01Ch04,
+  Long01Ch05,
+  Long01Ch06,
+  Long01Ch07,
+  LONG01_CH01_FRAMES,
+  LONG01_CH02_FRAMES,
+  LONG01_CH03_FRAMES,
+  LONG01_CH04_FRAMES,
+  LONG01_CH05_FRAMES,
+  LONG01_CH06_FRAMES,
+  LONG01_CH07_FRAMES,
+  LONG01_FPS_EXPORT,
+} from './longform/episodes/long01';
 
 export const Root: React.FC = () => (
   <>
@@ -272,6 +289,63 @@ export const Root: React.FC = () => (
       fps={VIDEO53_FPS}
       width={1080}
       height={1920}
+    />
+    {/* Longform 16:9 Episode: long01 — 5 Kesalahan Fatal Bangun Rumah */}
+    <Composition
+      id="Long01Ch01"
+      component={Long01Ch01}
+      durationInFrames={LONG01_CH01_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch02"
+      component={Long01Ch02}
+      durationInFrames={LONG01_CH02_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch03"
+      component={Long01Ch03}
+      durationInFrames={LONG01_CH03_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch04"
+      component={Long01Ch04}
+      durationInFrames={LONG01_CH04_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch05"
+      component={Long01Ch05}
+      durationInFrames={LONG01_CH05_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch06"
+      component={Long01Ch06}
+      durationInFrames={LONG01_CH06_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Long01Ch07"
+      component={Long01Ch07}
+      durationInFrames={LONG01_CH07_FRAMES}
+      fps={LONG01_FPS_EXPORT}
+      width={1920}
+      height={1080}
     />
   </>
 );
