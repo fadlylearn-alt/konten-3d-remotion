@@ -27,17 +27,17 @@ Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi
     2. `SplitStage16x9.tsx` — wadah layout fleksibel (Full 3D / Split 60:40).
     3. `LowerThirdBadge.tsx` — badge istilah teknis/angka standar sipil di pojok kiri bawah.
     4. `ProgressChapterBar.tsx` — garis tipis progres bab di tepi paling bawah layar.
-- **Standar Audio Mixing:**
+- **Standar Audio Mixing (TANPA BGM — Default Permanen):**
+  - **DILARANG memasang BGM apa pun** pada episode long-form 16:9 (jangan gunakan `bgm_longform.mp3` maupun fallback ke `bgm_pulse.mp3`).
   - VO CapCut per bab (`public/audio/longform/<slug>/chXX.mp3`, kecepatan normal `1.0x`): `volume={1.0}`.
-  - BGM instrumental tenang (`public/audio/longform/bgm_longform.mp3`, loop halus): `volume={0.08}` s/d `0.10`.
-  - SFX transisi & aksen (`public/audio/sfx_v2/`): `volume={0.30}` s/d `0.40` (lebih lembut dari Shorts).
+  - SFX transisi & aksen dari `public/audio/sfx_v2/` (`whoosh`, `pop`, `crack`, `impact`, dll.): `volume={0.32}` s/d `0.40` (terukur, bersih, dan dinamis tanpa terasa sepi).
 
 ## 3. Infrastruktur Sekali Pakai (Cek & Bangun Jika Belum Ada)
 Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode pertama:
 
 ### A. Struktur Direktori
 - `scripts/naskah_long/<slug>/` — naskah per bab (`ch01.txt` s/d `ch0N.txt`, UTF-8).
-- `public/audio/longform/<slug>/` — audio MP3 normalisasi & `.srt` per bab (`ch01.mp3`, `ch01.srt`, dst.) + `public/audio/longform/bgm_longform.mp3`.
+- `public/audio/longform/<slug>/` — audio MP3 normalisasi & `.srt` per bab (`ch01.mp3`, `ch01.srt`, dst.). Tanpa BGM secara default.
 - `src/longform/components/` — komponen UI reusable 16:9 (`ChapterTitleCard.tsx`, `SplitStage16x9.tsx`, `LowerThirdBadge.tsx`, `ProgressChapterBar.tsx`).
 - `src/longform/episodes/<slug>/` — komponen adegan tiap bab.
 
@@ -47,7 +47,7 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
 - Tugas:
   1. Cari file `<slug>-ch01.*` s/d `<slug>-ch0N.*` di `%USERPROFILE%\Downloads` (mendukung `.mp3`, `.wav`, `.m4a`, `.aac`, `.mp4`, `.mov`).
   2. Ekstrak & konversi ke `public/audio/longform/<slug>/ch01.mp3` s/d `ch0N.mp3` (`44100 Hz`, `128k`, filter `loudnorm`, tanpa memotong huruf awal/akhir).
-  3. Jika ada `bgm-longform.*` di `%USERPROFILE%\Downloads` dan `public/audio/longform/bgm_longform.mp3` belum ada, konversi otomatis ke `public/audio/longform/bgm_longform.mp3`.
+  3. File `bgm-longform.*` bersifat opsional (default produksi TANPA BGM): jika tidak ada di `%USERPROFILE%\Downloads`, skrip melewati tanpa error.
   4. Commit & push file audio ke `main`.
   5. Picu workflow `Generate Longform SRT`, pantau sampai `completed`, jalankan `git pull origin main`, lalu cetak durasi eksak setiap bab dan total durasi via `ffprobe`.
 
