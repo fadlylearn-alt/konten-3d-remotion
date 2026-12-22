@@ -50,6 +50,8 @@ import { Video50CorBetonEncerKuahSoto } from './videos/cor-beton-encer/Video50Co
 import { VIDEO50_TOTAL_FRAMES, VIDEO50_FPS } from './videos/cor-beton-encer/timeline';
 import { Video51BesiFondasiNempelTanahKarat } from './videos/besi-fondasi-karat/Video51BesiFondasiNempelTanahKarat';
 import { VIDEO51_TOTAL_FRAMES, VIDEO51_FPS } from './videos/besi-fondasi-karat/timeline';
+import { Video52HebelRasaMartabak } from './videos/hebel-martabak/Video52HebelRasaMartabak';
+import { VIDEO52_TOTAL_FRAMES, VIDEO52_FPS } from './videos/hebel-martabak/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -250,6 +252,14 @@ export const Root: React.FC = () => (
       component={Video51BesiFondasiNempelTanahKarat}
       durationInFrames={VIDEO51_TOTAL_FRAMES}
       fps={VIDEO51_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video52HebelRasaMartabak"
+      component={Video52HebelRasaMartabak}
+      durationInFrames={VIDEO52_TOTAL_FRAMES}
+      fps={VIDEO52_FPS}
       width={1080}
       height={1920}
     />
