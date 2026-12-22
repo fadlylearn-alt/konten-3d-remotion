@@ -5,4 +5,7 @@ out/
 __pycache__/
 *.pyc
 .env
+.env.*
+*.pem
+*.key
 remotion-webpack-bundle-*
