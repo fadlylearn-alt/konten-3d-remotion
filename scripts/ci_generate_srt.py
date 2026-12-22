@@ -164,7 +164,11 @@ def generate_srt(mp3_path: Path, out_srt: Path, initial_prompt: str | None = Non
         language="id",
         word_timestamps=True,
         vad_filter=True,
-        initial_prompt=initial_prompt,
+        condition_on_previous_text=False,
+        beam_size=5,
+        temperature=0.0,
+        no_speech_threshold=0.6,
+        vad_parameters={"min_silence_duration_ms": 250},
     )
     print(
         f"[ASR] Detected language: {info.language} "
