@@ -52,6 +52,8 @@ import { Video51BesiFondasiNempelTanahKarat } from './videos/besi-fondasi-karat/
 import { VIDEO51_TOTAL_FRAMES, VIDEO51_FPS } from './videos/besi-fondasi-karat/timeline';
 import { Video52HebelRasaMartabak } from './videos/hebel-martabak/Video52HebelRasaMartabak';
 import { VIDEO52_TOTAL_FRAMES, VIDEO52_FPS } from './videos/hebel-martabak/timeline';
+import { Video53BobokKolomStrukturRuangTamu } from './videos/bobok-kolom-struktur/Video53BobokKolomStrukturRuangTamu';
+import { VIDEO53_TOTAL_FRAMES, VIDEO53_FPS } from './videos/bobok-kolom-struktur/timeline';
 
 export const Root: React.FC = () => (
   <>
@@ -260,6 +262,14 @@ export const Root: React.FC = () => (
       component={Video52HebelRasaMartabak}
       durationInFrames={VIDEO52_TOTAL_FRAMES}
       fps={VIDEO52_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video53BobokKolomStrukturRuangTamu"
+      component={Video53BobokKolomStrukturRuangTamu}
+      durationInFrames={VIDEO53_TOTAL_FRAMES}
+      fps={VIDEO53_FPS}
       width={1080}
       height={1920}
     />
