@@ -63,7 +63,7 @@ const HebelBadMacroScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={0} />
+      <StudioLightsAndFloor floorY={-0.06} />
       <CameraRig3D camPos={camPos} lookAt={lookAt} fov={40} />
 
       {/* Bottom Hebel Block */}
@@ -73,8 +73,8 @@ const HebelBadMacroScene: React.FC<{ frame: number }> = ({ frame }) => {
       </mesh>
 
       {/* Thick 2-3 cm Sand-Cement Mortar ("Selai Martabak") */}
-      <mesh position={[0, 1.46, 0]} castShadow>
-        <boxGeometry args={[4.38, 0.32, 1.18]} />
+      <mesh position={[0, 1.47, 0]} castShadow>
+        <boxGeometry args={[4.38, 0.30, 1.18]} />
         <meshStandardMaterial
           color={suckT > 0.5 ? '#C4B59B' : '#7C7263'}
           roughness={suckT > 0.5 ? 1.0 : 0.72}
@@ -154,7 +154,7 @@ const HebelStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={0} />
+      <StudioLightsAndFloor floorY={-0.06} />
       <CameraRig3D camPos={camPos} lookAt={[0, 1.6, 0]} fov={40} />
 
       {/* Ground Base */}

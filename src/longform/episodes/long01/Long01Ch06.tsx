@@ -68,7 +68,7 @@ const FlatRoofLeakScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={0} />
+      <StudioLightsAndFloor floorY={-0.06} />
       <CameraRig3D camPos={camPos} lookAt={lookAt} fov={40} />
 
       {/* Support Walls Below Flat Roof */}
@@ -123,7 +123,7 @@ const FlatRoofLeakScene: React.FC<{ frame: number }> = ({ frame }) => {
       {[-1.2, 0.4, 1.8].map((bx, i) => (
         <mesh
           key={i}
-          position={[bx, 2.89 + (i === 1 ? blisterT * 0.14 : 0), 0.15]}
+          position={[bx, 2.905 + (i === 1 ? blisterT * 0.14 : 0), 0.15]}
           rotation={[blisterT * 0.12 * (i - 1), 0, blisterT * 0.18]}
         >
           <boxGeometry args={[1.65, 0.05, 3.6]} />
@@ -133,7 +133,7 @@ const FlatRoofLeakScene: React.FC<{ frame: number }> = ({ frame }) => {
 
       {/* Stagnant Rain Puddle on 0° Roof */}
       {puddleT > 0.02 && (
-        <mesh position={[0.4, 2.94, 0.1]}>
+        <mesh position={[0.4, 2.98, 0.1]}>
           <boxGeometry args={[4.4 * clamp01(puddleT), 0.08, 3.0 * clamp01(puddleT)]} />
           <meshStandardMaterial
             color={LONG01_COLORS.waterBlue}
@@ -170,7 +170,7 @@ const SlopedRoofStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={0} />
+      <StudioLightsAndFloor floorY={-0.06} />
       <CameraRig3D camPos={camPos} lookAt={[0, 1.5, 0]} fov={40} />
 
       {/* Structural Slab Base */}

@@ -109,7 +109,7 @@ const TilePoppingScene: React.FC<{ frame: number }> = ({ frame }) => {
 
             {/* 5-Dot Dab ("Totol 5 Titik") Revealed Under Tile #0 */}
             {i === 0 && cutawayT > 0.05 && (
-              <group position={[tx, 0.22, 0]}>
+              <group position={[tx, 0.24, 0]}>
                 {[
                   [-0.4, -0.8],
                   [0.4, -0.8],
@@ -123,7 +123,7 @@ const TilePoppingScene: React.FC<{ frame: number }> = ({ frame }) => {
                   </mesh>
                 ))}
                 {/* Red hollow air void zone */}
-                <mesh position={[0, -0.005, 0]}>
+                <mesh position={[0, -0.01, 0]}>
                   <boxGeometry args={[1.28, 0.02, 2.68]} />
                   <meshStandardMaterial
                     color={LONG01_COLORS.danger}
@@ -183,7 +183,7 @@ const TileStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
       {/* Full Combed Instant Adhesive Layer (Roskam Bergigi ribs!) */}
       {adhesiveT > 0.02 &&
         Array.from({ length: 14 }).map((_, i) => (
-          <mesh key={i} position={[-2.9 + i * 0.44, 0.23, 0]}>
+          <mesh key={i} position={[-2.9 + i * 0.44, 0.245, 0]}>
             <boxGeometry args={[0.24, 0.07, 4.1]} />
             <meshStandardMaterial color="#64748B" roughness={0.8} />
           </mesh>
@@ -192,7 +192,7 @@ const TileStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
       {/* Tiles Separated by Crisp 2-3 mm Grout Gaps */}
       {[-1.55, 0, 1.55].map((tx) =>
         [-1.05, 1.05].map((tz) => (
-          <mesh key={`${tx}-${tz}`} position={[tx, 0.32, tz]} castShadow receiveShadow>
+          <mesh key={`${tx}-${tz}`} position={[tx, 0.34, tz]} castShadow receiveShadow>
             <boxGeometry args={[1.42, 0.11, 1.96]} />
             <meshStandardMaterial map={tileTex} color="#F8FAFC" roughness={0.22} />
           </mesh>

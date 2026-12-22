@@ -120,18 +120,18 @@ const FoundationFaultScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={-1.0} />
+      <StudioLightsAndFloor floorY={-1.06} />
       <CameraRig3D camPos={camPos} lookAt={lookAt} fov={40} />
 
-      <group rotation={[0, 0, -tiltT * 0.08]}>
-        {/* Wet Muddy Excavation Pit Base */}
-        <mesh position={[0, -0.5, 0]} receiveShadow>
-          <boxGeometry args={[7.2, 1.0, 5.4]} />
-          <meshStandardMaterial map={wetSoilTex} roughness={0.62} metalness={0.08} />
-        </mesh>
+      {/* Wet Muddy Excavation Pit Base (stationary on studio floor) */}
+      <mesh position={[0, -0.5, 0]} receiveShadow>
+        <boxGeometry args={[7.2, 1.0, 5.4]} />
+        <meshStandardMaterial map={wetSoilTex} roughness={0.62} metalness={0.08} />
+      </mesh>
 
+      <group rotation={[0, 0, -tiltT * 0.05]}>
         {/* Damp Ground Water Layer */}
-        <mesh position={[0, 0.01, 0]}>
+        <mesh position={[0, 0.035, 0]}>
           <boxGeometry args={[4.4, 0.05, 4.0]} />
           <meshStandardMaterial
             color="#38BDF8"
@@ -160,7 +160,7 @@ const FoundationFaultScene: React.FC<{ frame: number }> = ({ frame }) => {
 
         {/* Footing Concrete Block (pours in, then goes X-ray translucent) */}
         {pourT > 0.01 && (
-          <mesh position={[0, 0.42 * pourT, 0]} castShadow receiveShadow>
+          <mesh position={[0, 0.02 + 0.42 * pourT, 0]} castShadow receiveShadow>
             <boxGeometry args={[4.1, 0.84 * pourT, 4.1]} />
             <meshStandardMaterial
               map={concreteTex}
@@ -233,7 +233,7 @@ const FoundationStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={-1.0} />
+      <StudioLightsAndFloor floorY={-1.06} />
       <CameraRig3D camPos={camPos} lookAt={[0, 0.55, 0]} fov={40} />
 
       {/* Soil Base */}
@@ -244,7 +244,7 @@ const FoundationStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
 
       {/* Step 1: Lantai Kerja 5 cm */}
       {leanT > 0.01 && (
-        <mesh position={[0, 0.09 + (1 - leanT) * 1.4, 0]} castShadow receiveShadow>
+        <mesh position={[0, 0.11 + (1 - leanT) * 1.4, 0]} castShadow receiveShadow>
           <boxGeometry args={[4.8, 0.18, 4.8]} />
           <meshStandardMaterial color={LONG01_COLORS.leanConcrete} roughness={0.88} />
         </mesh>
@@ -260,7 +260,7 @@ const FoundationStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
         ].map(([dx, dz], idx) => (
           <mesh
             key={idx}
-            position={[dx, 0.28 + (1 - deckT) * 1.6, dz]}
+            position={[dx, 0.32 + (1 - deckT) * 1.6, dz]}
             castShadow
             receiveShadow
           >
@@ -272,7 +272,7 @@ const FoundationStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
       {/* Step 3: Clean Rebar Grid Elevated Above Decking */}
       {rebarT > 0.01 && (
         <group position={[0, (1 - rebarT) * 2.0, 0]}>
-          <RebarMeshGrid y={0.45} rustT={0} expandT={0} />
+          <RebarMeshGrid y={0.48} rustT={0} expandT={0} />
           {[-0.45, 0.45].map((rx) =>
             [-0.45, 0.45].map((rz) => (
               <mesh key={`${rx}-${rz}`} position={[rx, 1.9, rz]} castShadow>
@@ -290,7 +290,7 @@ const FoundationStandardScene: React.FC<{ frame: number }> = ({ frame }) => {
 
       {/* Step 4: Translucent Protective Concrete Envelope */}
       {coverT > 0.01 && (
-        <mesh position={[0, 0.68, 0]}>
+        <mesh position={[0, 0.72, 0]}>
           <boxGeometry args={[4.2, 1.0, 4.2]} />
           <meshStandardMaterial
             map={concTex}

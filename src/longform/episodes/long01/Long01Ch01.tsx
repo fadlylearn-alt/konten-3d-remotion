@@ -102,7 +102,7 @@ const CutawayHouseScene: React.FC<{ frame: number; isSplit: boolean }> = ({ fram
 
   return (
     <>
-      <StudioLightsAndFloor floorY={-0.3} />
+      <StudioLightsAndFloor floorY={-1.26} />
       <CameraRig3D camPos={camPos} lookAt={lookAt} fov={fov} />
 
       <group position={[0, 0, 0]}>
@@ -146,7 +146,7 @@ const CutawayHouseScene: React.FC<{ frame: number; isSplit: boolean }> = ({ fram
           return (
             <mesh
               key={tx}
-              position={[tx, 0.32 + lift, 1.2]}
+              position={[tx, 0.34 + lift, 1.2]}
               rotation={[0, 0, tilt]}
               castShadow
               receiveShadow
@@ -273,7 +273,7 @@ const CutawayHouseScene: React.FC<{ frame: number; isSplit: boolean }> = ({ fram
         </mesh>
 
         {/* Puddle on Flat Roof */}
-        <mesh position={[1.4, 5.29, -0.25]}>
+        <mesh position={[1.4, 5.31, -0.25]}>
           <boxGeometry args={[3.2, 0.05, 2.4]} />
           <meshStandardMaterial
             color={LONG01_COLORS.waterBlue}

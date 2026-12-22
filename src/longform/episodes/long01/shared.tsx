@@ -315,7 +315,14 @@ export const StudioLightsAndFloor: React.FC<{
       {showFloor ? (
         <mesh position={[0, floorY, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[64, 64]} />
-          <meshStandardMaterial map={floorTex} roughness={0.92} metalness={0.0} />
+          <meshStandardMaterial
+            map={floorTex}
+            roughness={0.92}
+            metalness={0.0}
+            polygonOffset
+            polygonOffsetFactor={1}
+            polygonOffsetUnits={1}
+          />
         </mesh>
       ) : null}
 

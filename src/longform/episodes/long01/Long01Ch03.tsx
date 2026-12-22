@@ -185,7 +185,7 @@ const DemolishedColumnScene: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <>
-      <StudioLightsAndFloor floorY={0} />
+      <StudioLightsAndFloor floorY={-0.06} />
       <CameraRig3D camPos={camPos} lookAt={[0, 2.3, 0]} fov={40} />
 
       {/* Ground Floor */}
