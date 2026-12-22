@@ -1,0 +1,81 @@
+---
+name: civil-3d-longform-16x9
+description: Alur produksi permanen video panjang YouTube 16:9 (8–12 menit, berbasis bab / chapter-based) untuk channel "Dikit Lagi Engineer" di repo konten-3d-remotion menggunakan VO CapCut per bab, Auto-SRT Cloud (faster-whisper), Remotion 3D+2D Hybrid 16:9, dan Parallel Matrix Render di GitHub Actions.
+---
+
+# Skill: Produksi Video Panjang YouTube 16:9 (Chapter-Based Cloud Pipeline)
+
+Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi episode video panjang YouTube (`1920x1080`, 30fps, format *deep-dive* 8–12 menit) di workspace `konten-3d-remotion` (`fadlylearn-alt/konten-3d-remotion`).
+
+## 1. Aturan Keras Hardware, Workspace & Penyimpanan (WAJIB)
+1. **100% Cloud Processing:** DILARANG menginstal atau menjalankan PyTorch, Whisper, Chatterbox, Docker, atau inferensi AI lokal di laptop Windows. Pembuatan `.srt` WAJIB di GitHub Actions (`Generate Longform SRT`).
+2. **100% Cloud Render:** DILARANG menjalankan `npm run dev`, Remotion Studio, preview browser 3D, `npx remotion still`, mengunduh Chromium, atau merender MP4 secara lokal. Seluruh render WAJIB lewat GitHub Actions (`Render Longform 16x9 Matrix`, `--gl=swangle`).
+3. **Isolasi Pipeline Shorts:** DILARANG mengubah, menimpa, atau merusak komponen, skrip, dan workflow Shorts 9:16 yang sudah aktif.
+4. **Git Sync & Validasi:** WAJIB jalankan `git pull origin main` di awal setiap sesi dan WAJIB lulus `npx tsc --noEmit` (0 error) sebelum commit & push tahap render.
+5. **Delivery Bersih (Hemat Storage):** Setelah render cloud selesai, unduh artifact lalu pindahkan **HANYA** 3 file final (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) langsung ke folder lokal `"Antigravity Project"`. Hapus semua file zip, part bab sementara, dan folder ekstrak dari laptop.
+6. **File Mentah Downloads:** Jangan pernah menghapus atau memindahkan file asli VO CapCut milik user di `%USERPROFILE%\Downloads`.
+
+## 2. Standar Visual & Audio 16:9 (`1920x1080`, 30fps)
+- **Struktur Durasi:** Pecah setiap episode menjadi 6–8 bab (@ 1–1,5 menit) agar nyaman dicopas ke CapCut dan aman dirender paralel di GitHub Actions tanpa *timeout*.
+- **Gaya Visual Hybrid (Terang-Modern):**
+  - Studio terang-modern bersih, `CanvasTexture` prosedural ringan (maksimal `256x256`), 3-point lighting tajam, bebas karakter manusia kartun balok.
+  - Selang-seling antara mode **Full 3D 16:9** (untuk diorama inti & animasi kerusakan/solusi) dan **Split-Screen** (60% Diorama 3D kiri + 40% Panel Infografis 2D/Diagram/Standar SNI/Checklist kanan).
+- **Aturan UI Khusus Layar Lebar (Berbeda dari Shorts):**
+  - DILARANG memasang subtitle karaoke besar di tengah layar (subtitle disediakan terpisah sebagai file `.srt` untuk CC YouTube Studio).
+  - Gunakan 4 komponen standar di `src/longform/components/`:
+    1. `ChapterTitleCard.tsx` — pembuka bab 2,5 detik (nomor bab, judul besar, indikator posisi bab).
+    2. `SplitStage16x9.tsx` — wadah layout fleksibel (Full 3D / Split 60:40).
+    3. `LowerThirdBadge.tsx` — badge istilah teknis/angka standar sipil di pojok kiri bawah.
+    4. `ProgressChapterBar.tsx` — garis tipis progres bab di tepi paling bawah layar.
+- **Standar Audio Mixing:**
+  - VO CapCut per bab (`public/audio/longform/<slug>/chXX.mp3`, kecepatan normal `1.0x`): `volume={1.0}`.
+  - BGM instrumental tenang (`public/audio/longform/bgm_longform.mp3`, loop halus): `volume={0.08}` s/d `0.10`.
+  - SFX transisi & aksen (`public/audio/sfx_v2/`): `volume={0.30}` s/d `0.40` (lebih lembut dari Shorts).
+
+## 3. Infrastruktur Sekali Pakai (Cek & Bangun Jika Belum Ada)
+Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode pertama:
+
+### A. Struktur Direktori
+- `scripts/naskah_long/<slug>/` — naskah per bab (`ch01.txt` s/d `ch0N.txt`, UTF-8).
+- `public/audio/longform/<slug>/` — audio MP3 normalisasi & `.srt` per bab (`ch01.mp3`, `ch01.srt`, dst.) + `public/audio/longform/bgm_longform.mp3`.
+- `src/longform/components/` — komponen UI reusable 16:9 (`ChapterTitleCard.tsx`, `SplitStage16x9.tsx`, `LowerThirdBadge.tsx`, `ProgressChapterBar.tsx`).
+- `src/longform/episodes/<slug>/` — komponen adegan tiap bab.
+
+### B. Skrip Lokal Ringan (`scripts/import_longform_vo.py`)
+- Hanya memakai Python stdlib + `ffmpeg`/`ffprobe` + `git` + `gh` CLI.
+- Argumen: `--episode <slug>` (contoh: `long01`) dan `--chapters <N>` (contoh: `7`).
+- Tugas:
+  1. Cari file `<slug>-ch01.*` s/d `<slug>-ch0N.*` di `%USERPROFILE%\Downloads` (mendukung `.mp3`, `.wav`, `.m4a`, `.aac`, `.mp4`, `.mov`).
+  2. Ekstrak & konversi ke `public/audio/longform/<slug>/ch01.mp3` s/d `ch0N.mp3` (`44100 Hz`, `128k`, filter `loudnorm`, tanpa memotong huruf awal/akhir).
+  3. Jika ada `bgm-longform.*` di `%USERPROFILE%\Downloads` dan `public/audio/longform/bgm_longform.mp3` belum ada, konversi otomatis ke `public/audio/longform/bgm_longform.mp3`.
+  4. Commit & push file audio ke `main`.
+  5. Picu workflow `Generate Longform SRT`, pantau sampai `completed`, jalankan `git pull origin main`, lalu cetak durasi eksak setiap bab dan total durasi via `ffprobe`.
+
+### C. Workflow Cloud 1: `.github/workflows/generate-longform-srt.yml` (`Generate Longform SRT`)
+- Trigger: `workflow_dispatch` (`episode_slug`, `chapter_count`).
+- Permissions: `contents: write`, Runner: `ubuntu-latest`, Python 3.10.
+- Cache `pip` & `~/.cache/huggingface` (`actions/cache@v4`).
+- Menjalankan `faster-whisper` (`model="base"`, `device="cpu"`, `compute_type="int8"`, `language="id"`, `word_timestamps=True`, `vad_filter=True`) untuk menghasilkan `ch01.srt` s/d `ch0N.srt`, lalu auto-commit & push ke `main` dengan `[skip ci]`.
+
+### D. Workflow Cloud 2: `.github/workflows/render-longform-matrix.yml` (`Render Longform 16x9 Matrix`)
+- Trigger: `workflow_dispatch`:
+  - `episode_slug` (contoh: `long01`)
+  - `compositions_json` (JSON array urutan Composition ID tiap bab, contoh: `["Long01Ch01","Long01Ch02",...]`)
+  - `output_name` (contoh: `long01-5-kesalahan-fatal-bangun-rumah`)
+- **Job 1 (`render-chapters`):**
+  - `strategy.matrix` paralel membaca `fromJson(inputs.compositions_json)` (pakai index urut `01`, `02`, dst.).
+  - Cache `node_modules` & Chromium, render `1920x1080` dengan `--gl=swangle`, upload masing-masing `part_<index>.mp4` sebagai artifact sementara.
+- **Job 2 (`merge-final`, `needs: render-chapters`):**
+  - Unduh seluruh `part_*.mp4` sesuai urutan bab.
+  - Gabungkan mulus dengan `ffmpeg` concat menjadi `<output_name>.mp4`.
+  - Hitung durasi aktual tiap `part_*.mp4` via `ffprobe` untuk menghasilkan:
+    1. `<output_name>.srt` — gabungan seluruh `chXX.srt` dengan offset timestamp eksak sesuai durasi tiap part.
+    2. `<output_name>-chapters.txt` — daftar timestamp YouTube (`00:00`, `00:48`, dst.) siap tempel di deskripsi video.
+  - Upload 1 bundle artifact final berisi `<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`.
+
+## 4. SOP Eksekusi Setiap Episode Baru
+1. **Sync & Prasyarat:** Jalankan `git pull origin main`. Pastikan infrastruktur Tahap 3 sudah lengkap.
+2. **Simpan Naskah:** Tulis naskah per bab ke `scripts/naskah_long/<slug>/ch01.txt` s/d `ch0N.txt` (UTF-8).
+3. **Impor VO CapCut & Generate SRT Cloud:**
+   ```bash
+   python scripts/import_longform_vo.py --episode <slug> --chapters <N>
