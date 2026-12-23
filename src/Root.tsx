@@ -54,6 +54,8 @@ import { Video52HebelRasaMartabak } from './videos/hebel-martabak/Video52HebelRa
 import { VIDEO52_TOTAL_FRAMES, VIDEO52_FPS } from './videos/hebel-martabak/timeline';
 import { Video53BobokKolomStrukturRuangTamu } from './videos/bobok-kolom-struktur/Video53BobokKolomStrukturRuangTamu';
 import { VIDEO53_TOTAL_FRAMES, VIDEO53_FPS } from './videos/bobok-kolom-struktur/timeline';
+import { Video54TembokLembapTrasram } from './videos/tembok-lembap-trasram/Video54TembokLembapTrasram';
+import { VIDEO54_TOTAL_FRAMES, VIDEO54_FPS } from './videos/tembok-lembap-trasram/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -287,6 +289,14 @@ export const Root: React.FC = () => (
       component={Video53BobokKolomStrukturRuangTamu}
       durationInFrames={VIDEO53_TOTAL_FRAMES}
       fps={VIDEO53_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video54TembokLembapTrasram"
+      component={Video54TembokLembapTrasram}
+      durationInFrames={VIDEO54_TOTAL_FRAMES}
+      fps={VIDEO54_FPS}
       width={1080}
       height={1920}
     />
