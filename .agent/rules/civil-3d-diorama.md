@@ -39,3 +39,11 @@ Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-
 5. `git commit` dan `git push` seluruh perubahan ke `main`.
 6. Picu workflow **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug>`).
 7. Setelah render selesai, unduh dan simpan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`). Hapus semua zip/folder ekstrak sementara.
+8. **Sinkronisasi Metadata & Caption ke Google Sheets (WAJIB):**
+   - Setelah episode selesai, susun otomatis: **Judul**, **Caption TikTok**, **Caption YouTube**, dan **Hashtag / Tags**.
+   - **Default murni konten edukasi TANPA sisipan produk/affiliate**, kecuali jika user pada prompt produksi secara eksplisit meminta `konten+affiliate`.
+   - Langsung jalankan:
+     ```bash
+     python scripts/sync_caption_gsheets.py --episode ep<N> --format Short --judul "<judul>" --caption-tiktok "<caption tiktok>" --caption-youtube "<caption youtube>" --tags "<hashtag/tags>" --status "Siap Upload"
+     ```
+   - **Aturan keamanan:** DILARANG menaruh Spreadsheet ID, URL spreadsheet, token, atau email pribadi di repo/log/commit. ID hanya dibaca dari `.env` lokal (`CONTENT_SHEET_ID`) atau dicari otomatis oleh skrip via `gsheets`/`gdrive` CLI.

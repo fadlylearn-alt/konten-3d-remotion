@@ -79,3 +79,14 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
 3. **Impor VO CapCut & Generate SRT Cloud:**
    ```bash
    python scripts/import_longform_vo.py --episode <slug> --chapters <N>
+   ```
+4. **Build Komponen & Render Cloud:** Lengkapi adegan bab di `src/longform/episodes/<slug>/`, daftarkan ke `src/Root.tsx`, lulus `npx tsc --noEmit` (0 error), commit & push, lalu jalankan workflow **`Render Longform 16x9 Matrix`**.
+5. **Delivery Bersih:** Unduh bundle final dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) di folder `"Antigravity Project"`.
+6. **Sinkronisasi Metadata & Caption ke Google Sheets (WAJIB):**
+   - Setelah file `-chapters.txt` tersedia, susun otomatis: **Judul**, **Caption TikTok** (teaser singkat), **Caption/Deskripsi YouTube** (WAJIB menyertakan daftar timestamp chapter dari file `<output_name>-chapters.txt`), dan **Hashtag / Tags**.
+   - **Default murni konten edukasi TANPA sisipan produk/affiliate**, kecuali jika user pada prompt produksi secara eksplisit meminta `konten+affiliate`.
+   - Langsung jalankan:
+     ```bash
+     python scripts/sync_caption_gsheets.py --episode <slug> --format Long-form --judul "<judul>" --caption-tiktok "<caption tiktok>" --caption-youtube "<deskripsi youtube + chapters>" --tags "<hashtag/tags>" --status "Siap Upload"
+     ```
+   - **Aturan keamanan:** DILARANG menaruh Spreadsheet ID, URL spreadsheet, token, atau email pribadi di repo/log/commit/`SKILL.md`. ID hanya dibaca dari `.env` lokal (`CONTENT_SHEET_ID`) atau dicari otomatis oleh skrip via `gsheets`/`gdrive` CLI.
