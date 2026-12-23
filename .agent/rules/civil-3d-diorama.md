@@ -42,6 +42,7 @@ Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-
 8. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
    - **Struktur baku hanya 3 kolom:** `Tanggal` | `Episode` | `Caption` (1 caption universal untuk IG, TikTok, dan YouTube: hook + isi ringkas + 1 baris kosong + hashtag di bagian bawah dalam sel yang sama). **DILARANG** memisah kolom caption per platform atau menambah kolom baru.
+   - **Standar gaya caption Shorts (WAJIB):** Singkat & biasa saja (**2–4 kalimat padat, ±25–55 kata**): 1 kalimat hook singkat → 1–2 kalimat inti teknis sesuai video → opsional 1 pertanyaan ringan di akhir. **WAJIB maksimal 5 hashtag** (4–5 hashtag paling relevan termasuk `#DikitLagiEngineer`), dipisah 1 baris kosong di bagian bawah dalam sel yang sama.
    - **Format baku:** Header `A1:C1` bold + `MIDDLE` + freeze baris 1; seluruh baris data `A2:C1000` wajib rata atas (**`verticalAlignment = TOP`**) dan **`wrapStrategy = WRAP`** (`CENTER` untuk kolom `A` & `B`, `LEFT` untuk kolom `C`).
    - **Default murni edukasi TANPA affiliate**, kecuali jika prompt episode secara eksplisit meminta `konten+affiliate`.
    - **Eksekusi otomatis di akhir setiap episode:**
