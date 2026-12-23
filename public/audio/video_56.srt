@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:01,300
-pernah naik tangga rumah,
+Pernah naik tangga rumah,
 
 2
 00:00:01,700 --> 00:00:02,800
@@ -16,7 +16,7 @@ atau ujung kaki
 
 5
 00:00:05,020 --> 00:00:05,980
-mendadak kesandung.
+mendadak kesandung?
 
 6
 00:00:06,220 --> 00:00:06,860
@@ -24,7 +24,7 @@ Itu bukan salah
 
 7
 00:00:06,860 --> 00:00:07,380
-kaki mu,
+kakimu,
 
 8
 00:00:07,720 --> 00:00:08,940
@@ -32,11 +32,11 @@ tapi ukuran tangganya
 
 9
 00:00:08,940 --> 00:00:10,140
-melanggar rumus mas
+melanggar rumus emas
 
 10
 00:00:10,140 --> 00:00:11,080
-teknik sipil.
+teknik sipil!
 
 11
 00:00:11,280 --> 00:00:12,080
@@ -48,11 +48,11 @@ memori otot super
 
 13
 00:00:13,120 --> 00:00:14,380
-sensitif saat melangkah,
+sensitif saat melangkah.
 
 14
 00:00:14,760 --> 00:00:15,440
-selesih tinggi anak
+Selisih tinggi anak
 
 15
 00:00:15,440 --> 00:00:16,260
@@ -60,7 +60,7 @@ tangga cuma 1
 
 16
 00:00:16,260 --> 00:00:17,340
-cm saja sudah
+sentimeter saja sudah
 
 17
 00:00:17,340 --> 00:00:18,740
@@ -76,11 +76,11 @@ terlalu curam di
 
 20
 00:00:21,080 --> 00:00:22,200
-atas 45°,
+atas 45 derajat,
 
 21
 00:00:22,740 --> 00:00:23,860
-beban lutet langsung
+beban lutut langsung
 
 22
 00:00:23,860 --> 00:00:24,880
@@ -88,7 +88,7 @@ melonjak drastis.
 
 23
 00:00:24,880 --> 00:00:26,020
-standar tangga rumah
+Standar tangga rumah
 
 24
 00:00:26,020 --> 00:00:27,260
@@ -100,7 +100,7 @@ sudut ideal 30
 
 26
 00:00:28,580 --> 00:00:30,640
--35 derajat tinggi
+sampai 35 derajat. Tinggi
 
 27
 00:00:30,640 --> 00:00:32,040
@@ -108,7 +108,7 @@ tanjakan idealnya 17
 
 28
 00:00:32,040 --> 00:00:34,280
--18 cm dengan
+sampai 18 sentimeter, dengan
 
 29
 00:00:34,280 --> 00:00:35,580
@@ -116,19 +116,19 @@ lebar pijakan 28
 
 30
 00:00:35,580 --> 00:00:38,000
--30 cm patokan
+sampai 30 sentimeter. Patokan
 
 31
 00:00:38,000 --> 00:00:39,740
-cepatnya pakai rumus belondel,
+cepatnya pakai rumus Blondel:
 
 32
 00:00:40,060 --> 00:00:40,860
-2 kali tinggi,
+2 kali tinggi
 
 33
 00:00:41,260 --> 00:00:42,380
-tanjakan ditambah lebar,
+tanjakan ditambah lebar
 
 34
 00:00:42,760 --> 00:00:44,280
@@ -136,11 +136,11 @@ pijakan hasilnya wajib
 
 35
 00:00:44,280 --> 00:00:46,760
-60 -65 cm
+60 sampai 65 sentimeter,
 
 36
 00:00:46,760 --> 00:00:48,120
-dan harus ragam
+dan harus seragam
 
 37
 00:00:48,120 --> 00:00:49,260
@@ -148,35 +148,35 @@ dari bawah sampai
 
 38
 00:00:49,260 --> 00:00:50,580
-atas Coba cek
+atas. Coba cek
 
 39
 00:00:50,580 --> 00:00:51,480
-tangga di rumah Mu,
+tangga di rumahmu,
 
 40
 00:00:51,820 --> 00:00:52,380
-pas naik,
+pas naik
 
 41
 00:00:52,640 --> 00:00:53,780
-enak, atau malas
+enak atau malah
 
 42
 00:00:53,780 --> 00:00:54,760
-sering bikin kesandung,
+sering bikin kesandung?
 
 43
 00:00:55,020 --> 00:00:56,180
-cerita di kolom komentar,
+Cerita di kolom komentar,
 
 44
 00:00:56,480 --> 00:00:57,240
-dan follow dikit
+dan follow Dikit
 
 45
 00:00:57,240 --> 00:00:58,180
-lagi engineer buat
+Lagi Engineer buat
 
 46
 00:00:58,180 --> 00:00:59,420

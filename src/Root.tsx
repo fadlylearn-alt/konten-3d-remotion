@@ -58,6 +58,8 @@ import { Video54TembokLembapTrasram } from './videos/tembok-lembap-trasram/Video
 import { VIDEO54_TOTAL_FRAMES, VIDEO54_FPS } from './videos/tembok-lembap-trasram/timeline';
 import { Video55PipaDalamKolomBeton } from './videos/pipa-dalam-kolom-beton/Video55PipaDalamKolomBeton';
 import { VIDEO55_TOTAL_FRAMES, VIDEO55_FPS } from './videos/pipa-dalam-kolom-beton/timeline';
+import { Video56RumusBlondelTangga } from './videos/rumus-blondel-tangga/Video56RumusBlondelTangga';
+import { VIDEO56_TOTAL_FRAMES, VIDEO56_FPS } from './videos/rumus-blondel-tangga/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -307,6 +309,14 @@ export const Root: React.FC = () => (
       component={Video55PipaDalamKolomBeton}
       durationInFrames={VIDEO55_TOTAL_FRAMES}
       fps={VIDEO55_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video56RumusBlondelTangga"
+      component={Video56RumusBlondelTangga}
+      durationInFrames={VIDEO56_TOTAL_FRAMES}
+      fps={VIDEO56_FPS}
       width={1080}
       height={1920}
     />
