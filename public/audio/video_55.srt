@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:01,100
+Tukang sering membobuk
+
+2
+00:00:01,100 --> 00:00:01,940
+tiyang beton kolom
+
+3
+00:00:01,940 --> 00:00:02,820
+cuma buat menanam
+
+4
+00:00:02,820 --> 00:00:03,760
+pipa paralon air
+
+5
+00:00:03,760 --> 00:00:04,900
+hujan atau pipa
+
+6
+00:00:04,900 --> 00:00:06,520
+listrik biar kelihatan rapi.
+
+7
+00:00:06,840 --> 00:00:07,580
+Stop sekarang juga.
+
+8
+00:00:08,020 --> 00:00:08,920
+Itu cubakan maut,
+
+9
+00:00:09,100 --> 00:00:09,840
+secara struktur,
+
+10
+00:00:10,260 --> 00:00:10,940
+kolom beton adalah
+
+11
+00:00:10,940 --> 00:00:11,840
+tulang punggung yang
+
+12
+00:00:11,840 --> 00:00:12,860
+menopang seluruh buban
+
+13
+00:00:12,860 --> 00:00:14,020
+atap dan lantai dua.
+
+14
+00:00:14,460 --> 00:00:15,380
+Saat pipa ukuran
+
+15
+00:00:15,380 --> 00:00:16,580
+tiga inchi dimasukkan
+
+16
+00:00:16,580 --> 00:00:17,520
+ketengah kolom,
+
+17
+00:00:17,700 --> 00:00:18,640
+luas penampang beton
+
+18
+00:00:18,640 --> 00:00:20,640
+efektif langsung menyusut drastis,
+
+19
+00:00:20,940 --> 00:00:21,920
+bahkan bisa memutus
+
+20
+00:00:21,920 --> 00:00:22,960
+ikatan besi begal
+
+21
+00:00:22,960 --> 00:00:23,640
+di dalamnya.
+
+22
+00:00:23,940 --> 00:00:24,520
+Akibatnya,
+
+23
+00:00:24,880 --> 00:00:26,160
+begitu ada beban berlebi,
+
+24
+00:00:26,580 --> 00:00:28,180
+atau guncangan gemparingan.
+
+25
+00:00:28,180 --> 00:00:29,300
+kolom tidak lagi
+
+26
+00:00:29,300 --> 00:00:30,740
+lentur menahan tekanan,
+
+27
+00:00:31,020 --> 00:00:32,300
+melainkan langsung patah
+
+28
+00:00:32,300 --> 00:00:33,480
+getas persis di
+
+29
+00:00:33,480 --> 00:00:34,540
+jalur pipa tersebut.
+
+30
+00:00:34,840 --> 00:00:35,840
+Standard teknik sibil
+
+31
+00:00:35,840 --> 00:00:37,140
+melarang keras menanampi
+
+32
+00:00:37,140 --> 00:00:38,080
+pasaluran di dalam
+
+33
+00:00:38,080 --> 00:00:39,560
+kolom atau balok struktur.
+
+34
+00:00:39,940 --> 00:00:41,140
+jalur pipa wajib
+
+35
+00:00:41,140 --> 00:00:42,280
+lewat shavkusus,
+
+36
+00:00:42,480 --> 00:00:43,380
+menempel di luar
+
+37
+00:00:43,380 --> 00:00:44,960
+lalu ditutup boxkipsum,
+
+38
+00:00:45,140 --> 00:00:46,120
+atau ditanam di
+
+39
+00:00:46,120 --> 00:00:47,220
+dinding batah biasa
+
+40
+00:00:47,220 --> 00:00:49,120
+yang bukan penopang beban.
+
+41
+00:00:49,420 --> 00:00:50,240
+Pernah lihat proyek
+
+42
+00:00:50,240 --> 00:00:51,000
+yang nekat tanam
+
+43
+00:00:51,000 --> 00:00:51,680
+pipa di dalam
+
+44
+00:00:51,680 --> 00:00:52,740
+tiang beton kaya gini?
+
+45
+00:00:53,020 --> 00:00:53,980
+Tulis pengalaman mudik
+
+46
+00:00:53,980 --> 00:00:55,240
+komentar dan follow
+
+47
+00:00:55,240 --> 00:00:56,260
+dikit lagi engineer
+
+48
+00:00:56,260 --> 00:00:57,480
+buat simulasi teknik
+
+49
+00:00:57,480 --> 00:00:58,440
+cipil tiap hari.
