@@ -1,0 +1,5 @@
+Tukang sering membobok tiang beton kolom cuma buat menanam pipa paralon air hujan atau pipa listrik biar kelihatan rapi? Stop sekarang juga, itu jebakan maut!
+Secara struktur, kolom beton adalah tulang punggung yang menopang seluruh beban atap dan lantai dua. Saat pipa ukuran tiga inci dimasukkan ke tengah kolom, luas penampang beton efektif langsung menyusut drastis, bahkan bisa memutus ikatan besi begel di dalamnya.
+Akibatnya, begitu ada beban berlebih atau guncangan gempa ringan, kolom tidak lagi lentur menahan tekanan, melainkan langsung patah getas persis di jalur pipa tersebut.
+Standar teknik sipil melarang keras menanam pipa saluran di dalam kolom atau balok struktur. Jalur pipa wajib lewat shaft khusus, menempel di luar lalu ditutup boks gipsum, atau ditanam di dinding bata biasa yang bukan penopang beban.
+Pernah lihat proyek yang nekat tanam pipa di dalam tiang beton kayak gini? Tulis pengalamanmu di komentar, dan follow Dikit Lagi Engineer buat simulasi teknik sipil tiap hari!
