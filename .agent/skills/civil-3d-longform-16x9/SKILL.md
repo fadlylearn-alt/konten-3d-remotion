@@ -82,11 +82,14 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
    ```
 4. **Build Komponen & Render Cloud:** Lengkapi adegan bab di `src/longform/episodes/<slug>/`, daftarkan ke `src/Root.tsx`, lulus `npx tsc --noEmit` (0 error), commit & push, lalu jalankan workflow **`Render Longform 16x9 Matrix`**.
 5. **Delivery Bersih:** Unduh bundle final dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) di folder `"Antigravity Project"`.
-6. **Sinkronisasi Metadata & Caption ke Google Sheets (WAJIB):**
-   - Setelah file `-chapters.txt` tersedia, susun otomatis: **Judul**, **Caption TikTok** (teaser singkat), **Caption/Deskripsi YouTube** (WAJIB menyertakan daftar timestamp chapter dari file `<output_name>-chapters.txt`), dan **Hashtag / Tags**.
-   - **Default murni konten edukasi TANPA sisipan produk/affiliate**, kecuali jika user pada prompt produksi secara eksplisit meminta `konten+affiliate`.
-   - Langsung jalankan:
+6. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
+   - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
+   - **Struktur baku hanya 3 kolom:** `Tanggal` | `Episode` | `Caption` (1 caption universal untuk IG, TikTok, dan YouTube: judul/hook + ringkasan + daftar timestamp chapter dari `<output_name>-chapters.txt` + 1 baris kosong + hashtag di bagian bawah dalam sel yang sama). **DILARANG** memisah kolom caption per platform atau menambah kolom baru.
+   - **Format baku:** Header `A1:C1` bold + `MIDDLE` + freeze baris 1; seluruh baris data `A2:C1000` wajib rata atas (**`verticalAlignment = TOP`**) dan **`wrapStrategy = WRAP`** (`CENTER` untuk kolom `A` & `B`, `LEFT` untuk kolom `C`).
+   - **Default murni edukasi TANPA affiliate**, kecuali jika prompt episode secara eksplisit meminta `konten+affiliate`.
+   - **Eksekusi otomatis di akhir setiap episode (setelah `-chapters.txt` tersedia):**
      ```bash
-     python scripts/sync_caption_gsheets.py --episode <slug> --format Long-form --judul "<judul>" --caption-tiktok "<caption tiktok>" --caption-youtube "<deskripsi youtube + chapters>" --tags "<hashtag/tags>" --status "Siap Upload"
+     python scripts/sync_caption_gsheets.py --episode <slug> --caption "<judul/hook + ringkasan + chapters + baris kosong + hashtag>"
      ```
-   - **Aturan keamanan:** DILARANG menaruh Spreadsheet ID, URL spreadsheet, token, atau email pribadi di repo/log/commit/`SKILL.md`. ID hanya dibaca dari `.env` lokal (`CONTENT_SHEET_ID`) atau dicari otomatis oleh skrip via `gsheets`/`gdrive` CLI.
+     (bisa juga memisahkan hashtag dengan `--hashtags "<hashtag>"` dan opsional `--tanggal YYYY-MM-DD`).
+   - **Keamanan repo public:** DILARANG menaruh Spreadsheet ID, Folder ID, URL spreadsheet, token, atau email pribadi di kode, log, commit, maupun `SKILL.md`.

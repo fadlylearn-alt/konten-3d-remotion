@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Sync content captions & metadata directly to a native Google Sheet via `gsheets` CLI.
+"""Sync universal content captions to the 3-column native Google Sheet via `gsheets` CLI.
+
+Permanent sheet schema (`Database Konten - Dikit Lagi Engineer`, tab `Konten`):
+- Column A: Tanggal (YYYY-MM-DD, WIB)
+- Column B: Episode (e.g. long01, ep54, ep55, ep56)
+- Column C: Caption (1 universal caption for IG/TikTok/YouTube + blank line + hashtags)
 
 Rules:
-- Never hardcode Spreadsheet IDs, URLs, emails, or tokens in code or logs.
-- Reads CONTENT_SHEET_ID from environment or local `.env` (gitignored).
-- Falls back to looking up the sheet by exact title via `gsheets` / `gdrive` CLI.
-- Performs upsert on tab `Konten` keyed by column B (`Episode`).
+- Never hardcode Spreadsheet IDs, Folder IDs, URLs, emails, or tokens.
+- Reads CONTENT_SHEET_ID ONLY from environment or local `.env` (gitignored).
+- Upserts by Column B (`Episode`).
+- Always enforces `verticalAlignment = TOP` and `wrapStrategy = WRAP` on the written row.
 """
 
 from __future__ import annotations
@@ -22,18 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-SHEET_TITLE = "Database Konten - Dikit Lagi Engineer"
 TAB_NAME = "Konten"
-HEADERS = [
-    "Tanggal",
-    "Episode",
-    "Format",
-    "Judul",
-    "Caption TikTok",
-    "Caption YouTube",
-    "Hashtag / Tags",
-    "Status",
-]
 WIB = timezone(timedelta(hours=7))
 
 
@@ -103,40 +97,8 @@ def _resolve_sheet_id() -> str:
     if dotenv_val:
         return dotenv_val
 
-    # Fallback lookup by exact sheet name via gsheets CLI
-    try:
-        out = _run_cli(["gsheets", "readonly", "list", SHEET_TITLE, "--json"])
-        items = json.loads(out) if out.strip() else []
-        if isinstance(items, dict):
-            items = items.get("files") or items.get("spreadsheets") or []
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            name = (item.get("name") or item.get("title") or "").strip()
-            sid = (item.get("id") or item.get("spreadsheetId") or "").strip()
-            if name == SHEET_TITLE and sid:
-                return sid
-    except Exception:
-        pass
-
-    # Secondary fallback via gdrive CLI if available
-    if shutil.which("gdrive"):
-        out = _run_cli(
-            ["gdrive", "readonly", "search", "--name-exact", SHEET_TITLE, "--json"]
-        )
-        items = json.loads(out) if out.strip() else []
-        if isinstance(items, dict):
-            items = items.get("files") or []
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            sid = (item.get("id") or "").strip()
-            if sid:
-                return sid
-
     raise RuntimeError(
-        "CONTENT_SHEET_ID tidak ditemukan di environment/.env dan spreadsheet "
-        f"'{SHEET_TITLE}' tidak ditemukan lewat gsheets/gdrive CLI."
+        "CONTENT_SHEET_ID tidak ditemukan di environment maupun file .env lokal."
     )
 
 
@@ -150,8 +112,18 @@ def _extract_rows(payload: Any) -> list[list[str]]:
     return []
 
 
-def _read_existing_episodes(sheet_id: str) -> tuple[dict[str, int], dict[int, str]]:
-    """Return (episode_lower -> 1-based row number, row number -> existing date)."""
+def _get_tab_sheet_id(spreadsheet_id: str, tab_name: str) -> int:
+    out = _run_cli(["gsheets", "readonly", "info", spreadsheet_id, "--json"])
+    info = json.loads(out) if out.strip() else {}
+    for sheet in info.get("sheets", []):
+        props = sheet.get("properties", {}) if isinstance(sheet, dict) else {}
+        if props.get("title") == tab_name:
+            return int(props.get("sheetId", 0))
+    return 0
+
+
+def _read_existing_episodes(sheet_id: str) -> tuple[dict[str, int], dict[int, str], int]:
+    """Return (episode_lower -> 1-based row number, row number -> existing date, next row)."""
     out = _run_cli(["gsheets", "readonly", "read", sheet_id, f"{TAB_NAME}!A:B", "--json"])
     rows = _extract_rows(json.loads(out) if out.strip() else [])
     episode_map: dict[str, int] = {}
@@ -165,63 +137,113 @@ def _read_existing_episodes(sheet_id: str) -> tuple[dict[str, int], dict[int, st
             episode_map[ep_val.lower()] = idx
             if date_val:
                 date_map[idx] = date_val
-    return episode_map, date_map
+    next_row = max(len(rows) + 1, 2)
+    return episode_map, date_map, next_row
 
 
-def _execute_batch(sheet_id: str, ops: list[dict[str, Any]]) -> None:
+def _execute_temp_json(cmd_prefix: list[str], payload: Any, prefix: str) -> None:
     tmp_path: Path | None = None
     try:
         with tempfile.NamedTemporaryFile(
             mode="w",
             suffix=".json",
-            prefix="gsheets_sync_",
+            prefix=prefix,
             encoding="utf-8",
             delete=False,
         ) as tmp:
-            json.dump(ops, tmp, ensure_ascii=False)
+            json.dump(payload, tmp, ensure_ascii=False)
             tmp_path = Path(tmp.name)
-        _run_cli(
-            [
-                "gsheets",
-                "mutate",
-                "batch",
-                sheet_id,
-                "-f",
-                str(tmp_path),
-                "--value-input",
-                "RAW",
-            ]
-        )
+        _run_cli([*cmd_prefix, "-f", str(tmp_path)])
     finally:
         if tmp_path is not None:
             tmp_path.unlink(missing_ok=True)
 
 
+def _enforce_row_format(spreadsheet_id: str, tab_sheet_id: int, row_num: int) -> None:
+    """Guarantee TOP vertical alignment, WRAP text, and standard horizontal alignment."""
+    start_r = row_num - 1
+    end_r = row_num
+    raw_requests = {
+        "requests": [
+            {
+                "repeatCell": {
+                    "range": {
+                        "sheetId": tab_sheet_id,
+                        "startRowIndex": start_r,
+                        "endRowIndex": end_r,
+                        "startColumnIndex": 0,
+                        "endColumnIndex": 2,
+                    },
+                    "cell": {
+                        "userEnteredFormat": {
+                            "horizontalAlignment": "CENTER",
+                            "verticalAlignment": "TOP",
+                            "wrapStrategy": "WRAP",
+                        }
+                    },
+                    "fields": "userEnteredFormat(horizontalAlignment,verticalAlignment,wrapStrategy)",
+                }
+            },
+            {
+                "repeatCell": {
+                    "range": {
+                        "sheetId": tab_sheet_id,
+                        "startRowIndex": start_r,
+                        "endRowIndex": end_r,
+                        "startColumnIndex": 2,
+                        "endColumnIndex": 3,
+                    },
+                    "cell": {
+                        "userEnteredFormat": {
+                            "horizontalAlignment": "LEFT",
+                            "verticalAlignment": "TOP",
+                            "wrapStrategy": "WRAP",
+                        }
+                    },
+                    "fields": "userEnteredFormat(horizontalAlignment,verticalAlignment,wrapStrategy)",
+                }
+            },
+        ]
+    }
+    _execute_temp_json(
+        ["gsheets", "mutate", "raw-batch", spreadsheet_id],
+        raw_requests,
+        "gsheets_fmt_",
+    )
+
+
+def _compose_caption(caption: str, hashtags: str | None) -> str:
+    body = caption.strip()
+    if hashtags and hashtags.strip():
+        tags = hashtags.strip()
+        if body:
+            return f"{body}\n\n{tags}"
+        return tags
+    return body
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Upsert metadata & caption episode ke tab 'Konten' di Google Sheets."
+        description=(
+            "Upsert caption universal ke tab 'Konten' (3 kolom: Tanggal, Episode, Caption) "
+            "dengan format rata atas (TOP) dan WRAP."
+        )
     )
     parser.add_argument("--episode", required=True, help="Kode episode, mis. ep54 atau long01")
     parser.add_argument(
-        "--format",
-        dest="content_format",
+        "--caption",
         required=True,
-        choices=["Short", "Long-form"],
-        help="Format konten: Short atau Long-form",
-    )
-    parser.add_argument("--judul", required=True, help="Judul video/konten")
-    parser.add_argument("--caption-tiktok", required=True, help="Caption TikTok")
-    parser.add_argument("--caption-youtube", required=True, help="Caption/deskripsi YouTube")
-    parser.add_argument("--tags", required=True, help="Hashtag atau tags")
-    parser.add_argument(
-        "--status",
-        default="Siap Upload",
-        help="Status konten (default: Siap Upload)",
+        help="1 caption universal (IG/TikTok/YouTube) beserta hashtag di bawahnya.",
     )
     parser.add_argument(
-        "--update-date",
-        action="store_true",
-        help="Perbarui kolom Tanggal ke hari ini (WIB) walau episode sudah ada.",
+        "--hashtags",
+        default="",
+        help="Opsional: hashtag yang otomatis digabung di ujung Caption dipisah 1 baris kosong.",
+    )
+    parser.add_argument(
+        "--tanggal",
+        default="",
+        help="Opsional: tanggal format YYYY-MM-DD (default: hari ini WIB).",
     )
     return parser.parse_args()
 
@@ -236,45 +258,32 @@ def main() -> int:
     sheet_id: str | None = None
     try:
         sheet_id = _resolve_sheet_id()
-        episode_map, date_map = _read_existing_episodes(sheet_id)
+        tab_sheet_id = _get_tab_sheet_id(sheet_id, TAB_NAME)
+        episode_map, date_map, next_row = _read_existing_episodes(sheet_id)
         today_wib = datetime.now(WIB).strftime("%Y-%m-%d")
-        ep_key = args.episode.strip().lower()
+        episode_clean = args.episode.strip()
+        ep_key = episode_clean.lower()
+        final_caption = _compose_caption(args.caption, args.hashtags)
 
         existing_row = episode_map.get(ep_key)
         if existing_row is not None:
-            row_date = today_wib if args.update_date else (date_map.get(existing_row) or today_wib)
-            row_values = [
-                row_date,
-                args.episode.strip(),
-                args.content_format,
-                args.judul.strip(),
-                args.caption_tiktok.strip(),
-                args.caption_youtube.strip(),
-                args.tags.strip(),
-                args.status.strip(),
-            ]
-            target_range = f"{TAB_NAME}!A{existing_row}:H{existing_row}"
-            _execute_batch(
-                sheet_id,
-                [{"op": "write", "range": target_range, "data": [row_values], "value_input": "RAW"}],
-            )
-            print(f"[UPDATED] {args.episode.strip()} ({args.content_format}) -> {TAB_NAME} baris {existing_row}")
+            row_num = existing_row
+            row_date = args.tanggal.strip() or date_map.get(existing_row) or today_wib
+            action = "UPDATED"
         else:
-            row_values = [
-                today_wib,
-                args.episode.strip(),
-                args.content_format,
-                args.judul.strip(),
-                args.caption_tiktok.strip(),
-                args.caption_youtube.strip(),
-                args.tags.strip(),
-                args.status.strip(),
-            ]
-            _execute_batch(
-                sheet_id,
-                [{"op": "append", "range": f"{TAB_NAME}!A:H", "data": [row_values], "value_input": "RAW"}],
-            )
-            print(f"[APPENDED] {args.episode.strip()} ({args.content_format}) -> {TAB_NAME} (tanggal WIB {today_wib})")
+            row_num = next_row
+            row_date = args.tanggal.strip() or today_wib
+            action = "APPENDED"
+
+        row_values = [row_date, episode_clean, final_caption]
+        target_range = f"{TAB_NAME}!A{row_num}:C{row_num}"
+        _execute_temp_json(
+            ["gsheets", "mutate", "batch", sheet_id, "--value-input", "RAW"],
+            [{"op": "write", "range": target_range, "data": [row_values], "value_input": "RAW"}],
+            "gsheets_sync_",
+        )
+        _enforce_row_format(sheet_id, tab_sheet_id, row_num)
+        print(f"[{action}] {episode_clean} -> {TAB_NAME} baris {row_num} ({row_date}, TOP+WRAP)")
         return 0
     except Exception as exc:
         print(f"[ERROR] {_sanitize_error(str(exc), sheet_id)}", file=sys.stderr)
