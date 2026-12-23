@@ -3,14 +3,19 @@
 
 Permanent sheet schema (`Database Konten - Dikit Lagi Engineer`, tab `Konten`):
 - Column A: Tanggal (YYYY-MM-DD, WIB)
-- Column B: Episode (e.g. long01, ep54, ep55, ep56)
+- Column B: Episode (e.g. ep40, ep41, ..., ep56, long01)
 - Column C: Caption (1 universal caption for IG/TikTok/YouTube + blank line + hashtags)
+
+Ordering (ALWAYS enforced automatically via natural numeric sort):
+- Priority 0: Shorts `ep<number>` sorted numerically ascending (ep9 < ep40 < ep41 < ... < ep56)
+- Priority 1: Long-form `long<number>` sorted numerically ascending (long01, long02, ...)
+- Priority 2: Other formats sorted alphabetically at the bottom
 
 Rules:
 - Never hardcode Spreadsheet IDs, Folder IDs, URLs, emails, or tokens.
 - Reads CONTENT_SHEET_ID ONLY from environment or local `.env` (gitignored).
-- Upserts by Column B (`Episode`).
-- Always enforces `verticalAlignment = TOP` and `wrapStrategy = WRAP` on the written row.
+- Deduplicates by Column B (`Episode`), keeping the latest row.
+- Always enforces `verticalAlignment = TOP` and `wrapStrategy = WRAP` on all data rows.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +35,8 @@ from typing import Any
 
 TAB_NAME = "Konten"
 WIB = timezone(timedelta(hours=7))
+RE_EP = re.compile(r"^ep(\d+)$", re.IGNORECASE)
+RE_LONG = re.compile(r"^long(\d+)$", re.IGNORECASE)
 
 
 def _repo_root() -> Path:
@@ -122,23 +130,47 @@ def _get_tab_sheet_id(spreadsheet_id: str, tab_name: str) -> int:
     return 0
 
 
-def _read_existing_episodes(sheet_id: str) -> tuple[dict[str, int], dict[int, str], int]:
-    """Return (episode_lower -> 1-based row number, row number -> existing date, next row)."""
-    out = _run_cli(["gsheets", "readonly", "read", sheet_id, f"{TAB_NAME}!A:B", "--json"])
-    rows = _extract_rows(json.loads(out) if out.strip() else [])
-    episode_map: dict[str, int] = {}
-    date_map: dict[int, str] = {}
-    for idx, row in enumerate(rows, start=1):
-        if idx == 1:
+def _episode_sort_key(episode: str) -> tuple[int, int, str]:
+    ep = episode.strip().lower()
+    m_ep = RE_EP.match(ep)
+    if m_ep:
+        return (0, int(m_ep.group(1)), ep)
+    m_long = RE_LONG.match(ep)
+    if m_long:
+        return (1, int(m_long.group(1)), ep)
+    return (2, 0, ep)
+
+
+def _read_data_rows(sheet_id: str) -> tuple[list[list[str]], int]:
+    """Read `Konten!A2:C`, returning (raw_rows_normalized_to_3_cols, raw_row_count)."""
+    out = _run_cli(["gsheets", "readonly", "read", sheet_id, f"{TAB_NAME}!A2:C", "--json"])
+    raw_rows = _extract_rows(json.loads(out) if out.strip() else [])
+    normalized: list[list[str]] = []
+    for row in raw_rows:
+        col_a = row[0] if len(row) >= 1 else ""
+        col_b = row[1] if len(row) >= 2 else ""
+        col_c = row[2] if len(row) >= 3 else ""
+        normalized.append([col_a, col_b, col_c])
+    return normalized, len(raw_rows)
+
+
+def _deduplicate_rows(raw_rows: list[list[str]]) -> tuple[dict[str, list[str]], list[list[str]]]:
+    """Return (episode_lower -> latest row, non-empty rows with blank episode).
+
+    Existing cell contents are preserved verbatim without modifying caption text.
+    """
+    by_ep: dict[str, list[str]] = {}
+    no_ep: list[list[str]] = []
+    for row in raw_rows:
+        if not any(cell.strip() for cell in row):
             continue
-        date_val = row[0].strip() if len(row) >= 1 else ""
-        ep_val = row[1].strip() if len(row) >= 2 else ""
-        if ep_val:
-            episode_map[ep_val.lower()] = idx
-            if date_val:
-                date_map[idx] = date_val
-    next_row = max(len(rows) + 1, 2)
-    return episode_map, date_map, next_row
+        ep_key = row[1].strip().lower()
+        if not ep_key:
+            no_ep.append(row)
+        else:
+            # Keeping latest/last occurrence if duplicate exists
+            by_ep[ep_key] = row
+    return by_ep, no_ep
 
 
 def _execute_temp_json(cmd_prefix: list[str], payload: Any, prefix: str) -> None:
@@ -159,18 +191,18 @@ def _execute_temp_json(cmd_prefix: list[str], payload: Any, prefix: str) -> None
             tmp_path.unlink(missing_ok=True)
 
 
-def _enforce_row_format(spreadsheet_id: str, tab_sheet_id: int, row_num: int) -> None:
-    """Guarantee TOP vertical alignment, WRAP text, and standard horizontal alignment."""
-    start_r = row_num - 1
-    end_r = row_num
+def _enforce_range_format(spreadsheet_id: str, tab_sheet_id: int, end_row_num: int) -> None:
+    """Guarantee TOP vertical alignment, WRAP text, and standard horizontal alignment on A2:C{end_row_num}."""
+    if end_row_num < 2:
+        return
     raw_requests = {
         "requests": [
             {
                 "repeatCell": {
                     "range": {
                         "sheetId": tab_sheet_id,
-                        "startRowIndex": start_r,
-                        "endRowIndex": end_r,
+                        "startRowIndex": 1,
+                        "endRowIndex": end_row_num,
                         "startColumnIndex": 0,
                         "endColumnIndex": 2,
                     },
@@ -188,8 +220,8 @@ def _enforce_row_format(spreadsheet_id: str, tab_sheet_id: int, row_num: int) ->
                 "repeatCell": {
                     "range": {
                         "sheetId": tab_sheet_id,
-                        "startRowIndex": start_r,
-                        "endRowIndex": end_r,
+                        "startRowIndex": 1,
+                        "endRowIndex": end_row_num,
                         "startColumnIndex": 2,
                         "endColumnIndex": 3,
                     },
@@ -225,14 +257,18 @@ def _compose_caption(caption: str, hashtags: str | None) -> str:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Upsert caption universal ke tab 'Konten' (3 kolom: Tanggal, Episode, Caption) "
-            "dengan format rata atas (TOP) dan WRAP."
+            "Upsert dan auto-sort caption universal di tab 'Konten' "
+            "(3 kolom: Tanggal, Episode, Caption) dengan format rata atas (TOP) dan WRAP."
         )
     )
-    parser.add_argument("--episode", required=True, help="Kode episode, mis. ep54 atau long01")
+    parser.add_argument(
+        "--sort-only",
+        action="store_true",
+        help="Urutkan ulang & deduplikasi tab 'Konten' tanpa mengubah isi caption mana pun.",
+    )
+    parser.add_argument("--episode", help="Kode episode, mis. ep54 atau long01")
     parser.add_argument(
         "--caption",
-        required=True,
         help="1 caption universal (IG/TikTok/YouTube) beserta hashtag di bawahnya.",
     )
     parser.add_argument(
@@ -245,7 +281,13 @@ def parse_args() -> argparse.Namespace:
         default="",
         help="Opsional: tanggal format YYYY-MM-DD (default: hari ini WIB).",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if not args.sort_only:
+        if not args.episode or not args.episode.strip():
+            parser.error("--episode wajib diisi kecuali menggunakan --sort-only.")
+        if args.caption is None or not args.caption.strip():
+            parser.error("--caption wajib diisi kecuali menggunakan --sort-only.")
+    return args
 
 
 def main() -> int:
@@ -259,31 +301,66 @@ def main() -> int:
     try:
         sheet_id = _resolve_sheet_id()
         tab_sheet_id = _get_tab_sheet_id(sheet_id, TAB_NAME)
-        episode_map, date_map, next_row = _read_existing_episodes(sheet_id)
-        today_wib = datetime.now(WIB).strftime("%Y-%m-%d")
-        episode_clean = args.episode.strip()
-        ep_key = episode_clean.lower()
-        final_caption = _compose_caption(args.caption, args.hashtags)
+        raw_rows, raw_count = _read_data_rows(sheet_id)
+        by_ep, no_ep = _deduplicate_rows(raw_rows)
 
-        existing_row = episode_map.get(ep_key)
-        if existing_row is not None:
-            row_num = existing_row
-            row_date = args.tanggal.strip() or date_map.get(existing_row) or today_wib
-            action = "UPDATED"
-        else:
-            row_num = next_row
-            row_date = args.tanggal.strip() or today_wib
-            action = "APPENDED"
+        action_label = "SORTED"
+        target_ep_clean = ""
+        if not args.sort_only:
+            today_wib = datetime.now(WIB).strftime("%Y-%m-%d")
+            target_ep_clean = args.episode.strip()
+            ep_key = target_ep_clean.lower()
+            final_caption = _compose_caption(args.caption, args.hashtags)
+            if ep_key in by_ep:
+                existing_date = by_ep[ep_key][0].strip()
+                row_date = args.tanggal.strip() or existing_date or today_wib
+                action_label = "UPDATED"
+            else:
+                row_date = args.tanggal.strip() or today_wib
+                action_label = "APPENDED"
+            by_ep[ep_key] = [row_date, target_ep_clean, final_caption]
 
-        row_values = [row_date, episode_clean, final_caption]
-        target_range = f"{TAB_NAME}!A{row_num}:C{row_num}"
+        sorted_rows = sorted(by_ep.values(), key=lambda r: _episode_sort_key(r[1]))
+        sorted_rows.extend(no_ep)
+
+        old_end_row = raw_count + 1
+        new_end_row = len(sorted_rows) + 1
+        clear_end_row = max(old_end_row, new_end_row, 2)
+
+        batch_ops: list[dict[str, Any]] = [
+            {"op": "clear", "range": f"{TAB_NAME}!A2:C{clear_end_row}"}
+        ]
+        if sorted_rows:
+            batch_ops.append(
+                {
+                    "op": "write",
+                    "range": f"{TAB_NAME}!A2:C{new_end_row}",
+                    "data": sorted_rows,
+                    "value_input": "RAW",
+                }
+            )
         _execute_temp_json(
             ["gsheets", "mutate", "batch", sheet_id, "--value-input", "RAW"],
-            [{"op": "write", "range": target_range, "data": [row_values], "value_input": "RAW"}],
+            batch_ops,
             "gsheets_sync_",
         )
-        _enforce_row_format(sheet_id, tab_sheet_id, row_num)
-        print(f"[{action}] {episode_clean} -> {TAB_NAME} baris {row_num} ({row_date}, TOP+WRAP)")
+        _enforce_range_format(sheet_id, tab_sheet_id, clear_end_row)
+
+        if args.sort_only:
+            removed_dups_or_blanks = raw_count - len(sorted_rows)
+            print(
+                f"[SORTED] {TAB_NAME}: {len(sorted_rows)} baris data terurut natural "
+                f"(bersih duplikat/kosong: {max(removed_dups_or_blanks, 0)}, TOP+WRAP)"
+            )
+        else:
+            pos = next(
+                (i + 2 for i, r in enumerate(sorted_rows) if r[1].strip().lower() == target_ep_clean.lower()),
+                -1,
+            )
+            print(
+                f"[{action_label}] {target_ep_clean} -> {TAB_NAME} baris {pos} "
+                f"(total {len(sorted_rows)} baris terurut natural, TOP+WRAP)"
+            )
         return 0
     except Exception as exc:
         print(f"[ERROR] {_sanitize_error(str(exc), sheet_id)}", file=sys.stderr)
