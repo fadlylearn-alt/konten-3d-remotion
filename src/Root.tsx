@@ -56,6 +56,8 @@ import { Video53BobokKolomStrukturRuangTamu } from './videos/bobok-kolom-struktu
 import { VIDEO53_TOTAL_FRAMES, VIDEO53_FPS } from './videos/bobok-kolom-struktur/timeline';
 import { Video54TembokLembapTrasram } from './videos/tembok-lembap-trasram/Video54TembokLembapTrasram';
 import { VIDEO54_TOTAL_FRAMES, VIDEO54_FPS } from './videos/tembok-lembap-trasram/timeline';
+import { Video55PipaDalamKolomBeton } from './videos/pipa-dalam-kolom-beton/Video55PipaDalamKolomBeton';
+import { VIDEO55_TOTAL_FRAMES, VIDEO55_FPS } from './videos/pipa-dalam-kolom-beton/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -297,6 +299,14 @@ export const Root: React.FC = () => (
       component={Video54TembokLembapTrasram}
       durationInFrames={VIDEO54_TOTAL_FRAMES}
       fps={VIDEO54_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video55PipaDalamKolomBeton"
+      component={Video55PipaDalamKolomBeton}
+      durationInFrames={VIDEO55_TOTAL_FRAMES}
+      fps={VIDEO55_FPS}
       width={1080}
       height={1920}
     />
