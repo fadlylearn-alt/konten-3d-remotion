@@ -66,6 +66,8 @@ import { Video58TacomaNarrows } from './videos/tacoma-narrows/Video58TacomaNarro
 import { VIDEO58_TOTAL_FRAMES, VIDEO58_FPS } from './videos/tacoma-narrows/timeline';
 import { Video59CiticorpCenter } from './videos/citicorp-center/Video59CiticorpCenter';
 import { VIDEO59_TOTAL_FRAMES, VIDEO59_FPS } from './videos/citicorp-center/timeline';
+import { Video60MenaraPisa } from './videos/menara-pisa/Video60MenaraPisa';
+import { VIDEO60_TOTAL_FRAMES, VIDEO60_FPS } from './videos/menara-pisa/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -347,6 +349,14 @@ export const Root: React.FC = () => (
       component={Video59CiticorpCenter}
       durationInFrames={VIDEO59_TOTAL_FRAMES}
       fps={VIDEO59_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video60MenaraPisa"
+      component={Video60MenaraPisa}
+      durationInFrames={VIDEO60_TOTAL_FRAMES}
+      fps={VIDEO60_FPS}
       width={1080}
       height={1920}
     />

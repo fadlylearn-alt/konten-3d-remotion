@@ -1,14 +1,14 @@
 1
 00:00:00,000 --> 00:00:00,840
-Di bangun sejak
+Dibangun sejak
 
 2
 00:00:00,840 --> 00:00:02,700
-tahun 1700 -73,
+tahun 1173,
 
 3
 00:00:03,020 --> 00:00:04,320
-menaramiring pisa sudah
+Menara Miring Pisa sudah
 
 4
 00:00:04,320 --> 00:00:05,440
@@ -20,23 +20,23 @@ lantai ketiganya baru naik.
 
 6
 00:00:07,220 --> 00:00:08,520
-Ananyanya, hampir 8
+Anehnya, hampir 8
 
 7
 00:00:08,520 --> 00:00:09,720
-stengah abad berlalu.
+setengah abad berlalu,
 
 8
 00:00:10,240 --> 00:00:11,400
-Menaramar -meraksa saya
+menara marmer raksasa
 
 9
 00:00:11,400 --> 00:00:12,620
-ini nggak pernah ambur.
+ini nggak pernah ambruk!
 
 10
 00:00:13,000 --> 00:00:14,340
-Biangkeroknya ada di
+Biang keroknya ada di
 
 11
 00:00:14,340 --> 00:00:15,080
@@ -44,7 +44,7 @@ bawah tanah.
 
 12
 00:00:15,380 --> 00:00:16,600
-Menarah setinggi 56
+Menara setinggi 56
 
 13
 00:00:16,600 --> 00:00:17,880
@@ -64,7 +64,7 @@ rawa dengan fondasi
 
 17
 00:00:20,720 --> 00:00:21,980
-dankal cuma sedalam
+dangkal cuma sedalam
 
 18
 00:00:21,980 --> 00:00:22,580
@@ -76,7 +76,7 @@ Uniknya,
 
 20
 00:00:23,760 --> 00:00:24,800
-pembangunan menarai ini
+pembangunan menara ini
 
 21
 00:00:24,800 --> 00:00:25,960
@@ -88,7 +88,7 @@ sempat terhenti hampir
 
 23
 00:00:28,100 --> 00:00:29,280
-Jada panjang itulah
+Jeda panjang itulah
 
 24
 00:00:29,280 --> 00:00:30,860
@@ -100,39 +100,39 @@ karena tanah lunak
 
 26
 00:00:31,980 --> 00:00:32,700
-di bawahnya,
+di bawahnya
 
 27
 00:00:32,840 --> 00:00:34,520
-sempat memadat perlahan,
+sempat memadat perlahan.
 
 28
 00:00:34,660 --> 00:00:36,460
-tapi pada tahun 1990,
+Tapi pada tahun 1990,
 
 29
 00:00:37,460 --> 00:00:38,680
-kemiringannya tembus 5
+kemiringannya tembus 5,5
 
 30
 00:00:38,680 --> 00:00:40,060
-,5 derajat dan
+derajat dan
 
 31
 00:00:40,060 --> 00:00:40,760
-nyaris robot.
+nyaris roboh.
 
 32
 00:00:41,200 --> 00:00:42,260
-Para insinur geoteknik
+Para insinyur geoteknik
 
 33
 00:00:42,260 --> 00:00:44,060
-pun melakukan operasi superberani,
+pun melakukan operasi super berani:
 
 34
 00:00:44,520 --> 00:00:45,640
-menarup pemberatima di
+menaruh pemberat timah di
 
 35
 00:00:45,640 --> 00:00:46,700
@@ -140,15 +140,15 @@ sisi yang lebih tinggi,
 
 36
 00:00:47,000 --> 00:00:47,920
-lalu menyebut sedikit
+lalu menyedot sedikit
 
 37
 00:00:47,920 --> 00:00:48,940
-demis sedikit tanah
+demi sedikit tanah
 
 38
 00:00:48,940 --> 00:00:50,040
-di bawah sisi utara,
+di bawah sisi utara
 
 39
 00:00:50,520 --> 00:00:51,600
@@ -156,15 +156,15 @@ agar menara tertarik
 
 40
 00:00:51,600 --> 00:00:53,140
-balik oleh grafitasi,
+balik oleh gravitasi.
 
 41
 00:00:53,400 --> 00:00:54,700
-hasilnya menara kembali
+Hasilnya menara kembali
 
 42
 00:00:54,700 --> 00:00:57,060
-tegak sekitar 45 cm,
+tegak sekitar 45 sentimeter,
 
 43
 00:00:57,060 --> 00:00:58,400
@@ -172,7 +172,7 @@ aman sampai 200
 
 44
 00:00:58,400 --> 00:00:59,960
-tahun kedepan tanpa
+tahun ke depan, tanpa
 
 45
 00:00:59,960 --> 00:01:01,740
@@ -192,12 +192,12 @@ keren tetap miring
 
 49
 00:01:05,080 --> 00:01:06,380
-atau diluruskan sekalian.
+atau diluruskan sekalian?
 
 50
 00:01:06,580 --> 00:01:07,380
-Tulis di komentar
+Tulis di komentar,
 
 51
 00:01:07,380 --> 00:01:08,860
-dan follow dikit lagi.
+dan follow Dikit Lagi Engineer!
