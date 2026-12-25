@@ -64,6 +64,8 @@ import { Video57CandiBorobudur } from './videos/candi-borobudur/Video57CandiBoro
 import { VIDEO57_TOTAL_FRAMES, VIDEO57_FPS } from './videos/candi-borobudur/timeline';
 import { Video58TacomaNarrows } from './videos/tacoma-narrows/Video58TacomaNarrows';
 import { VIDEO58_TOTAL_FRAMES, VIDEO58_FPS } from './videos/tacoma-narrows/timeline';
+import { Video59CiticorpCenter } from './videos/citicorp-center/Video59CiticorpCenter';
+import { VIDEO59_TOTAL_FRAMES, VIDEO59_FPS } from './videos/citicorp-center/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -337,6 +339,14 @@ export const Root: React.FC = () => (
       component={Video58TacomaNarrows}
       durationInFrames={VIDEO58_TOTAL_FRAMES}
       fps={VIDEO58_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video59CiticorpCenter"
+      component={Video59CiticorpCenter}
+      durationInFrames={VIDEO59_TOTAL_FRAMES}
+      fps={VIDEO59_FPS}
       width={1080}
       height={1920}
     />

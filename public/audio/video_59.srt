@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:02,060
-tahun 1978 di
+Tahun 1978 di
 
 2
 00:00:02,060 --> 00:00:03,020
-tengah Kotan New York,
+tengah kota New York,
 
 3
 00:00:03,460 --> 00:00:04,460
@@ -12,11 +12,11 @@ sebuah gedung pencakar
 
 4
 00:00:04,460 --> 00:00:06,880
-langit setinggi 279 meter,
+langit setinggi 279 meter
 
 5
 00:00:07,340 --> 00:00:08,860
-nyaris robot menimpa Manhattan.
+nyaris roboh menimpa Manhattan.
 
 6
 00:00:09,180 --> 00:00:09,700
@@ -28,27 +28,27 @@ menyelamatkannya adalah pertanyaan
 
 8
 00:00:11,380 --> 00:00:13,120
-tugas kuliah seorang mahasiswi.
+tugas kuliah seorang mahasiswi!
 
 9
 00:00:13,460 --> 00:00:14,200
-Gedung City Corp
+Gedung Citicorp
 
 10
 00:00:14,200 --> 00:00:15,180
-Center punya design
+Center punya desain
 
 11
 00:00:15,180 --> 00:00:16,320
-arsi tektor unik,
+arsitektur unik.
 
 12
 00:00:16,520 --> 00:00:17,460
-karena ada gerjatua
+Karena ada gereja tua
 
 13
 00:00:17,460 --> 00:00:18,780
-di salah satu sudutlahan.
+di salah satu sudut lahan,
 
 14
 00:00:18,900 --> 00:00:19,880
@@ -56,31 +56,31 @@ di salah satu sudutlahan.
 
 15
 00:00:19,880 --> 00:00:21,160
-raksasannya sengaja di
+raksasanya sengaja
 
 16
 00:00:21,160 --> 00:00:22,000
-pasang di tengah
+dipasang di tengah
 
 17
 00:00:22,000 --> 00:00:22,960
-tiap sisi gedung.
+tiap sisi gedung,
 
 18
 00:00:23,320 --> 00:00:24,660
-Bukan dikempat sudutnya.
+bukan di keempat sudutnya.
 
 19
 00:00:25,080 --> 00:00:26,360
-Saat mahasiswi teknik,
+Saat mahasiswi teknik
 
 20
 00:00:26,360 --> 00:00:27,800
-Dian Hartley menalepon
+Diane Hartley menelepon
 
 21
 00:00:27,800 --> 00:00:29,060
-kantor insinurnya dan
+kantor insinyurnya dan
 
 22
 00:00:29,060 --> 00:00:30,560
@@ -88,15 +88,15 @@ menanyakan ketahanan gedung
 
 23
 00:00:30,560 --> 00:00:31,780
-terhadap Angin Miring
+terhadap angin miring
 
 24
 00:00:31,780 --> 00:00:33,240
-45 Derajat.
+45 derajat,
 
 25
 00:00:33,480 --> 00:00:34,460
-Sangin insinur kepala
+sang insinyur kepala
 
 26
 00:00:34,460 --> 00:00:35,460
@@ -108,15 +108,15 @@ Perhitungan awal ternyata
 
 28
 00:00:36,820 --> 00:00:37,840
-cuma mengujee,
+cuma menguji
 
 29
 00:00:38,040 --> 00:00:39,220
-hangin tegak lurus.
+angin tegak lurus,
 
 30
 00:00:39,500 --> 00:00:40,380
-Padahal, hangin diagonal
+padahal angin diagonal
 
 31
 00:00:40,380 --> 00:00:41,840
@@ -132,7 +132,7 @@ Lebih parahnya lagi,
 
 34
 00:00:44,920 --> 00:00:45,880
-sambungan laskuat di
+sambungan las kuat di
 
 35
 00:00:45,880 --> 00:00:46,780
@@ -148,15 +148,15 @@ saat konstruksi.
 
 38
 00:00:49,120 --> 00:00:50,940
-Menyadari potensi bencana.
+Menyadari potensi bencana,
 
 39
 00:00:51,240 --> 00:00:52,300
-Tim Insinur langsung
+tim insinyur langsung
 
 40
 00:00:52,300 --> 00:00:53,340
-mengelas pelat bajap
+mengelas pelat baja
 
 41
 00:00:53,340 --> 00:00:54,540
@@ -164,7 +164,7 @@ penguat secara rahasia
 
 42
 00:00:54,540 --> 00:00:55,820
-setiap malam Selamat
+setiap malam selama
 
 43
 00:00:55,820 --> 00:00:56,640
@@ -172,32 +172,32 @@ tiga bulan,
 
 44
 00:00:56,860 --> 00:00:57,720
-tepat sebelum barai
+tepat sebelum badai
 
 45
 00:00:57,720 --> 00:00:58,820
-besar menerjang nyoyo.
+besar menerjang New York.
 
 46
 00:00:59,000 --> 00:01:00,380
-Kejujuran seorang insinur
+Kejujuran seorang insinyur
 
 47
 00:01:00,380 --> 00:01:01,000
-di sini banner
+di sini benar
 
 48
 00:01:01,000 --> 00:01:02,840
--banner menyalamatkan ribuan nyawa.
+benar menyelamatkan ribuan nyawa.
 
 49
 00:01:03,140 --> 00:01:03,820
-Follow dikit lagi,
+Follow Dikit Lagi
 
 50
 00:01:04,020 --> 00:01:04,920
-engineer buat kisah
+Engineer buat kisah
 
 51
 00:01:04,920 --> 00:01:06,220
-teknik sipil dunialainya.
+teknik sipil dunia lainnya!
