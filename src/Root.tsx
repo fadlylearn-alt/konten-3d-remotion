@@ -70,6 +70,8 @@ import { Video60MenaraPisa } from './videos/menara-pisa/Video60MenaraPisa';
 import { VIDEO60_TOTAL_FRAMES, VIDEO60_FPS } from './videos/menara-pisa/timeline';
 import { Video61FondasiVenesia } from './videos/fondasi-venesia/Video61FondasiVenesia';
 import { VIDEO61_TOTAL_FRAMES, VIDEO61_FPS } from './videos/fondasi-venesia/timeline';
+import { Video62BandaraKansai } from './videos/bandara-kansai/Video62BandaraKansai';
+import { VIDEO62_TOTAL_FRAMES, VIDEO62_FPS } from './videos/bandara-kansai/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -367,6 +369,14 @@ export const Root: React.FC = () => (
       component={Video61FondasiVenesia}
       durationInFrames={VIDEO61_TOTAL_FRAMES}
       fps={VIDEO61_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video62BandaraKansai"
+      component={Video62BandaraKansai}
+      durationInFrames={VIDEO62_TOTAL_FRAMES}
+      fps={VIDEO62_FPS}
       width={1080}
       height={1920}
     />
