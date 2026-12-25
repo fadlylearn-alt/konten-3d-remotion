@@ -7,18 +7,29 @@ on:
         description: 'Remotion Composition ID'
         required: true
         default: 'Video26GorongGorongBulat'
+        type: string
       output_name:
         description: 'Output MP4 base filename (without .mp4)'
         required: true
         default: 'video26-gorong-gorong-bulat'
+        type: string
+      chunks:
+        description: 'Number of parallel render chunks (2-8, default 6)'
+        required: false
+        default: '6'
+        type: string
 
 jobs:
-  render:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    env:
-      COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
-      OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+    timeout-minutes: 10
+    outputs:
+      matrix_json: ${{ steps.build-matrix.outputs.matrix_json }}
+      duration_frames: ${{ steps.build-matrix.outputs.duration_frames }}
+      fps: ${{ steps.build-matrix.outputs.fps }}
+      width: ${{ steps.build-matrix.outputs.width }}
+      height: ${{ steps.build-matrix.outputs.height }}
+      chunk_count: ${{ steps.build-matrix.outputs.chunk_count }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +39,25 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Remotion headless browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-shorts-${{ runner.os }}-
+
       - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
         run: |
           if [ -f package-lock.json ]; then
             npm ci
@@ -38,19 +67,372 @@ jobs:
 
       - name: Install Linux and software WebGL libraries
         run: |
-          sudo apt-get update && sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
 
       - name: Ensure Remotion headless browser
         run: npx remotion browser ensure
 
-      - name: Render 3D MP4 (Software WebGL)
+      - name: Detect composition metadata and compute balanced chunk matrix
+        id: build-matrix
+        env:
+          COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
+          OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+          CHUNKS_RAW: ${{ github.event.inputs.chunks }}
+        run: |
+          npx remotion compositions src/index.ts --gl=swangle > /tmp/compositions.txt
+          cat /tmp/compositions.txt
+          python3 - <<'PY'
+          import json, os, re
+
+          comp_id = os.environ["COMPOSITION_ID"].strip()
+          out_name = os.environ["OUTPUT_NAME"].strip()
+          chunks_raw = (os.environ.get("CHUNKS_RAW") or "6").strip()
+
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", comp_id):
+              raise SystemExit(f"Invalid composition_id: {comp_id!r}")
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", out_name):
+              raise SystemExit(f"Invalid output_name: {out_name!r}")
+          if not chunks_raw.isdigit():
+              raise SystemExit(f"Invalid chunks value: {chunks_raw!r} (must be integer 2-8)")
+
+          chunks = int(chunks_raw)
+          if chunks < 2 or chunks > 8:
+              raise SystemExit(f"chunks must be between 2 and 8, got {chunks}")
+
+          with open("/tmp/compositions.txt", "r", encoding="utf-8", errors="replace") as f:
+              text = f.read()
+
+          pattern = re.compile(
+              rf"^{re.escape(comp_id)}\s+(\d+)\s+(\d+)x(\d+)\s+(\d+)\s+\(",
+              re.MULTILINE,
+          )
+          m = pattern.search(text)
+          if not m:
+              raise SystemExit(f"Composition '{comp_id}' not found in remotion compositions output.")
+
+          fps = int(m.group(1))
+          width = int(m.group(2))
+          height = int(m.group(3))
+          total_frames = int(m.group(4))
+
+          if total_frames < chunks:
+              raise SystemExit(f"durationInFrames ({total_frames}) is smaller than chunks ({chunks}).")
+
+          base = total_frames // chunks
+          rem = total_frames % chunks
+          matrix = []
+          cursor = 0
+          for idx in range(chunks):
+              size = base + (1 if idx < rem else 0)
+              start = cursor
+              end = cursor + size - 1
+              matrix.append({
+                  "index": idx,
+                  "padded": f"{idx:02d}",
+                  "start": start,
+                  "end": end,
+                  "frames": size,
+              })
+              cursor = end + 1
+
+          assert cursor == total_frames, f"Frame split mismatch: {cursor} != {total_frames}"
+
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          with open(gh_out, "a", encoding="utf-8") as f:
+              f.write(f"matrix_json={json.dumps(matrix)}\n")
+              f.write(f"duration_frames={total_frames}\n")
+              f.write(f"fps={fps}\n")
+              f.write(f"width={width}\n")
+              f.write(f"height={height}\n")
+              f.write(f"chunk_count={chunks}\n")
+
+          print(f"Detected {comp_id}: {width}x{height} @ {fps}fps, {total_frames} frames -> {chunks} chunks")
+          print(json.dumps(matrix, indent=2))
+          PY
+
+  render-chunks:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.matrix_json) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Remotion headless browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-shorts-${{ runner.os }}-
+
+      - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Install Linux, ffmpeg, and software WebGL libraries
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render muted video chunk (Software WebGL)
+        env:
+          COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
+          START_FRAME: ${{ matrix.chunk.start }}
+          END_FRAME: ${{ matrix.chunk.end }}
+          PADDED: ${{ matrix.chunk.padded }}
         run: |
           mkdir -p out
-          npx remotion render "$COMPOSITION_ID" "out/${OUTPUT_NAME}.mp4" --codec=h264 --gl=swangle --concurrency=2 || npx remotion render "$COMPOSITION_ID" "out/${OUTPUT_NAME}.mp4" --codec=h264 --gl=swiftshader --concurrency=2
+          OUT_FILE="out/chunk_${PADDED}.mp4"
+          npx remotion render "$COMPOSITION_ID" "$OUT_FILE" \
+            --frames="${START_FRAME}-${END_FRAME}" \
+            --muted \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --gl=swangle \
+            --concurrency=2 \
+            || npx remotion render "$COMPOSITION_ID" "$OUT_FILE" \
+            --frames="${START_FRAME}-${END_FRAME}" \
+            --muted \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --gl=swiftshader \
+            --concurrency=2
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,pix_fmt,nb_frames -show_entries format=duration -of default=noprint_wrappers=1 "$OUT_FILE"
 
-      - name: Upload rendered MP4 artifact
+      - name: Upload temporary video chunk
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.inputs.output_name }}
-          path: out/${{ github.event.inputs.output_name }}.mp4
+          name: chunk-${{ github.event.inputs.output_name }}-${{ matrix.chunk.padded }}
+          path: out/chunk_${{ matrix.chunk.padded }}.mp4
+          retention-days: 1
+
+  render-audio:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Remotion headless browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-shorts-${{ runner.os }}-
+
+      - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Install Linux, ffmpeg, and software WebGL libraries
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render continuous full audio track (lossless WAV)
+        env:
+          COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
+        run: |
+          mkdir -p out
+          npx remotion render "$COMPOSITION_ID" "out/full_audio.wav" \
+            --codec=wav \
+            --gl=swangle \
+            --concurrency=2
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 "out/full_audio.wav"
+
+      - name: Upload temporary full audio track
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ github.event.inputs.output_name }}
+          path: out/full_audio.wav
+          retention-days: 1
+
+  merge:
+    needs: [prepare, render-chunks, render-audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Download all video chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ github.event.inputs.output_name }}-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Download continuous full audio track
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-${{ github.event.inputs.output_name }}
+          path: audio
+
+      - name: Verify chunks, concat losslessly, and mux seamless AAC audio
+        env:
+          OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+          EXPECTED_CHUNKS: ${{ needs.prepare.outputs.chunk_count }}
+          EXPECTED_FRAMES: ${{ needs.prepare.outputs.duration_frames }}
+          EXPECTED_WIDTH: ${{ needs.prepare.outputs.width }}
+          EXPECTED_HEIGHT: ${{ needs.prepare.outputs.height }}
+        run: |
+          set -euo pipefail
+          mkdir -p final
+          python3 - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+
+          out_name = os.environ["OUTPUT_NAME"].strip()
+          expected_chunks = int(os.environ["EXPECTED_CHUNKS"])
+          expected_frames = int(os.environ["EXPECTED_FRAMES"])
+          expected_w = int(os.environ["EXPECTED_WIDTH"])
+          expected_h = int(os.environ["EXPECTED_HEIGHT"])
+
+          chunk_dir = Path("chunks")
+          audio_wav = Path("audio/full_audio.wav")
+          final_mp4 = Path(f"final/{out_name}.mp4")
+          video_only = Path("final/_video_only.mp4")
+          concat_list = Path("final/_concat_list.txt")
+
+          if not audio_wav.is_file() or audio_wav.stat().st_size < 1024:
+              raise SystemExit(f"Missing or empty audio track: {audio_wav}")
+
+          chunks = sorted(chunk_dir.glob("chunk_*.mp4"), key=lambda p: int(re.search(r"chunk_(\d+)\.mp4$", p.name).group(1)))
+          if len(chunks) != expected_chunks:
+              raise SystemExit(f"Expected {expected_chunks} chunks, found {len(chunks)}: {[c.name for c in chunks]}")
+
+          def probe(path: Path, entries: str) -> str:
+              return subprocess.check_output(
+                  ["ffprobe", "-v", "error", *entries.split(), "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+                  text=True,
+              ).strip()
+
+          total_v_dur = 0.0
+          for i, c in enumerate(chunks):
+              expected_name = f"chunk_{i:02d}.mp4"
+              if c.name != expected_name:
+                  raise SystemExit(f"Chunk ordering mismatch at index {i}: expected {expected_name}, got {c.name}")
+              dur = float(probe(c, "-show_entries format=duration"))
+              dims = probe(c, "-select_streams v:0 -show_entries stream=width,height")
+              print(f"  {c.name}: {dur:.3f}s ({dims.replace(chr(10), 'x')})")
+              total_v_dur += dur
+
+          audio_dur = float(probe(audio_wav, "-show_entries format=duration"))
+          print(f"Total chunk video duration : {total_v_dur:.3f}s")
+          print(f"Full continuous audio dur  : {audio_dur:.3f}s")
+
+          concat_list.write_text("\n".join(f"file '{c.resolve().as_posix()}'" for c in chunks) + "\n", encoding="utf-8")
+
+          # Lossless video concatenation (identical encoding params across all chunks)
+          copy_proc = subprocess.run(
+              ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video_only)],
+              capture_output=True, text=True,
+          )
+          if copy_proc.returncode != 0 or not video_only.is_file() or video_only.stat().st_size < 1024:
+              print("Stream copy concat failed, falling back to libx264 re-encode...")
+              subprocess.run(
+                  ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                   "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", str(video_only)],
+                  check=True,
+              )
+
+          # Mux seamless single-pass AAC audio onto video with +faststart
+          subprocess.run(
+              [
+                  "ffmpeg", "-y",
+                  "-i", str(video_only),
+                  "-i", str(audio_wav),
+                  "-map", "0:v:0",
+                  "-map", "1:a:0",
+                  "-c:v", "copy",
+                  "-c:a", "aac",
+                  "-b:a", "192k",
+                  "-ar", "44100",
+                  "-movflags", "+faststart",
+                  str(final_mp4),
+              ],
+              check=True,
+          )
+
+          # Remove temporary files inside final/
+          video_only.unlink(missing_ok=True)
+          concat_list.unlink(missing_ok=True)
+
+          # Final integrity audit
+          info = subprocess.check_output(
+              [
+                  "ffprobe", "-v", "error",
+                  "-show_entries", "format=duration,size",
+                  "-show_entries", "stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,sample_rate,channels,nb_frames",
+                  "-of", "default=noprint_wrappers=1",
+                  str(final_mp4),
+              ],
+              text=True,
+          ).strip()
+          print("=== FINAL MP4 FFPROBE ===")
+          print(info)
+
+          if f"width={expected_w}" not in info or f"height={expected_h}" not in info:
+              raise SystemExit(f"Resolution mismatch! Expected {expected_w}x{expected_h}")
+          if "codec_type=video" not in info or "codec_type=audio" not in info:
+              raise SystemExit("Final MP4 is missing video or audio stream!")
+          if "pix_fmt=yuv420p" not in info:
+              raise SystemExit("Final MP4 pixel format is not yuv420p!")
+          PY
+
+      - name: Upload final MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.output_name }}-final
+          path: final/${{ github.event.inputs.output_name }}.mp4
           retention-days: 7
