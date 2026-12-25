@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:01,500
-tahun 1940,
+Tahun 1940,
 
 2
 00:00:02,160 --> 00:00:03,240
@@ -16,7 +16,7 @@ Serikat mendadak bergelombang
 
 5
 00:00:05,660 --> 00:00:06,800
-dan melintir kaya
+dan melintir kayak
 
 6
 00:00:06,800 --> 00:00:07,380
@@ -24,7 +24,7 @@ pita karet,
 
 7
 00:00:07,660 --> 00:00:08,300
-lalu ambru ke
+lalu ambruk ke
 
 8
 00:00:08,300 --> 00:00:09,020
@@ -32,7 +32,7 @@ laut cuma 4
 
 9
 00:00:09,020 --> 00:00:10,980
-bulan setelah dirismikan anehnya,
+bulan setelah diresmikan! Anehnya,
 
 10
 00:00:11,340 --> 00:00:12,020
@@ -44,15 +44,15 @@ sekali nggak ada
 
 12
 00:00:12,820 --> 00:00:13,520
-pada topan.
+badai topan.
 
 13
 00:00:13,760 --> 00:00:14,720
-Angin cuma bermus
+Angin cuma berembus
 
 14
 00:00:14,720 --> 00:00:16,360
-67 km per jam,
+67 km/jam,
 
 15
 00:00:16,620 --> 00:00:17,740
@@ -64,19 +64,19 @@ dirancang tahan angin
 
 17
 00:00:18,820 --> 00:00:20,660
-sampai 190 km
+sampai 190
 
 18
 00:00:20,660 --> 00:00:21,240
-per jam,
+km/jam.
 
 19
 00:00:21,460 --> 00:00:22,340
-biang keroknya adalah
+Biang keroknya adalah
 
 20
 00:00:22,340 --> 00:00:23,340
-kesalahan desain,
+kesalahan desain
 
 21
 00:00:23,560 --> 00:00:24,300
@@ -88,15 +88,15 @@ pelajaran wajib di
 
 23
 00:00:25,360 --> 00:00:26,860
-seluruh kampus teknik sibil,
+seluruh kampus teknik sipil.
 
 24
 00:00:27,140 --> 00:00:28,140
-untuk menghemat biaya.
+Untuk menghemat biaya,
 
 25
 00:00:28,140 --> 00:00:30,140
-Degjembatan dibuat superamping
+dek jembatan dibuat super ramping
 
 26
 00:00:30,140 --> 00:00:31,260
@@ -104,7 +104,7 @@ memakai dinding pelat
 
 27
 00:00:31,260 --> 00:00:32,180
-bajar tertutup di
+baja tertutup di
 
 28
 00:00:32,180 --> 00:00:33,100
@@ -124,15 +124,15 @@ lewat dan memicu
 
 32
 00:00:36,180 --> 00:00:38,300
-fenomena kepakan aerodinamis.
+fenomena kepakan aerodinamis,
 
 33
 00:00:38,780 --> 00:00:39,860
-Dimana, musahan angin
+di mana embusan angin
 
 34
 00:00:39,860 --> 00:00:41,080
-terus memompah energi
+terus memompa energi
 
 35
 00:00:41,080 --> 00:00:42,300
@@ -148,7 +148,7 @@ kabel penggantungnya putus.
 
 38
 00:00:45,080 --> 00:00:46,100
-Sejak teragi di ini,
+Sejak tragedi ini,
 
 39
 00:00:46,480 --> 00:00:47,580
@@ -156,15 +156,15 @@ seluruh jembatan bentang
 
 40
 00:00:47,580 --> 00:00:48,920
-panjang moderen wajib
+panjang modern wajib
 
 41
 00:00:48,920 --> 00:00:49,880
-lolos uji tropangan
+lolos uji terowongan
 
 42
 00:00:49,880 --> 00:00:51,380
-angin dan memakai dek,
+angin dan memakai dek
 
 43
 00:00:51,480 --> 00:00:53,120
@@ -172,7 +172,7 @@ aerodinamis atau rangka
 
 44
 00:00:53,120 --> 00:00:54,360
-berungga agar angin
+berongga agar angin
 
 45
 00:00:54,360 --> 00:00:55,360
@@ -188,7 +188,7 @@ di atas jembatan
 
 48
 00:00:57,560 --> 00:00:58,120
-yang gue yang
+yang goyang
 
 49
 00:00:58,120 --> 00:00:58,760
@@ -200,8 +200,8 @@ Tulis pendapatmu di komentar,
 
 51
 00:01:01,620 --> 00:01:02,580
-dan follow dikit
+dan follow Dikit
 
 52
 00:01:02,580 --> 00:01:03,260
-lagi engineer!
+Lagi Engineer!
