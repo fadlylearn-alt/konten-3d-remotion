@@ -84,13 +84,19 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
 5. **Delivery Bersih:** Unduh bundle final dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) di folder `"Antigravity Project"`.
 6. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
-   - **Struktur baku hanya 3 kolom:** `Tanggal` | `Episode` | `Caption` (1 caption universal untuk IG, TikTok, dan YouTube: judul/hook + ringkasan + daftar timestamp chapter dari `<output_name>-chapters.txt` + 1 baris kosong + hashtag di bagian bawah dalam sel yang sama). **DILARANG** memisah kolom caption per platform atau menambah kolom baru.
-   - **Format baku:** Header `A1:C1` bold + `MIDDLE` + freeze baris 1; seluruh baris data `A2:C1000` wajib rata atas (**`verticalAlignment = TOP`**) dan **`wrapStrategy = WRAP`** (`CENTER` untuk kolom `A` & `B`, `LEFT` untuk kolom `C`).
-   - **Urutan & auto-sort wajib:** Seluruh pengisian/pembaruan spreadsheet **WAJIB** melalui `scripts/sync_caption_gsheets.py` (**DILARANG** append manual lewat CLI mentah yang melewati mekanisme auto-sort). Urutan baris tab `Konten` WAJIB selalu terurut numerik menaik: blok Shorts (`ep40`, `ep41`, ..., `ep56`, dst.) diikuti blok Long-form (`long01`, `long02`, ...), tanpa duplikat/baris kosong, serta selalu `TOP` + `WRAP`. Gunakan `--sort-only` bila perlu merapikan urutan tanpa mengubah caption.
+   - **Struktur baku 4 kolom (`A:D`):** `Tanggal` | `Episode` | `Caption/Deskripsi` | `Judul (untuk video youtube)`
+     - Kolom C (`Caption/Deskripsi`): 1 caption universal untuk IG, TikTok, dan YouTube (judul/hook + ringkasan + daftar timestamp chapter dari `<output_name>-chapters.txt` + 1 baris kosong + hashtag di bagian bawah dalam sel yang sama).
+     - Kolom D (`Judul (untuk video youtube)`): judul YouTube yang sinkron, jelas, dan akurat terhadap isi video (tanpa clickbait berlebihan).
+     - **DILARANG** memisah kolom caption per platform, menambah kolom baru, atau menulis rentang parsial `A2:C` (WAJIB selalu baca/tulis/urutkan penuh **`A2:D`** agar Kolom D tidak pernah bergeser!).
+   - **Format baku:** Header `A1:D1` bold + `MIDDLE` + freeze baris 1 + latar biru lembut; seluruh baris data `A2:D1000` wajib rata atas (**`verticalAlignment = TOP`**) dan **`wrapStrategy = WRAP`** (`CENTER` untuk kolom `A` & `B`, `LEFT` untuk kolom `C` & `D`).
+   - **Urutan & auto-sort wajib:** Seluruh pengisian/pembaruan spreadsheet **WAJIB** melalui `scripts/sync_caption_gsheets.py` (**DILARANG** append manual lewat CLI mentah yang melewati mekanisme auto-sort). Urutan baris tab `Konten` WAJIB selalu terurut numerik menaik terpadu:
+     - Blok Shorts: baik format `ep<N>` maupun angka polos `<N>` (mis. `040`/`ep40`, ..., `ep56`, `ep57`, `ep60`, dst.) diurutkan berdasarkan nilai numerik `int(N)` dan dideduplikasi dengan kunci angka yang sama.
+     - Blok Long-form: `long<N>` / `L<N>` (mis. `long01`, `L001`, `long02`, ...) diurutkan numerik menaik di bawah blok Shorts.
+     - Gunakan `--sort-only` bila perlu merapikan urutan seluruh `A2:D` tanpa mengubah caption/judul.
    - **Default murni edukasi TANPA affiliate**, kecuali jika prompt episode secara eksplisit meminta `konten+affiliate`.
-   - **Eksekusi otomatis di akhir setiap episode (setelah `-chapters.txt` tersedia):**
+   - **Eksekusi otomatis di akhir setiap episode (setelah `-chapters.txt` tersedia, WAJIB menyertakan `--judul`):**
      ```bash
-     python scripts/sync_caption_gsheets.py --episode <slug> --caption "<judul/hook + ringkasan + chapters + baris kosong + hashtag>"
+     python scripts/sync_caption_gsheets.py --episode <slug> --caption "<judul/hook + ringkasan + chapters + baris kosong + hashtag>" --judul "<judul video YouTube>"
      ```
-     (bisa juga memisahkan hashtag dengan `--hashtags "<hashtag>"` dan opsional `--tanggal YYYY-MM-DD`).
+     (bisa juga memisahkan hashtag dengan `--hashtags "<hashtag>"` dan opsional `--tanggal YYYY-MM-DD`; saat update tanpa `--judul`, judul lama dipertahankan otomatis).
    - **Keamanan repo public:** DILARANG menaruh Spreadsheet ID, Folder ID, URL spreadsheet, token, atau email pribadi di kode, log, commit, maupun `SKILL.md`.
