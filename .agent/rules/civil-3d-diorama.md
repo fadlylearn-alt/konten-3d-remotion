@@ -54,8 +54,8 @@ Standar ini menggantikan latar studio putih / lantai grid polos (referensi resmi
 3. Audit & rapikan typo `public/audio/video_<N>.srt` terhadap naskah **TANPA mengubah timestamp**, lalu cek durasi eksak via `ffprobe` (`public/audio/video_<N>.mp3`).
 4. Build komponen Remotion 3D V2 + data subtitle karaoke (berdasarkan SRT/durasi baru), daftarkan composition di `src/Root.tsx`, lalu lulus `npx tsc --noEmit` (0 error).
 5. `git commit` dan `git push` seluruh perubahan ke `main`.
-6. Picu workflow **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug> -f chunks=6`, default **6 runner paralel + cache + audio WAV tunggal bebas klik**).
-7. Setelah render selesai, unduh **HANYA artifact MP4 final** (`gh run download <RUN_ID> -n <slug>-final -D "$env:TEMP\gh-render-<RUN_ID>"` — jangan mengunduh artifact `chunk-*` atau `audio-*` sementara), pindahkan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`), lalu hapus semua folder ekstrak sementara.
+6. Picu workflow **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug> -f chunks=6`, default **6 runner paralel + cache + `--for-seamless-aac-concatenation` & re-encode AAC di `merge`**).
+7. Setelah render selesai, unduh **HANYA artifact MP4 final** (`gh run download <RUN_ID> -n <slug>-final -D "$env:TEMP\gh-render-<RUN_ID>"` — jangan mengunduh artifact `chunk-*` sementara), pindahkan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`), lalu hapus semua folder ekstrak sementara.
 8. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
    - **Struktur baku 4 kolom (`A:D`):** `Tanggal` | `Episode` | `Caption/Deskripsi` | `Judul (untuk video youtube)`
