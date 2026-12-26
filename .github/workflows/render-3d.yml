@@ -72,7 +72,7 @@ jobs:
       - name: Ensure Remotion headless browser
         run: npx remotion browser ensure
 
-      - name: Detect composition metadata and compute balanced chunk matrix
+      - name: Detect composition metadata and compute strictly contiguous chunk matrix
         id: build-matrix
         env:
           COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
@@ -135,6 +135,14 @@ jobs:
               })
               cursor = end + 1
 
+          # Strict contiguity & non-overlap verification
+          assert matrix[0]["start"] == 0, f"First chunk must start at 0, got {matrix[0]['start']}"
+          assert matrix[-1]["end"] == total_frames - 1, f"Last chunk must end at {total_frames - 1}, got {matrix[-1]['end']}"
+          for i in range(len(matrix) - 1):
+              assert matrix[i + 1]["start"] == matrix[i]["end"] + 1, (
+                  f"Gap/overlap between chunk {i} ({matrix[i]['end']}) and {i + 1} ({matrix[i + 1]['start']})"
+              )
+          assert sum(c["frames"] for c in matrix) == total_frames, "Sum of chunk frames != total_frames"
           assert cursor == total_frames, f"Frame split mismatch: {cursor} != {total_frames}"
 
           gh_out = os.environ["GITHUB_OUTPUT"]
@@ -146,7 +154,7 @@ jobs:
               f.write(f"height={height}\n")
               f.write(f"chunk_count={chunks}\n")
 
-          print(f"Detected {comp_id}: {width}x{height} @ {fps}fps, {total_frames} frames -> {chunks} chunks")
+          print(f"Detected {comp_id}: {width}x{height} @ {fps}fps, {total_frames} frames -> {chunks} strictly contiguous chunks")
           print(json.dumps(matrix, indent=2))
           PY
 
@@ -200,44 +208,143 @@ jobs:
       - name: Ensure Remotion headless browser
         run: npx remotion browser ensure
 
-      - name: Render chunk with seamless AAC audio (Software WebGL)
+      - name: Render muted video chunk (Software WebGL)
         env:
           COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
           START_FRAME: ${{ matrix.chunk.start }}
           END_FRAME: ${{ matrix.chunk.end }}
           PADDED: ${{ matrix.chunk.padded }}
+          EXPECTED_CHUNK_FRAMES: ${{ matrix.chunk.frames }}
         run: |
           mkdir -p out
           OUT_FILE="out/chunk_${PADDED}.mp4"
           npx remotion render "$COMPOSITION_ID" "$OUT_FILE" \
             --frames="${START_FRAME}-${END_FRAME}" \
+            --muted \
             --codec=h264 \
             --pixel-format=yuv420p \
-            --audio-codec=aac \
-            --audio-bitrate=192k \
-            --for-seamless-aac-concatenation \
             --gl=swangle \
             --concurrency=2 \
             || npx remotion render "$COMPOSITION_ID" "$OUT_FILE" \
             --frames="${START_FRAME}-${END_FRAME}" \
+            --muted \
             --codec=h264 \
             --pixel-format=yuv420p \
-            --audio-codec=aac \
-            --audio-bitrate=192k \
-            --for-seamless-aac-concatenation \
             --gl=swiftshader \
             --concurrency=2
-          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,pix_fmt,nb_frames,sample_rate -show_entries format=duration -of default=noprint_wrappers=1 "$OUT_FILE"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames -show_entries format=duration -of default=noprint_wrappers=1 "$OUT_FILE"
+          ACTUAL_FRAMES=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=noprint_wrappers=1:nokey=1 "$OUT_FILE")
+          echo "Chunk ${PADDED}: expected=${EXPECTED_CHUNK_FRAMES}, actual=${ACTUAL_FRAMES}"
+          if [ "$ACTUAL_FRAMES" != "$EXPECTED_CHUNK_FRAMES" ]; then
+            echo "::error::Frame count mismatch in chunk ${PADDED}: expected ${EXPECTED_CHUNK_FRAMES}, got ${ACTUAL_FRAMES}"
+            exit 1
+          fi
 
-      - name: Upload temporary chunk artifact
+      - name: Upload temporary muted video chunk
         uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ github.event.inputs.output_name }}-${{ matrix.chunk.padded }}
           path: out/chunk_${{ matrix.chunk.padded }}.mp4
           retention-days: 1
 
+  render-audio:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Cache Remotion headless browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-shorts-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-shorts-${{ runner.os }}-
+
+      - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Install Linux, ffmpeg, and minimal browser libraries
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libgl1 libegl1 libasound2t64 || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render uncut continuous audio track (lossless WAV, no 3D WebGL overhead)
+        env:
+          COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+
+          # Ephemeral @remotion/three no-op stub (runner-only, never committed to repo).
+          # Preserves 100% of <Audio>, <Sequence>, BGM, SFX, and dynamic volume(f) timing
+          # while skipping heavy 1080x1920 WebGL draw calls during audio-only WAV export.
+          cat <<'EOF' > /tmp/noop-remotion-three.js
+          export const ThreeCanvas = () => null;
+          export const useVideoTexture = () => null;
+          export const useOffthreadVideoTexture = () => null;
+          export default { ThreeCanvas, useVideoTexture, useOffthreadVideoTexture };
+          EOF
+
+          cat <<'EOF' > /tmp/remotion-audio.config.ts
+          import { Config } from '@remotion/cli/config';
+
+          Config.setChromiumOpenGlRenderer('swangle');
+          Config.overrideWebpackConfig((config) => ({
+            ...config,
+            resolve: {
+              ...(config.resolve ?? {}),
+              alias: {
+                ...(config.resolve?.alias ?? {}),
+                '@remotion/three$': '/tmp/noop-remotion-three.js',
+              },
+            },
+          }));
+          EOF
+
+          npx remotion render "$COMPOSITION_ID" "out/audio.wav" \
+            --config=/tmp/remotion-audio.config.ts \
+            --codec=wav \
+            --gl=swangle \
+            --concurrency=4
+
+          test -s out/audio.wav
+          echo "=== UNCUT WAV AUDIO FFPROBE ==="
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 "out/audio.wav"
+
+      - name: Upload temporary uncut audio track
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ github.event.inputs.output_name }}
+          path: out/audio.wav
+          retention-days: 1
+
   merge:
-    needs: [prepare, render-chunks]
+    needs: [prepare, render-chunks, render-audio]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -245,14 +352,20 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
 
-      - name: Download all rendered chunks
+      - name: Download all muted video chunks
         uses: actions/download-artifact@v4
         with:
           pattern: chunk-${{ github.event.inputs.output_name }}-*
           path: chunks
           merge-multiple: true
 
-      - name: Verify chunks, concat video losslessly, and re-encode seamless AAC audio
+      - name: Download uncut WAV audio track
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-${{ github.event.inputs.output_name }}
+          path: audio
+
+      - name: Concat silent video chunks, mux single uncut audio track, and verify ffprobe
         env:
           OUTPUT_NAME: ${{ github.event.inputs.output_name }}
           EXPECTED_CHUNKS: ${{ needs.prepare.outputs.chunk_count }}
@@ -263,7 +376,7 @@ jobs:
           set -euo pipefail
           mkdir -p final
           python3 - <<'PY'
-          import os, re, subprocess
+          import json, os, re, subprocess
           from pathlib import Path
 
           out_name = os.environ["OUTPUT_NAME"].strip()
@@ -273,8 +386,13 @@ jobs:
           expected_h = int(os.environ["EXPECTED_HEIGHT"])
 
           chunk_dir = Path("chunks")
+          audio_wav = Path("audio/audio.wav")
+          video_only_mp4 = Path("final/video_only.mp4")
           final_mp4 = Path(f"final/{out_name}.mp4")
           concat_list = Path("final/_concat_list.txt")
+
+          if not audio_wav.is_file() or audio_wav.stat().st_size < 1024:
+              raise SystemExit(f"Uncut audio WAV missing or invalid: {audio_wav}")
 
           chunks = sorted(
               chunk_dir.glob("chunk_*.mp4"),
@@ -291,24 +409,30 @@ jobs:
                   text=True,
               ).strip()
 
-          total_v_dur = 0.0
+          total_v_frames = 0
           for i, c in enumerate(chunks):
               expected_name = f"chunk_{i:02d}.mp4"
               if c.name != expected_name:
                   raise SystemExit(f"Chunk ordering mismatch at index {i}: expected {expected_name}, got {c.name}")
-              dur = float(probe(c, "-show_entries format=duration"))
+              dur = float(probe(c, "-select_streams v:0 -show_entries stream=duration"))
+              frames = int(probe(c, "-select_streams v:0 -count_packets -show_entries stream=nb_read_packets"))
               dims = probe(c, "-select_streams v:0 -show_entries stream=width,height")
-              print(f"  {c.name}: {dur:.3f}s ({dims.replace(chr(10), 'x')})")
-              total_v_dur += dur
+              print(f"  {c.name}: {dur:.3f}s, {frames} frames ({dims.replace(chr(10), 'x')})")
+              total_v_frames += frames
 
-          print(f"Total chunk duration (sum): {total_v_dur:.3f}s (expected frames={expected_frames})")
+          print(f"Total silent video chunk frames (sum): {total_v_frames} (expected={expected_frames})")
+          if total_v_frames != expected_frames:
+              raise SystemExit(f"Chunk frame sum mismatch! Got {total_v_frames}, expected {expected_frames}")
+
+          audio_wav_dur = float(probe(audio_wav, "-show_entries format=duration"))
+          print(f"Uncut audio.wav duration: {audio_wav_dur:.3f}s ({audio_wav.stat().st_size} bytes)")
 
           concat_list.write_text(
               "\n".join(f"file '{c.resolve().as_posix()}'" for c in chunks) + "\n",
               encoding="utf-8",
           )
 
-          # Stream-copy H.264 video (lossless, identical encode params) + re-encode AAC once for click-free seams
+          # Step 1: Concatenate silent video chunks losslessly into video_only.mp4
           proc = subprocess.run(
               [
                   "ffmpeg", "-y",
@@ -316,17 +440,13 @@ jobs:
                   "-safe", "0",
                   "-i", str(concat_list),
                   "-c:v", "copy",
-                  "-c:a", "aac",
-                  "-b:a", "192k",
-                  "-ar", "44100",
-                  "-movflags", "+faststart",
-                  str(final_mp4),
+                  str(video_only_mp4),
               ],
               capture_output=True,
               text=True,
           )
-          if proc.returncode != 0 or not final_mp4.is_file() or final_mp4.stat().st_size < 1024:
-              print("Video stream-copy concat failed, falling back to full libx264 re-encode...")
+          if proc.returncode != 0 or not video_only_mp4.is_file() or video_only_mp4.stat().st_size < 1024:
+              print("Silent video stream-copy concat failed, falling back to libx264...")
               print(proc.stderr[-1000:])
               subprocess.run(
                   [
@@ -338,36 +458,73 @@ jobs:
                       "-preset", "fast",
                       "-crf", "18",
                       "-pix_fmt", "yuv420p",
-                      "-c:a", "aac",
-                      "-b:a", "192k",
-                      "-ar", "44100",
-                      "-movflags", "+faststart",
-                      str(final_mp4),
+                      str(video_only_mp4),
                   ],
                   check=True,
               )
 
-          concat_list.unlink(missing_ok=True)
+          # Step 2: Mux video_only.mp4 + single uncut audio.wav into final.mp4 (zero audio seams!)
+          subprocess.run(
+              [
+                  "ffmpeg", "-y",
+                  "-i", str(video_only_mp4),
+                  "-i", str(audio_wav),
+                  "-map", "0:v:0",
+                  "-map", "1:a:0",
+                  "-c:v", "copy",
+                  "-c:a", "aac",
+                  "-b:a", "192k",
+                  "-movflags", "+faststart",
+                  "-shortest",
+                  str(final_mp4),
+              ],
+              check=True,
+          )
 
-          info = subprocess.check_output(
+          concat_list.unlink(missing_ok=True)
+          video_only_mp4.unlink(missing_ok=True)
+
+          # Full stream verification via ffprobe JSON
+          raw_json = subprocess.check_output(
               [
                   "ffprobe", "-v", "error",
-                  "-show_entries", "format=duration,size",
-                  "-show_entries", "stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,sample_rate,channels,nb_frames",
-                  "-of", "default=noprint_wrappers=1",
+                  "-print_format", "json",
+                  "-show_format",
+                  "-show_streams",
+                  "-count_packets",
                   str(final_mp4),
               ],
               text=True,
-          ).strip()
-          print("=== FINAL MP4 FFPROBE ===")
-          print(info)
-
-          if f"width={expected_w}" not in info or f"height={expected_h}" not in info:
-              raise SystemExit(f"Resolution mismatch! Expected {expected_w}x{expected_h}")
-          if "codec_type=video" not in info or "codec_type=audio" not in info:
+          )
+          meta = json.loads(raw_json)
+          v_stream = next((s for s in meta.get("streams", []) if s.get("codec_type") == "video"), None)
+          a_stream = next((s for s in meta.get("streams", []) if s.get("codec_type") == "audio"), None)
+          if not v_stream or not a_stream:
               raise SystemExit("Final MP4 is missing video or audio stream!")
-          if "pix_fmt=yuv420p" not in info:
-              raise SystemExit("Final MP4 pixel format is not yuv420p!")
+
+          v_w = int(v_stream["width"])
+          v_h = int(v_stream["height"])
+          v_pix = v_stream.get("pix_fmt")
+          v_frames = int(v_stream.get("nb_read_packets") or v_stream.get("nb_frames") or 0)
+          v_dur = float(v_stream.get("duration") or meta["format"]["duration"])
+          a_dur = float(a_stream.get("duration") or meta["format"]["duration"])
+          diff = abs(v_dur - a_dur)
+          total_size = int(meta["format"]["size"])
+
+          print("=== FINAL MP4 FFPROBE ===")
+          print(f"File          : {final_mp4} ({total_size} bytes)")
+          print(f"Video         : {v_stream.get('codec_name')} {v_w}x{v_h} {v_pix} @ {v_stream.get('r_frame_rate')} | frames={v_frames} | dur={v_dur:.4f}s")
+          print(f"Audio         : {a_stream.get('codec_name')} {a_stream.get('sample_rate')}Hz {a_stream.get('channels')}ch | dur={a_dur:.4f}s")
+          print(f"V/A Diff      : {diff:.4f}s (limit < 0.1000s)")
+
+          if v_w != expected_w or v_h != expected_h:
+              raise SystemExit(f"Resolution mismatch! Expected {expected_w}x{expected_h}, got {v_w}x{v_h}")
+          if v_pix != "yuv420p":
+              raise SystemExit(f"Pixel format mismatch! Expected yuv420p, got {v_pix}")
+          if v_frames != expected_frames:
+              raise SystemExit(f"Final frame count mismatch! Expected {expected_frames}, got {v_frames}")
+          if diff >= 0.1:
+              raise SystemExit(f"Video/Audio duration mismatch: {diff:.4f}s >= 0.1s")
           PY
 
       - name: Upload final MP4 artifact
