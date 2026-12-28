@@ -16,7 +16,7 @@ Kota Florence, Italia,
 
 5
 00:00:04,600 --> 00:00:06,120
-dibiarkan menganggakan tanpa atap.
+dibiarkan menganga tanpa atap,
 
 6
 00:00:06,340 --> 00:00:06,960
@@ -32,7 +32,7 @@ yang sanggup menutup
 
 9
 00:00:09,020 --> 00:00:10,860
-lubang selibar 45 meter,
+lubang selebar 45 meter!
 
 10
 00:00:11,220 --> 00:00:13,500
@@ -44,7 +44,7 @@ Nggak ada cukup
 
 12
 00:00:14,880 --> 00:00:15,740
-pohon di seluruh,
+pohon di seluruh
 
 13
 00:00:15,960 --> 00:00:17,020
@@ -60,7 +60,7 @@ setinggi gedung 20 lantai.
 
 16
 00:00:20,400 --> 00:00:21,960
-Lalu muncul Filipo Bruneleski,
+Lalu muncul Filippo Brunelleschi,
 
 17
 00:00:22,360 --> 00:00:23,060
@@ -72,7 +72,7 @@ yang bahkan bukan
 
 19
 00:00:23,980 --> 00:00:25,240
-lulusan arsitektur.
+lulusan arsitektur,
 
 20
 00:00:25,520 --> 00:00:26,420
@@ -84,7 +84,7 @@ membangun kubah batu
 
 22
 00:00:27,880 --> 00:00:28,780
-batat terbesar di
+bata terbesar di
 
 23
 00:00:28,780 --> 00:00:30,180
@@ -92,7 +92,7 @@ dunia tanpa penyangga
 
 24
 00:00:30,180 --> 00:00:31,020
-kayu sama sekali,
+kayu sama sekali!
 
 25
 00:00:31,320 --> 00:00:32,540
@@ -104,7 +104,7 @@ tiga trik teknik
 
 27
 00:00:33,660 --> 00:00:34,300
-civil genius.
+sipil jenius.
 
 28
 00:00:34,780 --> 00:00:35,180
@@ -116,7 +116,7 @@ ia membuat kubah
 
 30
 00:00:36,420 --> 00:00:37,620
-ganda berungga supaya
+ganda berongga supaya
 
 31
 00:00:37,620 --> 00:00:38,980
@@ -148,7 +148,7 @@ untuk menahan gaya
 
 38
 00:00:45,600 --> 00:00:46,240
-dorong keluar.
+dorong ke luar.
 
 39
 00:00:46,740 --> 00:00:47,880
@@ -156,15 +156,15 @@ Dan yang paling ajaib,
 
 40
 00:00:48,200 --> 00:00:49,140
-setiap batu batah
+setiap batu bata
 
 41
 00:00:49,140 --> 00:00:50,000
-di susun memakai
+disusun memakai
 
 42
 00:00:50,000 --> 00:00:51,200
-polatulang ikan yang
+pola tulang ikan yang
 
 43
 00:00:51,200 --> 00:00:52,480
@@ -172,7 +172,7 @@ saling mengunci sendiri,
 
 44
 00:00:52,840 --> 00:00:53,560
-sehingga batang ga
+sehingga bata nggak
 
 45
 00:00:53,560 --> 00:00:54,440
@@ -188,7 +188,7 @@ melengkung di ketinggian.
 
 48
 00:00:56,700 --> 00:00:58,680
-Menurutmu, kenapa idepaling
+Menurutmu, kenapa ide paling
 
 49
 00:00:58,680 --> 00:00:59,460
@@ -208,8 +208,8 @@ di luar bidangnya?
 
 53
 00:01:02,680 --> 00:01:03,420
-Tulis di komentar
+Tulis di komentar,
 
 54
 00:01:03,420 --> 00:01:04,920
-dan follow dikit lagi.
+dan follow Dikit Lagi Engineer!

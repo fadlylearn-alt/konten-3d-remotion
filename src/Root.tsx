@@ -72,6 +72,8 @@ import { Video61FondasiVenesia } from './videos/fondasi-venesia/Video61FondasiVe
 import { VIDEO61_TOTAL_FRAMES, VIDEO61_FPS } from './videos/fondasi-venesia/timeline';
 import { Video62BandaraKansai } from './videos/bandara-kansai/Video62BandaraKansai';
 import { VIDEO62_TOTAL_FRAMES, VIDEO62_FPS } from './videos/bandara-kansai/timeline';
+import { Video63KubahFlorence } from './videos/kubah-florence/Video63KubahFlorence';
+import { VIDEO63_TOTAL_FRAMES, VIDEO63_FPS } from './videos/kubah-florence/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -377,6 +379,14 @@ export const Root: React.FC = () => (
       component={Video62BandaraKansai}
       durationInFrames={VIDEO62_TOTAL_FRAMES}
       fps={VIDEO62_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video63KubahFlorence"
+      component={Video63KubahFlorence}
+      durationInFrames={VIDEO63_TOTAL_FRAMES}
+      fps={VIDEO63_FPS}
       width={1080}
       height={1920}
     />
