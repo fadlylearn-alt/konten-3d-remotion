@@ -9,10 +9,10 @@ Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi
 
 ## 1. Aturan Keras Hardware, Workspace & Penyimpanan (WAJIB)
 1. **100% Cloud Processing:** DILARANG menginstal atau menjalankan PyTorch, Whisper, Chatterbox, Docker, atau inferensi AI lokal di laptop Windows. Pembuatan `.srt` WAJIB di GitHub Actions (`Generate Longform SRT`).
-2. **100% Cloud Render:** DILARANG menjalankan `npm run dev`, Remotion Studio, preview browser 3D, `npx remotion still`, mengunduh Chromium, atau merender MP4 secara lokal. Seluruh render WAJIB lewat GitHub Actions (`Render Longform 16x9 Matrix`, `--gl=swangle`).
+2. **100% Cloud Render (Repo Public):** DILARANG menjalankan `npm run dev`, Remotion Studio, preview browser 3D, `npx remotion still`, mengunduh Chromium, atau merender MP4 secara lokal. Seluruh render WAJIB lewat GitHub Actions **repo public** (`Render Longform 16x9 Matrix`, `--gl=swangle`).
 3. **Isolasi Pipeline Shorts:** DILARANG mengubah, menimpa, atau merusak komponen, skrip, dan workflow Shorts 9:16 yang sudah aktif.
 4. **Git Sync & Validasi:** WAJIB jalankan `git pull origin main` di awal setiap sesi dan WAJIB lulus `npx tsc --noEmit` (0 error) sebelum commit & push tahap render.
-5. **Delivery Bersih (Hemat Storage):** Setelah render cloud selesai, unduh artifact lalu pindahkan **HANYA** 3 file final (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) langsung ke folder lokal `"Antigravity Project"`. Hapus semua file zip, part bab sementara, dan folder ekstrak dari laptop.
+5. **Delivery Bersih (Hemat Storage):** Setelah render selesai di GitHub Actions **repo public**, unduh artifact lalu pindahkan **HANYA** 3 file final (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) langsung ke folder **Downloads** (`%USERPROFILE%\Downloads`). Hapus semua file zip, part bab sementara, dan folder ekstrak dari laptop.
 6. **File Mentah Downloads:** Jangan pernah menghapus atau memindahkan file asli VO CapCut milik user di `%USERPROFILE%\Downloads`.
 
 ## 2. Standar Visual & Audio 16:9 (`1920x1080`, 30fps)
@@ -96,7 +96,7 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
    python scripts/import_longform_vo.py --episode <slug> --chapters <N>
    ```
 4. **Build Komponen & Render Cloud:** Lengkapi adegan bab di `src/longform/episodes/<slug>/`, daftarkan ke `src/Root.tsx`, lulus `npx tsc --noEmit` (0 error), commit & push, lalu jalankan workflow **`Render Longform 16x9 Matrix`**.
-5. **Delivery Bersih:** Unduh bundle final dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) di folder `"Antigravity Project"`.
+5. **Delivery Bersih:** Unduh bundle final dari GitHub Actions **repo public** dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) langsung di folder **Downloads** (`%USERPROFILE%\Downloads`).
 6. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
    - **Struktur baku 4 kolom (`A:D`):** `Tanggal` | `Episode` | `Caption/Deskripsi` | `Judul (untuk video youtube)`
