@@ -1,0 +1,7 @@
+Tahun seribu sembilan ratus delapan puluh satu di Amerika Serikat, dua jembatan langit gantung di dalam lobi Hotel Hyatt Regency mendadak runtuh saat pesta dansa berlangsung. Penyebabnya bukan gempa atau material palsu, melainkan satu revisi kecil di gambar kerja!
+Pada desain awal insinyur struktur, jembatan lantai empat dan lantai dua digantung ke atap memakai satu batang besi panjang yang menerus.
+Dengan desain ini, mur penahan di bawah balok lantai empat cuma menanggung berat lantai empat saja, sementara lantai dua ditahan mur terpisah di bawahnya.
+Tapi karena batang panjang dianggap ribet dipasang di lapangan, kontraktor mengusulkan revisi sederhana: menggantinya jadi dua batang besi terpisah, di mana jembatan lantai dua ikut digantung langsung ke balok lantai empat.
+Kelihatannya sepele, tapi secara fisika ini fatal! Mur penahan di lantai empat mendadak harus menanggung beban lantai empat ditambah seluruh beban lantai dua sekaligus, alias naik dua kali lipat menjadi dua ratus persen!
+Saat lobi dipadati tamu, mur baja itu tak sanggup menahan beban ganda lalu jebol menembus balok.
+Sejak tragedi ini, dunia teknik sipil mengunci satu aturan emas: revisi sekecil apa pun di lapangan wajib dihitung ulang resmi oleh insinyur struktur. Pernah nemu kasus tukang ubah desain tanpa izin di proyek? Tulis di komentar, dan follow Dikit Lagi Engineer!
