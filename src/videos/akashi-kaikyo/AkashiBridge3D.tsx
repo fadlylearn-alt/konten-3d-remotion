@@ -14,13 +14,14 @@ export const BRIDGE_DIMS = {
   CAISSON_BOT_Y: -7.4,
   CAISSON_R: 2.35,
   DECK_Y: 3.85,
+  DECK_TOP_Y: 4.35, // DECK_Y (3.85) + slab offset (0.42) + half slab thickness (0.08)
   TOWER_H: 15.2,
   SADDLE_Y: 16.2, // 1.0 + 15.2 (proporsional 283 M)
   NORTH_TOWER_X: -11.5,
   SOUTH_TOWER_BASE_X: 11.5,
   NORTH_ANCHOR_X: -26.5,
   SOUTH_ANCHOR_BASE_X: 26.5,
-  ANCHOR_SADDLE_Y: 4.35,
+  ANCHOR_SADDLE_Y: 5.25, // >= DECK_TOP_Y + 0.90 (kabel samping bebas menembus dek!)
   LEG_BASE_Z: 1.65,
   LEG_TOP_Z: 1.08,
   DECK_HALF_Z: 1.32,
@@ -77,7 +78,7 @@ function mainCableY(x: number, leftX: number, rightX: number, midSagY: number): 
 function sideCableY(x: number, towerX: number, anchorX: number): number {
   const t = (x - anchorX) / (towerX - anchorX);
   const tc = Math.max(0, Math.min(1, t));
-  return BRIDGE_DIMS.ANCHOR_SADDLE_Y + (BRIDGE_DIMS.SADDLE_Y - BRIDGE_DIMS.ANCHOR_SADDLE_Y) * Math.pow(tc, 1.55);
+  return BRIDGE_DIMS.ANCHOR_SADDLE_Y + (BRIDGE_DIMS.SADDLE_Y - BRIDGE_DIMS.ANCHOR_SADDLE_Y) * Math.pow(tc, 1.45);
 }
 
 /** Menara Baja Rangka Silang (X-braced) Ikonik Akashi Kaikyo + Caisson + TMD Cutaway Internal. */
@@ -283,75 +284,86 @@ const AkashiTower: React.FC<{
           </group>
         ))}
 
-        {/* Cutaway Peredam Getaran Internal (TMD) di Kaki Menara Atas — Offset jelas di depan leg face (z=1.65) bebas Z-fighting! */}
-        {tmdOpenMix > 0.02 && (
-          <group position={[0.0, 9.65, 1.92]}>
-            {/* Lengan penahan housing */}
-            <mesh position={[0, 0, -0.22]}>
-              <boxGeometry args={[3.55 * tmdOpenMix, 2.55, 0.16]} />
-              <meshStandardMaterial color="#0F172A" roughness={0.72} metalness={0.3} />
-            </mesh>
-            {/* Dinding belakang ruang peredam */}
-            <mesh position={[0, 0, -0.06]}>
-              <boxGeometry args={[3.55 * tmdOpenMix, 2.48, 0.12]} />
-              <meshStandardMaterial color="#1E293B" roughness={0.68} metalness={0.35} />
-            </mesh>
-            {/* Tepi bingkai neon emas/hijau sesuai stabilitas */}
-            <mesh position={[0, 1.28, 0.12]}>
-              <boxGeometry args={[3.66 * tmdOpenMix, 0.15, 0.14]} />
-              <meshStandardMaterial
-                color={greenStableMix > 0.4 ? '#6EE7B7' : '#FDE047'}
-                emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
-                emissiveIntensity={1.15}
+        {/* Cutaway Peredam Getaran Internal (TMD) — Kompak & tertanam rapat pada penampang menara (offset >= 0.04 bebas Z-fighting) */}
+        {tmdOpenMix > 0.02 && (() => {
+          const clampedOffset = Math.max(-0.56, Math.min(0.56, tmdOffset));
+          return (
+            <group position={[0.0, 9.65, 1.68]}>
+              {/* Pelat penahan tertanam rapat ke muka kaki menara (z=1.65) tanpa celah udara */}
+              <mesh position={[0, 0, -0.02]}>
+                <boxGeometry args={[2.06 * tmdOpenMix, 1.56, 0.06]} />
+                <meshStandardMaterial color="#0F172A" roughness={0.74} metalness={0.32} />
+              </mesh>
+              {/* Dinding dalam ruang peredam */}
+              <mesh position={[0, 0, 0.03]}>
+                <boxGeometry args={[1.94 * tmdOpenMix, 1.44, 0.04]} />
+                <meshStandardMaterial color="#1E293B" roughness={0.68} metalness={0.36} />
+              </mesh>
+              {/* Bingkai atas, bawah, kiri, kanan */}
+              <mesh position={[0, 0.78, 0.07]}>
+                <boxGeometry args={[2.12 * tmdOpenMix, 0.09, 0.14]} />
+                <meshStandardMaterial
+                  color={greenStableMix > 0.4 ? '#6EE7B7' : '#FDE047'}
+                  emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
+                  emissiveIntensity={1.05}
+                />
+              </mesh>
+              <mesh position={[0, -0.78, 0.07]}>
+                <boxGeometry args={[2.12 * tmdOpenMix, 0.09, 0.14]} />
+                <meshStandardMaterial
+                  color={greenStableMix > 0.4 ? '#6EE7B7' : '#FDE047'}
+                  emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
+                  emissiveIntensity={1.05}
+                />
+              </mesh>
+              <mesh position={[-1.02 * tmdOpenMix, 0, 0.07]}>
+                <boxGeometry args={[0.09, 1.64, 0.14]} />
+                <meshStandardMaterial color="#334155" metalness={0.5} roughness={0.4} />
+              </mesh>
+              <mesh position={[1.02 * tmdOpenMix, 0, 0.07]}>
+                <boxGeometry args={[0.09, 1.64, 0.14]} />
+                <meshStandardMaterial color="#334155" metalness={0.5} roughness={0.4} />
+              </mesh>
+              {/* Rel baja ganda */}
+              <mesh position={[0, -0.28, 0.09]} rotation={[0, 0, Math.PI / 2]}>
+                <cylinderGeometry args={[0.038, 0.038, 1.88 * tmdOpenMix, 8]} />
+                <meshStandardMaterial color="#94A3B8" metalness={0.7} roughness={0.28} />
+              </mesh>
+              <mesh position={[0, 0.28, 0.09]} rotation={[0, 0, Math.PI / 2]}>
+                <cylinderGeometry args={[0.038, 0.038, 1.88 * tmdOpenMix, 8]} />
+                <meshStandardMaterial color="#94A3B8" metalness={0.7} roughness={0.28} />
+              </mesh>
+              {/* Pegas kiri & kanan */}
+              <BeamBetween
+                a={[-0.92 * tmdOpenMix, 0, 0.12]}
+                b={[clampedOffset - 0.24, 0, 0.12]}
+                radius={0.042}
+                color="#38BDF8"
+                emissive="#0284C7"
+                emissiveIntensity={0.8}
               />
-            </mesh>
-            <mesh position={[0, -1.28, 0.12]}>
-              <boxGeometry args={[3.66 * tmdOpenMix, 0.15, 0.14]} />
-              <meshStandardMaterial
-                color={greenStableMix > 0.4 ? '#6EE7B7' : '#FDE047'}
-                emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
-                emissiveIntensity={1.15}
+              <BeamBetween
+                a={[0.92 * tmdOpenMix, 0, 0.12]}
+                b={[clampedOffset + 0.24, 0, 0.12]}
+                radius={0.042}
+                color="#38BDF8"
+                emissive="#0284C7"
+                emissiveIntensity={0.8}
               />
-            </mesh>
-            {/* Rel baja ganda tempat massa peredam bergerak melawan arah goyangan */}
-            <mesh position={[0, -0.48, 0.14]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.06, 0.06, 3.1 * tmdOpenMix, 8]} />
-              <meshStandardMaterial color="#94A3B8" metalness={0.7} roughness={0.28} />
-            </mesh>
-            <mesh position={[0, 0.48, 0.14]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.06, 0.06, 3.1 * tmdOpenMix, 8]} />
-              <meshStandardMaterial color="#94A3B8" metalness={0.7} roughness={0.28} />
-            </mesh>
-            {/* Pegas kiri & kanan */}
-            <BeamBetween
-              a={[-1.45 * tmdOpenMix, 0, 0.2]}
-              b={[tmdOffset - 0.35, 0, 0.2]}
-              radius={0.07}
-              color="#38BDF8"
-              emissive="#0284C7"
-              emissiveIntensity={0.85}
-            />
-            <BeamBetween
-              a={[1.45 * tmdOpenMix, 0, 0.2]}
-              b={[tmdOffset + 0.35, 0, 0.2]}
-              radius={0.07}
-              color="#38BDF8"
-              emissive="#0284C7"
-              emissiveIntensity={0.85}
-            />
-            {/* Blok Massa Peredam Getaran (TMD) yang meluncur berlawanan arah sway */}
-            <mesh position={[tmdOffset, 0, 0.24]} scale={[tmdOpenMix, 1, 1]}>
-              <boxGeometry args={[0.92, 1.38, 0.44]} />
-              <meshStandardMaterial
-                color={greenStableMix > 0.4 ? '#34D399' : '#FACC15'}
-                metalness={0.55}
-                roughness={0.28}
-                emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
-                emissiveIntensity={0.95}
-              />
-            </mesh>
-          </group>
-        )}
+              {/* Blok Massa Peredam Getaran (TMD) counter-phase */}
+              <mesh position={[clampedOffset, 0, 0.15]} scale={[tmdOpenMix, 1, 1]}>
+                <boxGeometry args={[0.56, 0.84, 0.24]} />
+                <meshStandardMaterial
+                  color={greenStableMix > 0.4 ? '#34D399' : '#FACC15'}
+                  metalness={0.55}
+                  roughness={0.28}
+                  emissive={greenStableMix > 0.4 ? V65_COLORS.stableGreen : '#F59E0B'}
+                  emissiveIntensity={0.9}
+                />
+              </mesh>
+            </group>
+          );
+        })()}
       </group>
     </group>
   );
@@ -361,17 +373,17 @@ const AkashiTower: React.FC<{
 const AnchorageBlock: React.FC<{ x: number; mirror?: boolean }> = ({ x, mirror = false }) => (
   <group position={[x, 1.5, 0]} scale={[mirror ? -1 : 1, 1, 1]}>
     <mesh castShadow receiveShadow>
-      <boxGeometry args={[4.4, 3.6, 3.6]} />
+      <boxGeometry args={[4.4, 3.8, 3.6]} />
       <meshStandardMaterial color={V65_COLORS.anchorageConcrete} roughness={0.88} />
     </mesh>
-    <mesh position={[1.4, 1.7, 0]} castShadow>
-      <boxGeometry args={[1.8, 2.3, 3.1]} />
+    <mesh position={[1.25, 2.35, 0]} castShadow>
+      <boxGeometry args={[2.0, 2.8, 3.1]} />
       <meshStandardMaterial color="#B5B8B2" roughness={0.84} />
     </mesh>
-    {/* Penambat baja untuk dua kabel utama */}
+    {/* Penambat baja untuk dua kabel utama (world y = 1.5 + 3.75 = 5.25 === ANCHOR_SADDLE_Y) */}
     {[-1, 1].map((side) => (
-      <mesh key={side} position={[1.65, 2.8, side * BRIDGE_DIMS.LEG_TOP_Z]}>
-        <boxGeometry args={[0.8, 0.55, 0.55]} />
+      <mesh key={side} position={[0.0, 3.75, side * BRIDGE_DIMS.LEG_TOP_Z]}>
+        <boxGeometry args={[0.9, 0.56, 0.56]} />
         <meshStandardMaterial color={V65_COLORS.towerSteelDark} metalness={0.5} roughness={0.42} />
       </mesh>
     ))}
@@ -480,8 +492,9 @@ export const AkashiBridge3D: React.FC<{
   const northAnchorX = BRIDGE_DIMS.NORTH_ANCHOR_X;
   const southAnchorX = BRIDGE_DIMS.SOUTH_ANCHOR_BASE_X + southShift;
 
-  // Kedalaman lengkung kabel utama sedikit meninggi saat bentang melebar (+1M)
-  const midSagY = BRIDGE_DIMS.DECK_Y + 1.05 + (southShift / 2.6) * 0.22;
+  // Titik terendah parabola kabel utama (sag vertex) selalu jelas di atas DECK_TOP_Y (4.35)!
+  // Pre-quake: midSagY = 5.40 (+1.05 di atas DECK_TOP_Y), Post-quake: midSagY = 5.60 (+1.25 di atas DECK_TOP_Y).
+  const midSagY = BRIDGE_DIMS.DECK_TOP_Y + 1.05 + (southShift / 2.6) * 0.2;
 
   // Daftar titik kabel utama kiri-tengah-kanan
   const mainSegments = useMemo(() => {
@@ -520,28 +533,33 @@ export const AkashiBridge3D: React.FC<{
     return list;
   }, [northX, southX]);
 
-  // Segmen dek rangka baja (8 segmen normal + 1 segmen closure tengah biru-emas)
+  // Segmen dek rangka baja (8 segmen normal + 1 segmen closure tengah biru-emas) — menyambung 100% rapat tanpa celah!
   const centerX = (northX + southX) * 0.5;
   const spanLen = southX - northX;
   const closureW = 2.65;
   const sideDeckSlots = useMemo(() => {
-    // 4 segmen dari Utara ke Tengah, 4 segmen dari Selatan ke Tengah + 2 segmen pendek di side span
+    // 4 segmen dari Utara ke Tengah, 4 segmen dari Selatan ke Tengah + 3 segmen side span per sisi
     const slots: { x: number; w: number; delay: number }[] = [];
     const halfUsable = (spanLen - closureW) * 0.5;
     const perHalf = 4;
     const segW = halfUsable / perHalf;
     for (let i = 0; i < perHalf; i++) {
-      slots.push({ x: northX + segW * (i + 0.5), w: segW - 0.08, delay: i * 0.14 });
-      slots.push({ x: southX - segW * (i + 0.5), w: segW - 0.08, delay: i * 0.14 });
+      slots.push({ x: northX + segW * (i + 0.5), w: segW, delay: i * 0.14 });
+      slots.push({ x: southX - segW * (i + 0.5), w: segW, delay: i * 0.14 });
     }
-    // Side span decks (tampak kokoh dari pantai ke menara)
+    // Side span decks (tutup rapat 100% dari anchorage ke menara)
     const sideW = (northX - northAnchorX) / 3;
     for (let i = 0; i < 3; i++) {
-      slots.push({ x: northX - sideW * (i + 0.5), w: sideW - 0.08, delay: i * 0.1 });
-      slots.push({ x: southX + sideW * (i + 0.5), w: sideW - 0.08, delay: i * 0.1 });
+      slots.push({ x: northX - sideW * (i + 0.5), w: sideW, delay: i * 0.1 });
+      slots.push({ x: southX + sideW * (i + 0.5), w: sideW, delay: i * 0.1 });
     }
     return slots;
   }, [northX, southX, northAnchorX, spanLen]);
+
+  // Status kunci penuh dek jembatan: kendaraan HANYA muncul setelah semua segmen + closure terkunci rata di DECK_Y!
+  const isDeckFullyConnected = deckProgress >= 0.999 && closureDropProgress >= 0.999;
+  const closureEase = 1 - Math.pow(1 - closureDropProgress, 3);
+  const centerSegmentY = BRIDGE_DIMS.DECK_Y + (1 - closureEase) * 5.2;
 
   const beaconBlink = Math.max(0, Math.sin(frame * 0.24));
   const carProgressA = ((frame * 0.008) % 1);
@@ -596,13 +614,13 @@ export const AkashiBridge3D: React.FC<{
         </group>
       ))}
 
-      {/* Kabel Penggantung Vertikal (Hangers) turun di Scene 4 */}
+      {/* Kabel Penggantung Vertikal (Hangers) turun lurus dari kabel utama tepat ke sisi atas dek (DECK_TOP_Y) */}
       {hangerProgress > 0.02 &&
         [-1, 1].map((side) => (
           <group key={`hangers-${side}`} position={[0, 0, side * BRIDGE_DIMS.LEG_TOP_Z]}>
             {hangerXs.map((hx, i) => {
               const topY = mainCableY(hx, northX, southX, midSagY);
-              const targetBotY = BRIDGE_DIMS.DECK_Y + 0.38;
+              const targetBotY = BRIDGE_DIMS.DECK_TOP_Y;
               const curBotY = topY - (topY - targetBotY) * hangerProgress;
               return (
                 <BeamBetween
@@ -637,11 +655,11 @@ export const AkashiBridge3D: React.FC<{
           );
         })}
 
-      {/* Segmen Penyambung Tengah (+1 M Closure Truss) Berpendar Biru-Emas! */}
+      {/* Segmen Penyambung Tengah (+1 M Closure Truss) TURUN PRESISI & TERKUNCI RATA di DECK_Y (3.85)! */}
       {closureDropProgress > 0.01 && (
         <TrussDeckSegment
           x={centerX}
-          y={BRIDGE_DIMS.DECK_Y + (1 - Math.pow(1 - closureDropProgress, 3)) * 5.2}
+          y={centerSegmentY}
           width={closureW}
           isClosure={closureGlow > 0.02}
           closureGlow={closureGlow}
@@ -649,14 +667,14 @@ export const AkashiBridge3D: React.FC<{
         />
       )}
 
-      {/* Mobil mungil low-poly melintas elegan saat Closing Golden Hour */}
-      {goldMix > 0.15 && (
+      {/* Mobil mungil low-poly HANYA melintas setelah seluruh dek (termasuk segmen tengah) tersambung rapat sempurna! */}
+      {isDeckFullyConnected && goldMix > 0.05 && (
         <group>
-          <mesh position={[northAnchorX + (southAnchorX - northAnchorX) * carProgressA, BRIDGE_DIMS.DECK_Y + 0.62, 0.52]}>
+          <mesh position={[northAnchorX + (southAnchorX - northAnchorX) * carProgressA, BRIDGE_DIMS.DECK_TOP_Y + 0.14, 0.52]}>
             <boxGeometry args={[0.9, 0.28, 0.38]} />
             <meshStandardMaterial color="#FEF08A" emissive="#FACC15" emissiveIntensity={0.85} />
           </mesh>
-          <mesh position={[southAnchorX - (southAnchorX - northAnchorX) * carProgressB, BRIDGE_DIMS.DECK_Y + 0.62, -0.52]}>
+          <mesh position={[southAnchorX - (southAnchorX - northAnchorX) * carProgressB, BRIDGE_DIMS.DECK_TOP_Y + 0.14, -0.52]}>
             <boxGeometry args={[0.9, 0.28, 0.38]} />
             <meshStandardMaterial color="#FCA5A5" emissive="#EF4444" emissiveIntensity={0.85} />
           </mesh>

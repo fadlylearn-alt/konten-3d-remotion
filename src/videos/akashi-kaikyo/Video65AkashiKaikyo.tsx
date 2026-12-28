@@ -105,7 +105,7 @@ export const Video65AkashiKaikyo: React.FC = () => {
     frame < V65_SCENES.S4_DECK_REVISION.start
       ? ease(frame, V65_CUES.S3_TMD_OPEN_START, V65_CUES.S3_TMD_OPEN_END)
       : ease(frame, V65_SCENES.S4_DECK_REVISION.start, V65_SCENES.S4_DECK_REVISION.start + 24, 1, 0);
-  const tmdOffset = -southSwayRad * 14.5; // BERLAWANAN arah ayunan menara!
+  const tmdOffset = -southSwayRad * 9.0; // BERLAWANAN arah ayunan menara & pas di dalam bingkai kompak TMD!
 
   const caissonGlowMix =
     frame < V65_SCENES.S4_DECK_REVISION.start
@@ -161,9 +161,9 @@ export const Video65AkashiKaikyo: React.FC = () => {
     const tDown = ease(frame, V65_CUES.S3_CAISSON_BADGE_IN - 22, V65_CUES.S3_CAISSON_BADGE_IN + 38);
 
     camPos = [
-      southX + lerp(-9.5, 5.8, tIn) + lerp(0, -1.4, tTmd) + lerp(0, 2.2, tDown),
-      lerp(-0.5, 11.4, tIn) + lerp(0, 0.3, tTmd) + lerp(0, -11.2, tDown),
-      lerp(52.0, 19.5, tIn) + lerp(0, -2.5, tTmd) + lerp(0, 8.0, tDown),
+      southX + lerp(-9.5, 4.8, tIn) + lerp(0, -1.2, tTmd) + lerp(0, 2.2, tDown),
+      lerp(-0.5, 11.2, tIn) + lerp(0, 0.2, tTmd) + lerp(0, -11.0, tDown),
+      lerp(52.0, 17.0, tIn) + lerp(0, -2.2, tTmd) + lerp(0, 8.2, tDown),
     ];
     lookAt = [
       southX + lerp(-9.0, 0.0, tIn),

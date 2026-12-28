@@ -390,16 +390,16 @@ export const AkashiStraitAndCutaway: React.FC<{
         </group>
       )}
 
-      {/* Gelombang Seismik Merah di atas & bawah permukaan selat saat Gempa Kobe 1995 */}
+      {/* Gelombang Cincin Seismik Merah-Oranye di bawah permukaan laut / sekitar sesar dasar laut (TANPA bola pink) */}
       {seismicWaveMix > 0.02 && (
-        <group position={[0.4, cutawayMix > 0.2 ? SEABED_Y + 0.35 : WATER_Y + 0.18, 0]}>
+        <group position={[0.4, cutawayMix > 0.2 ? SEABED_Y + 0.14 : WATER_Y + 0.06, 0]}>
           {waveRings.map((idx) => {
-            const p = ((frame * 0.026 + idx * 0.25) % 1);
-            const r = 1.2 + p * 18.5;
-            const alpha = (1 - p) * seismicWaveMix * 0.92;
+            const p = (frame * 0.026 + idx * 0.25) % 1;
+            const r = 1.4 + p * 18.5;
+            const alpha = (1 - p) * seismicWaveMix * 0.88;
             return (
               <mesh key={idx} rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[r, r + 0.55, 32]} />
+                <ringGeometry args={[r, r + 0.44, 36]} />
                 <meshBasicMaterial
                   color={idx % 2 === 0 ? '#FF3B30' : '#F97316'}
                   transparent
@@ -410,18 +410,6 @@ export const AkashiStraitAndCutaway: React.FC<{
               </mesh>
             );
           })}
-          {/* Episentrum glow sphere */}
-          <mesh position={[0, -0.05, 0.08]}>
-            <sphereGeometry args={[1.05 + Math.sin(frame * 0.45) * 0.18, 16, 12]} />
-            <meshStandardMaterial
-              color="#FEE2E2"
-              emissive={V65_COLORS.faultRed}
-              emissiveIntensity={2.2}
-              transparent
-              opacity={0.78 * seismicWaveMix}
-              depthWrite={false}
-            />
-          </mesh>
         </group>
       )}
 
