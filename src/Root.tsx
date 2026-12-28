@@ -78,6 +78,8 @@ import { Video64Chicago1856 } from './videos/chicago-1856/Video64Chicago1856';
 import { VIDEO64_TOTAL_FRAMES, VIDEO64_FPS } from './videos/chicago-1856/timeline';
 import { Video65AkashiKaikyo } from './videos/akashi-kaikyo/Video65AkashiKaikyo';
 import { VIDEO65_TOTAL_FRAMES, VIDEO65_FPS } from './videos/akashi-kaikyo/timeline';
+import { Video66BendunganHoover } from './videos/bendungan-hoover/Video66BendunganHoover';
+import { VIDEO66_TOTAL_FRAMES, VIDEO66_FPS } from './videos/bendungan-hoover/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -407,6 +409,14 @@ export const Root: React.FC = () => (
       component={Video65AkashiKaikyo}
       durationInFrames={VIDEO65_TOTAL_FRAMES}
       fps={VIDEO65_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video66BendunganHoover"
+      component={Video66BendunganHoover}
+      durationInFrames={VIDEO66_TOTAL_FRAMES}
+      fps={VIDEO66_FPS}
       width={1080}
       height={1920}
     />
