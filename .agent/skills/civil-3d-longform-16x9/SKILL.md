@@ -17,22 +17,24 @@ Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi
 
 ## 2. Standar Visual & Audio 16:9 (`1920x1080`, 30fps)
 - **Struktur Durasi:** Pecah setiap episode menjadi 6–8 bab (@ 1–1,5 menit) agar nyaman dicopas ke CapCut dan aman dirender paralel di GitHub Actions tanpa *timeout*.
-- **Gaya Visual Hybrid — Standar Visual V3 Permanen (World-First Stylized 3D):**
-  - Menggantikan latar studio putih / lantai grid polos (referensi resmi: `ep60` Menara Miring Pisa). Selang-seling antara mode **Full 3D 16:9** (untuk adegan inti & animasi kerusakan/solusi) dan **Split-Screen** (60% visual 3D kiri + 40% Panel Infografis 2D/Diagram/Standar SNI/Checklist kanan).
-  - **1. Lingkungan Dunia Nyata Kontekstual (WAJIB):**
+- **Gaya Visual Hybrid — Standar Visual V3.5 Permanen (Architectural & Engineering Realism):**
+  - Meningkatkan fondasi V3 (*World-First Stylized 3D*, referensi awal `ep60` Menara Miring Pisa) menjadi standar **V3.5** dengan menjadikan **`ep68` (Tragedi Jembatan Langit Hyatt Regency 1981)** sebagai **benchmark resmi kualitas visual**. Selang-seling antara mode **Full 3D 16:9** (untuk adegan inti & animasi kerusakan/solusi) dan **Split-Screen** (60% visual 3D kiri + 40% Panel Infografis 2D/Diagram/Standar SNI/Checklist kanan).
+  - **1. Material & Tekstur Realistis (Anti-Plastik / Anti-Polos):**
+    - **DILARANG** membiarkan permukaan besar (lantai, dinding, beton, batu, baja, tanah) berupa satu warna solid datar tanpa detail.
+    - **WAJIB** gunakan **procedural `CanvasTexture` (`<= 256x256`, repeating/tiling rapi)** dengan variasi warna halus, garis nat/ubin/urat/sambungan panel, serta nilai *roughness* dan *metalness* PBR realistis sesuai material aslinya (baja metalik sikat, beton matte berpori, marmer/batu travertine berpola, kaca transparan berbingkai).
+  - **2. Detail Geometri Mekanis & Struktural Presisi:**
+    - Komponen teknik utama **WAJIB** dimodelkan mendekati bentuk nyatanya, bukan silinder atau kotak polos: contohnya batang berulir (bukan pipa licin), mur heksagonal + ring pelat (*washer*), profil baja kanal C / IWF / *box beam* berongga, sambungan baut/las, susunan tulangan/bata nyata, dan detail arsitektur (kusen jendela, railing kaca, rangka atap).
+  - **3. Pencahayaan Natural + Bayangan Jatuh (*Real Shadow Casting*):**
+    - **WAJIB** mengaktifkan pencahayaan arah natural (*daylight* / *golden hour*) dengan **bayangan jatuh nyata (`castShadow` & `receiveShadow`)** pada struktur utama ke lantai/dinding/tanah sekitar agar tercipta kedalaman ruang arsitektural yang kuat (jaga resolusi shadow map ringan, mis. `1024x1024`, agar ramah `--gl=swangle`).
+  - **4. Kedalaman Ruang Penuh & True Front-Open Cutaway (Belajar dari `ep60` & `ep68`):**
     - **DILARANG** memakai lantai grid studio putih polos atau kotak diorama kecil yang mengambang.
-    - Setiap adegan 3D WAJIB punya **SkyDome / langit gradien atmosferik**, **kabut cakrawala (`fog`)** yang menyatu mulus ke horizon, serta **lingkungan *low-poly* kontekstual** sesuai topik:
-      - **Sejarah / outdoor / jembatan / bendungan:** hamparan rumput/lautan luas sampai horizon, bukit/tebing *low-poly*, awan bergerak pelan, pepohonan sederhana, dan transisi pencahayaan dramatis (misalnya *golden hour* atau malam) saat klimaks/closing bila relevan.
-      - **Pencakar langit / perkotaan:** siluet deretan gedung kota *low-poly* di sekeliling objek utama + jalan raya/taman kota.
-      - **Konstruksi rumah / interior / struktur detail:** halaman proyek nyata (tanah, rumput, langit, bangunan tetangga samar) atau ruang interior berarsitektur bersih (dinding, lantai, pencahayaan jendela) — bukan ruang hampa putih.
-  - **2. Aturan Cutaway / X-Ray Anti-Tertutup (Belajar dari `ep60`):**
-    - Setiap kali kamera menyorot **potongan bawah tanah, fondasi, atau penampang dalam struktur**, bidang tanah/rumput/jalan di sisi depan kamera WAJIB dipotong terbuka (*true front-open cutaway*) atau dibuat semi-transparan agar lapisan tanah, tulangan besi, pipa, dan fondasi terlihat 100% jelas tanpa terhalang permukaan tanah depan.
-    - Jaga jarak selisih bidang `>= 0.03` untuk mencegah Z-fighting.
-  - **3. Guardrail Performa Render Cloud (`--gl=swangle`):**
-    - Tetap ramah CPU runner GitHub Actions: `CanvasTexture <= 256x256`, aset *low-poly* bersih (utamakan `InstancedMesh` untuk elemen berulang), **DILARANG** memakai `Reflector` air real-time, *post-processing* berat (`Bloom`/`SSAO`), atau ribuan mesh *high-poly*.
-  - **4. Keterbacaan UI & Karakter:**
-    - Seluruh *badge* info teknis, `LowerThirdBadge`, dan panel label WAJIB memakai latar *pill* gelap/berwarna kontras tinggi agar tetap tajam terbaca di atas langit cerah, rumput hijau, maupun cahaya *golden hour*.
-    - Tetap bebas karakter manusia kartun balok, pencahayaan 3-point tajam selaras atmosfer lingkungan.
+    - Setiap frame **WAJIB** memiliki komposisi berlapis (objek utama + latar lingkungan arsitektural/alam nyata penuh sampai horizon atau dinding interior lengkap, dilengkapi SkyDome + kabut cakrawala `fog` untuk adegan outdoor).
+    - Saat adegan X-ray / *cutaway*, potong sisi depan secara presisi (**`true front-open cutaway`**) sehingga mekanisme internal dan panah gaya fisika 3D menempel langsung pada titik beban aktualnya (selisih bidang `>= 0.03` untuk mencegah Z-fighting).
+    - Boleh memakai aksen *blueprint* teknik yang menyatu rapi di latar belakang saat segmen kesimpulan/aturan teknik seperti pada penutup `ep68`.
+  - **5. UI, Subtitle, Karakter & Guardrail Cloud (`--gl=swangle`):**
+    - Pertahankan konsistensi HUD / *pill* label semantik (biru info, hijau aman, kuning/oranye revisi, merah bahaya) serta `LowerThirdBadge` dan panel label kontras tinggi agar tajam terbaca di atas segala pencahayaan (untuk 16:9 subtitle karaoke tetap dilarang di tengah layar karena memakai `.srt` CC YouTube).
+    - Tetap ramah CPU runner GitHub Actions: tekstur prosedural `<= 256x256`, aset *low-poly* bersih (utamakan `InstancedMesh` untuk elemen berulang), **DILARANG** memakai `Reflector` air real-time, *post-processing* berat (`Bloom`/`SSAO`), atau aset *high-poly* berat agar Parallel Matrix tetap cepat.
+    - Tetap bebas karakter manusia kartun balok.
 - **Aturan UI Khusus Layar Lebar (Berbeda dari Shorts):**
   - DILARANG memasang subtitle karaoke besar di tengah layar (subtitle disediakan terpisah sebagai file `.srt` untuk CC YouTube Studio).
   - Gunakan 4 komponen standar di `src/longform/components/`:
