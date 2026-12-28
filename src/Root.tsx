@@ -74,6 +74,8 @@ import { Video62BandaraKansai } from './videos/bandara-kansai/Video62BandaraKans
 import { VIDEO62_TOTAL_FRAMES, VIDEO62_FPS } from './videos/bandara-kansai/timeline';
 import { Video63KubahFlorence } from './videos/kubah-florence/Video63KubahFlorence';
 import { VIDEO63_TOTAL_FRAMES, VIDEO63_FPS } from './videos/kubah-florence/timeline';
+import { Video64Chicago1856 } from './videos/chicago-1856/Video64Chicago1856';
+import { VIDEO64_TOTAL_FRAMES, VIDEO64_FPS } from './videos/chicago-1856/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -387,6 +389,14 @@ export const Root: React.FC = () => (
       component={Video63KubahFlorence}
       durationInFrames={VIDEO63_TOTAL_FRAMES}
       fps={VIDEO63_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video64Chicago1856"
+      component={Video64Chicago1856}
+      durationInFrames={VIDEO64_TOTAL_FRAMES}
+      fps={VIDEO64_FPS}
       width={1080}
       height={1920}
     />

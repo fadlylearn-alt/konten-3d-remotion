@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:02,020
-tahun 1850an,
+Tahun 1850-an,
 
 2
 00:00:02,140 --> 00:00:03,160
-kota shikago hampir
+kota Chicago hampir
 
 3
 00:00:03,160 --> 00:00:04,980
@@ -12,19 +12,19 @@ mati karena wabah penyakit.
 
 4
 00:00:05,160 --> 00:00:06,160
-Salusi para insinur
+Solusi para insinyur
 
 5
 00:00:06,160 --> 00:00:07,440
-teknik sibilnya bukan
+teknik sipilnya bukan
 
 6
 00:00:07,440 --> 00:00:08,580
-memindahkan penduduk.
+memindahkan penduduk,
 
 7
 00:00:08,860 --> 00:00:09,340
-Melain kan,
+melainkan
 
 8
 00:00:09,660 --> 00:00:10,620
@@ -40,11 +40,11 @@ sampai 3 meter
 
 11
 00:00:12,820 --> 00:00:13,360
-ke udara.
+ke udara!
 
 12
 00:00:13,640 --> 00:00:15,140
-Garagarnya, Chicago dibangun
+Gara-garanya, Chicago dibangun
 
 13
 00:00:15,140 --> 00:00:15,680
@@ -56,7 +56,7 @@ datar yang hampir
 
 15
 00:00:16,980 --> 00:00:18,620
-sejajar permukaan dan omisigan.
+sejajar permukaan Danau Michigan.
 
 16
 00:00:18,980 --> 00:00:19,540
@@ -68,51 +68,51 @@ air kotor dan
 
 18
 00:00:20,800 --> 00:00:22,520
-selokan gak bisa mengalir,
+selokan nggak bisa mengalir
 
 19
 00:00:22,720 --> 00:00:23,420
-karena gak ada
+karena nggak ada
 
 20
 00:00:23,420 --> 00:00:24,740
-kemiringan gravitasi.
+kemiringan gravitasi,
 
 21
 00:00:25,040 --> 00:00:26,020
-Sehingga jalanan terus
+sehingga jalanan terus
 
 22
 00:00:26,020 --> 00:00:27,320
-tergenang lumpur busu.
+tergenang lumpur busuk.
 
 23
 00:00:27,320 --> 00:00:28,540
-Insinur Elis CES
+Insinyur Ellis Chesbrough
 
 24
 00:00:28,540 --> 00:00:29,660
-beropun punya rencana
+pun punya rencana
 
 25
 00:00:29,660 --> 00:00:30,240
-super nekat,
+super nekat:
 
 26
 00:00:30,580 --> 00:00:31,800
-pasang dulu pipasaluran
+pasang dulu pipa saluran
 
 27
 00:00:31,800 --> 00:00:32,920
-pembuangan moderen di
+pembuangan modern di
 
 28
 00:00:32,920 --> 00:00:33,920
-atas jalanan lama.
+atas jalanan lama,
 
 29
 00:00:34,300 --> 00:00:35,340
-Lalu timbun seluruh
+lalu timbun seluruh
 
 30
 00:00:35,340 --> 00:00:36,180
@@ -120,7 +120,7 @@ jalan hingga naik
 
 31
 00:00:36,180 --> 00:00:37,180
-sampai 3 metr,
+sampai 3 meter,
 
 32
 00:00:37,520 --> 00:00:38,300
@@ -136,23 +136,23 @@ Lalu bagaimana nasib
 
 35
 00:00:40,880 --> 00:00:41,840
-gudong -gudong batu
+gedung-gedung batu
 
 36
 00:00:41,840 --> 00:00:43,040
-batah yang jadi tenggelam?
+bata yang jadi tenggelam?
 
 37
 00:00:43,520 --> 00:00:44,360
-Semuanya di doang
+Semuanya didongkrak
 
 38
 00:00:44,360 --> 00:00:45,420
-krak naikutuhutuh,
+naik utuh-utuh!
 
 39
 00:00:45,620 --> 00:00:46,500
-bahkan sebuah hotel
+Bahkan sebuah hotel
 
 40
 00:00:46,500 --> 00:00:47,380
@@ -160,7 +160,7 @@ mewah lima lantai
 
 41
 00:00:47,380 --> 00:00:48,780
-seberat 22.000 ton,
+seberat 22.000 ton
 
 42
 00:00:49,040 --> 00:00:50,660
@@ -168,19 +168,19 @@ diangkat perlahan menggunakan
 
 43
 00:00:50,660 --> 00:00:51,540
-ribuan doang krak
+ribuan dongkrak
 
 44
 00:00:51,540 --> 00:00:52,660
-segerup yang diputar
+sekrup yang diputar
 
 45
 00:00:52,660 --> 00:00:54,300
-srentak oleh ratusan pekerja.
+serentak oleh ratusan pekerja,
 
 46
 00:00:54,300 --> 00:00:55,340
-Sementara tamu di
+sementara tamu di
 
 47
 00:00:55,340 --> 00:00:56,280
@@ -196,11 +196,11 @@ sadar gedungnya sedang
 
 50
 00:00:58,360 --> 00:00:59,920
-melayang naik, menurut mu.
+melayang naik! Menurutmu,
 
 51
 00:01:00,460 --> 00:01:01,460
-Proyek segila ini
+proyek segila ini
 
 52
 00:01:01,460 --> 00:01:02,460
@@ -208,11 +208,11 @@ mungkin nggak dilakukan
 
 53
 00:01:02,460 --> 00:01:03,580
-di kotarauan banjir
+di kota rawan banjir
 
 54
 00:01:03,580 --> 00:01:04,120
-jaman sekarang.
+zaman sekarang?
 
 55
 00:01:04,440 --> 00:01:05,160
@@ -220,8 +220,8 @@ Tulis di komentar,
 
 56
 00:01:05,620 --> 00:01:06,700
-dan follow dikit lagi.
+dan follow Dikit Lagi
 
 57
 00:01:07,040 --> 00:01:07,320
-Engineer.
+Engineer!
