@@ -80,6 +80,8 @@ import { Video65AkashiKaikyo } from './videos/akashi-kaikyo/Video65AkashiKaikyo'
 import { VIDEO65_TOTAL_FRAMES, VIDEO65_FPS } from './videos/akashi-kaikyo/timeline';
 import { Video66BendunganHoover } from './videos/bendungan-hoover/Video66BendunganHoover';
 import { VIDEO66_TOTAL_FRAMES, VIDEO66_FPS } from './videos/bendungan-hoover/timeline';
+import { Video67SydneyOperaHouse } from './videos/sydney-opera-house/Video67SydneyOperaHouse';
+import { VIDEO67_TOTAL_FRAMES, VIDEO67_FPS } from './videos/sydney-opera-house/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -417,6 +419,14 @@ export const Root: React.FC = () => (
       component={Video66BendunganHoover}
       durationInFrames={VIDEO66_TOTAL_FRAMES}
       fps={VIDEO66_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video67SydneyOperaHouse"
+      component={Video67SydneyOperaHouse}
+      durationInFrames={VIDEO67_TOTAL_FRAMES}
+      fps={VIDEO67_FPS}
       width={1080}
       height={1920}
     />

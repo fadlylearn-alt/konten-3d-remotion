@@ -8,23 +8,23 @@ layar raksasa Sydney
 
 3
 00:00:01,980 --> 00:00:02,760
-Opera House di
+Opera House
 
 4
 00:00:02,760 --> 00:00:04,460
-umumkan tahun 1957,
+diumumkan tahun 1957,
 
 5
 00:00:05,320 --> 00:00:06,380
-para insinur struktur
+para insinyur struktur
 
 6
 00:00:06,380 --> 00:00:07,960
-langsung pusing 7 keliling,
+langsung pusing tujuh keliling.
 
 7
 00:00:08,240 --> 00:00:09,160
-bentuk lengkong bebasnya
+Bentuk lengkung bebasnya
 
 8
 00:00:09,160 --> 00:00:10,280
@@ -32,27 +32,27 @@ sempat dianggap mustahil
 
 9
 00:00:10,280 --> 00:00:10,740
-di bangun,
+dibangun!
 
 10
 00:00:11,080 --> 00:00:12,480
-masalah utamanya ada
+Masalah utamanya ada
 
 11
 00:00:12,480 --> 00:00:13,100
-di Geometry,
+di geometri.
 
 12
 00:00:13,520 --> 00:00:14,460
-karena setiap cangkang
+Karena setiap cangkang
 
 13
 00:00:14,460 --> 00:00:15,520
-layar punya kelengkongan
+layar punya kelengkungan
 
 14
 00:00:15,520 --> 00:00:16,180
-yang beda -beda,
+yang beda-beda,
 
 15
 00:00:16,540 --> 00:00:18,120
@@ -64,15 +64,15 @@ harus dibuat satu
 
 17
 00:00:18,980 --> 00:00:19,500
-per satu,
+per satu
 
 18
 00:00:19,960 --> 00:00:20,700
-lalu dibuang,
+lalu dibuang.
 
 19
 00:00:21,080 --> 00:00:22,020
-biayanya bakal meledak
+Biayanya bakal meledak
 
 20
 00:00:22,020 --> 00:00:23,300
@@ -80,19 +80,19 @@ dan konstruksinya macet
 
 21
 00:00:23,300 --> 00:00:24,000
-bertahun -tahun,
+bertahun-tahun!
 
 22
 00:00:24,340 --> 00:00:25,280
-lalu sang arsitek,
+Lalu sang arsitek,
 
 23
 00:00:25,280 --> 00:00:27,060
-Jorn Adzen mendapat
+Jørn Utzon, mendapat
 
 24
 00:00:27,060 --> 00:00:28,060
-ide berilihan dari
+ide brilian dari
 
 25
 00:00:28,060 --> 00:00:29,820
@@ -108,7 +108,7 @@ atap layar yang
 
 28
 00:00:31,960 --> 00:00:33,000
-bentuknya bada -bada
+bentuknya beda-beda
 
 29
 00:00:33,000 --> 00:00:34,220
@@ -120,27 +120,27 @@ dari permukaan satu
 
 31
 00:00:35,260 --> 00:00:36,600
-bolarak sasa yang sama?
+bola raksasa yang sama,
 
 32
 00:00:37,160 --> 00:00:37,900
-Dengan jari -jari
+dengan jari-jari
 
 33
 00:00:37,900 --> 00:00:39,060
-70 lima meter,
+75 meter?
 
 34
 00:00:39,380 --> 00:00:40,280
-trik geometri ini
+Trik geometri ini
 
 35
 00:00:40,280 --> 00:00:41,660
-langsung mengubah segalanya,
+langsung mengubah segalanya!
 
 36
 00:00:41,940 --> 00:00:43,120
-karena semua lengkungan
+Karena semua lengkungan
 
 37
 00:00:43,120 --> 00:00:44,800
@@ -148,15 +148,15 @@ punya kelengkungan yang seragam,
 
 38
 00:00:45,040 --> 00:00:46,280
-insinur bisa mencetak
+insinyur bisa mencetak
 
 39
 00:00:46,280 --> 00:00:48,720
-244 sekmen rusu,
+2.194 segmen rusuk
 
 40
 00:00:48,920 --> 00:00:49,880
-beton peracetak hanya
+beton pracetak hanya
 
 41
 00:00:49,880 --> 00:00:50,940
@@ -164,11 +164,11 @@ dari beberapa cetakan
 
 42
 00:00:50,940 --> 00:00:52,400
-yang dipakai berulang -ulang.
+yang dipakai berulang-ulang.
 
 43
 00:00:52,400 --> 00:00:53,460
-Segment beton itu
+Segmen beton itu
 
 44
 00:00:53,460 --> 00:00:54,360
@@ -176,15 +176,15 @@ lalu diangkat dan
 
 45
 00:00:54,360 --> 00:00:55,080
-di jahit rapat
+dijahit rapat
 
 46
 00:00:55,080 --> 00:00:57,080
-menggunakan 350 km
+menggunakan 350 kilometer
 
 47
 00:00:57,080 --> 00:00:58,500
-cabel baca peratagang
+kabel baja prategang
 
 48
 00:00:58,500 --> 00:00:59,580
@@ -192,11 +192,11 @@ hingga membentuk cangkang
 
 49
 00:00:59,580 --> 00:01:00,320
-ikonik yang kok
+ikonik yang kokoh
 
 50
 00:01:00,320 --> 00:01:01,540
--koh sampai hari ini.
+sampai hari ini.
 
 51
 00:01:01,860 --> 00:01:03,000
@@ -208,7 +208,7 @@ keren arsiteknya yang
 
 53
 00:01:04,080 --> 00:01:05,460
-visioner atau insinur
+visioner atau insinyur
 
 54
 00:01:05,460 --> 00:01:06,560
@@ -216,7 +216,7 @@ strukturnya yang nekat
 
 55
 00:01:06,560 --> 00:01:07,120
-mau ujutan.
+mewujudkan?
 
 56
 00:01:07,500 --> 00:01:08,300
@@ -224,4 +224,4 @@ Tulis di komentar,
 
 57
 00:01:08,960 --> 00:01:09,960
-dan follow dikit lagi.
+dan follow Dikit Lagi Engineer!
