@@ -90,6 +90,8 @@ import { Video70FalkirkWheel } from './videos/falkirk-wheel/Video70FalkirkWheel'
 import { VIDEO70_TOTAL_FRAMES, VIDEO70_FPS } from './videos/falkirk-wheel/timeline';
 import { Video71MillauViaduct } from './videos/millau-viaduct/Video71MillauViaduct';
 import { VIDEO71_TOTAL_FRAMES, VIDEO71_FPS } from './videos/millau-viaduct/timeline';
+import { Video72SagradaFamilia } from './videos/sagrada-familia/Video72SagradaFamilia';
+import { VIDEO72_TOTAL_FRAMES, VIDEO72_FPS } from './videos/sagrada-familia/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -467,6 +469,14 @@ export const Root: React.FC = () => (
       component={Video71MillauViaduct}
       durationInFrames={VIDEO71_TOTAL_FRAMES}
       fps={VIDEO71_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video72SagradaFamilia"
+      component={Video72SagradaFamilia}
+      durationInFrames={VIDEO72_TOTAL_FRAMES}
+      fps={VIDEO72_FPS}
       width={1080}
       height={1920}
     />
