@@ -12,7 +12,11 @@ Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi
 2. **100% Cloud Render (Repo Public):** DILARANG menjalankan `npm run dev`, Remotion Studio, preview browser 3D, `npx remotion still`, mengunduh Chromium, atau merender MP4 secara lokal. Seluruh render WAJIB lewat GitHub Actions **repo public** (`Render Longform 16x9 Matrix`, `--gl=swangle`).
 3. **Isolasi Pipeline Shorts:** DILARANG mengubah, menimpa, atau merusak komponen, skrip, dan workflow Shorts 9:16 yang sudah aktif.
 4. **Git Sync & Validasi:** WAJIB jalankan `git pull origin main` di awal setiap sesi dan WAJIB lulus `npx tsc --noEmit` (0 error) sebelum commit & push tahap render.
-5. **Delivery Bersih (Hemat Storage):** Setelah render selesai di GitHub Actions **repo public**, unduh artifact lalu pindahkan **HANYA** 3 file final (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) langsung ke folder lokal `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`). Hapus semua file zip, part bab sementara, dan folder ekstrak dari laptop.
+5. **ATURAN PERMANEN DELIVERY OUTPUT (Hemat Storage & Repo Public Aman):**
+   - **DILARANG KERAS** menyimpan atau meninggalkan hasil video MP4 final di `%USERPROFILE%\Downloads` atau di dalam folder repo git.
+   - Folder tujuan final WAJIB selalu **`Antigravity Project`** yang dibaca dari `.env` lokal (`FINAL_OUTPUT_DIR`, tanpa path/username Windows hardcoded di repo public; fallback dinamis berbasis `%USERPROFILE%`).
+   - Setelah render selesai di GitHub Actions **repo public**, arahkan `gh run download` ke `%TEMP%\gh-render-<RUN_ID>` (atau jalankan `python scripts/deliver_final_artifact.py --run-id <RUN_ID> --artifact <bundle-name> --longform`), lalu pindahkan **HANYA** 3 file final (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) ke `FINAL_OUTPUT_DIR`.
+   - Verifikasi seluruh file final benar-benar ada di folder **`Antigravity Project`**, lalu hapus bersih seluruh file `.zip`, part bab sementara, dan folder ekstrak di `%TEMP%`.
 6. **File Mentah Downloads:** Jangan pernah menghapus atau memindahkan file asli VO CapCut milik user di `%USERPROFILE%\Downloads`.
 
 ## 2. Standar Visual & Audio 16:9 (`1920x1080`, 30fps)
@@ -96,7 +100,7 @@ Pastikan struktur dan file berikut tersedia di repo sebelum produksi episode per
    python scripts/import_longform_vo.py --episode <slug> --chapters <N>
    ```
 4. **Build Komponen & Render Cloud:** Lengkapi adegan bab di `src/longform/episodes/<slug>/`, daftarkan ke `src/Root.tsx`, lulus `npx tsc --noEmit` (0 error), commit & push, lalu jalankan workflow **`Render Longform 16x9 Matrix`**.
-5. **Delivery Bersih:** Unduh bundle final dari GitHub Actions **repo public** dan simpan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) di folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`).
+5. **ATURAN PERMANEN DELIVERY OUTPUT:** Unduh bundle final dari GitHub Actions **repo public** ke `%TEMP%`, lalu pindahkan **HANYA** 3 file (`<output_name>.mp4`, `<output_name>.srt`, dan `<output_name>-chapters.txt`) ke folder **`Antigravity Project`** (`FINAL_OUTPUT_DIR` di `.env` lokal). **DILARANG KERAS** menyimpan atau meninggalkan file MP4 final di `%USERPROFILE%\Downloads` atau di dalam repo git. Verifikasi file final ada di `FINAL_OUTPUT_DIR`, lalu hapus bersih seluruh file zip/chunk/folder sementara di `%TEMP%`. (Direkomendasikan: `python scripts/deliver_final_artifact.py --run-id <RUN_ID> --artifact <bundle-name> --longform`).
 6. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
    - **Struktur baku 4 kolom (`A:D`):** `Tanggal` | `Episode` | `Caption/Deskripsi` | `Judul (untuk video youtube)`

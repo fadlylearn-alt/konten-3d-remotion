@@ -58,7 +58,15 @@ Standar ini meningkatkan fondasi V3 (*World-First Stylized 3D*, referensi awal `
 4. Build komponen Remotion 3D V2 + data subtitle karaoke (berdasarkan SRT/durasi baru), daftarkan composition di `src/Root.tsx`, lalu lulus `npx tsc --noEmit` (0 error).
 5. `git commit` dan `git push` seluruh perubahan ke `main`.
 6. Picu workflow **`Render 3D Video Remotion`** (`gh workflow run "Render 3D Video Remotion" -f composition_id=<CompID> -f output_name=<slug> -f chunks=6`, default **6 runner paralel + cache + `--for-seamless-aac-concatenation` & re-encode AAC di `merge`**).
-7. Setelah render selesai di GitHub Actions **repo public**, unduh **HANYA artifact MP4 final** (`gh run download <RUN_ID> -n <slug>-final -D "$env:TEMP\gh-render-<RUN_ID>"` — jangan mengunduh artifact `chunk-*` sementara), pindahkan **HANYA file `.mp4` final** ke folder `"Antigravity Project"` (`C:\Users\hudsa\OneDrive\Documents\Fadly\Antigravity Project`), lalu hapus semua folder ekstrak sementara.
+7. **ATURAN PERMANEN DELIVERY OUTPUT (WAJIB):**
+   - **DILARANG KERAS** menyimpan atau meninggalkan hasil video MP4 final di `%USERPROFILE%\Downloads` atau di dalam folder repo git.
+   - Folder tujuan final WAJIB selalu **`Antigravity Project`** yang dibaca dari `.env` lokal (`FINAL_OUTPUT_DIR`, tanpa menulis username Windows secara hardcoded di repo public; gunakan resolusi dinamis berbasis `%USERPROFILE%` bila fallback diperlukan).
+   - Semua proses `gh run download` WAJIB diarahkan ke direktori sementara (`%TEMP%\gh-render-<RUN_ID>`), lalu **HANYA 1 file `.mp4` final** yang dipindahkan ke `FINAL_OUTPUT_DIR` (jangan mengunduh artifact `chunk-*` sementara). Direkomendasikan memakai:
+     ```bash
+     python scripts/deliver_final_artifact.py --run-id <RUN_ID> --artifact <slug>-final
+     ```
+   - Setelah dipindahkan, **verifikasi** file `.mp4` final benar-benar ada dan tidak kosong di folder **`Antigravity Project`**, lalu hapus bersih seluruh file `.zip`/chunk/folder ekstrak sementara di `%TEMP%`.
+   - File sumber VO CapCut di `%USERPROFILE%\Downloads` tetap tidak boleh dipindahkan atau dihapus.
 8. **ATURAN PERMANEN SPREADSHEET KONTEN (WAJIB):**
    - **Spreadsheet tujuan:** `Database Konten - Dikit Lagi Engineer` (tab `Konten`, berada di folder Google Drive `SIPIL HEBAT`; Spreadsheet ID dibaca HANYA dari `.env` lokal sebagai `CONTENT_SHEET_ID`).
    - **Struktur baku 4 kolom (`A:D`):** `Tanggal` | `Episode` | `Caption/Deskripsi` | `Judul (untuk video youtube)`
