@@ -1,0 +1,9 @@
+Dibangun lebih dari seratus empat puluh tahun dan baru selesai di era modern, Katedral Sagrada Familia di Spanyol punya langit-langit dan kolom bercabang seperti hutan batu yang bikin software komputer zaman sekarang pun kerja keras menghitungnya!
+Anehnya, sang arsitek Antoni Gaudi merancang seluruh hitungan struktur rumit ini di akhir abad sembilan belas, jauh sebelum komputer atau kalkulator digital ditemukan!
+Bagaimana caranya ia memastikan katedral setinggi gedung pencakar langit ini nggak ambruk?
+Rahasianya adalah eksperimen fisika paling jenius dalam sejarah arsitektur: model rantai terbalik!
+Di bengkel kerjanya, Gaudi menggantung ratusan tali dan rantai ke langit-langit, lalu menempelkan kantong-kantong pasir mini yang beratnya disesuaikan dengan skala bobot atap batu asli.
+Secara alami, gravitasi menarik rantai membentuk lengkungan sempurna yang disebut kurva katenaria, di mana seluruh beban murni berupa gaya tarik.
+Lalu Gaudi cukup meletakkan cermin di bawahnya dan membalik bentuknya seratus delapan puluh derajat! Secara fisika, kurva gaya tarik murni yang dibalik otomatis berubah menjadi lengkungan gaya tekan murni yang super kuat.
+Itulah kenapa kolom-kolom batu di Sagrada Familia sengaja dibuat miring mengikuti garis beban alami, sehingga mampu menopang atap raksasa tanpa butuh dinding penopang tebal di luarnya!
+Menurutmu, kejeniusan insinyur zaman dulu tanpa komputer ini masih bisa disaingi nggak sama teknologi sekarang? Tulis di komentar, dan follow Dikit Lagi Engineer!
