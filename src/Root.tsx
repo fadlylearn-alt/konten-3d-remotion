@@ -86,6 +86,8 @@ import { Video68HyattRegency } from './videos/hyatt-regency/Video68HyattRegency'
 import { VIDEO68_TOTAL_FRAMES, VIDEO68_FPS } from './videos/hyatt-regency/timeline';
 import { Video69GCansTokyo } from './videos/gcans-tokyo/Video69GCansTokyo';
 import { VIDEO69_TOTAL_FRAMES, VIDEO69_FPS } from './videos/gcans-tokyo/timeline';
+import { Video70FalkirkWheel } from './videos/falkirk-wheel/Video70FalkirkWheel';
+import { VIDEO70_TOTAL_FRAMES, VIDEO70_FPS } from './videos/falkirk-wheel/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -447,6 +449,14 @@ export const Root: React.FC = () => (
       component={Video69GCansTokyo}
       durationInFrames={VIDEO69_TOTAL_FRAMES}
       fps={VIDEO69_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video70FalkirkWheel"
+      component={Video70FalkirkWheel}
+      durationInFrames={VIDEO70_TOTAL_FRAMES}
+      fps={VIDEO70_FPS}
       width={1080}
       height={1920}
     />
