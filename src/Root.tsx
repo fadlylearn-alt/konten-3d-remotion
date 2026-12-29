@@ -92,6 +92,8 @@ import { Video71MillauViaduct } from './videos/millau-viaduct/Video71MillauViadu
 import { VIDEO71_TOTAL_FRAMES, VIDEO71_FPS } from './videos/millau-viaduct/timeline';
 import { Video72SagradaFamilia } from './videos/sagrada-familia/Video72SagradaFamilia';
 import { VIDEO72_TOTAL_FRAMES, VIDEO72_FPS } from './videos/sagrada-familia/timeline';
+import { Video73PetronasSkybridge } from './videos/petronas-skybridge/Video73PetronasSkybridge';
+import { VIDEO73_TOTAL_FRAMES, VIDEO73_FPS } from './videos/petronas-skybridge/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -477,6 +479,14 @@ export const Root: React.FC = () => (
       component={Video72SagradaFamilia}
       durationInFrames={VIDEO72_TOTAL_FRAMES}
       fps={VIDEO72_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video73PetronasSkybridge"
+      component={Video73PetronasSkybridge}
+      durationInFrames={VIDEO73_TOTAL_FRAMES}
+      fps={VIDEO73_FPS}
       width={1080}
       height={1920}
     />
