@@ -88,6 +88,8 @@ import { Video69GCansTokyo } from './videos/gcans-tokyo/Video69GCansTokyo';
 import { VIDEO69_TOTAL_FRAMES, VIDEO69_FPS } from './videos/gcans-tokyo/timeline';
 import { Video70FalkirkWheel } from './videos/falkirk-wheel/Video70FalkirkWheel';
 import { VIDEO70_TOTAL_FRAMES, VIDEO70_FPS } from './videos/falkirk-wheel/timeline';
+import { Video71MillauViaduct } from './videos/millau-viaduct/Video71MillauViaduct';
+import { VIDEO71_TOTAL_FRAMES, VIDEO71_FPS } from './videos/millau-viaduct/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -457,6 +459,14 @@ export const Root: React.FC = () => (
       component={Video70FalkirkWheel}
       durationInFrames={VIDEO70_TOTAL_FRAMES}
       fps={VIDEO70_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video71MillauViaduct"
+      component={Video71MillauViaduct}
+      durationInFrames={VIDEO71_TOTAL_FRAMES}
+      fps={VIDEO71_FPS}
       width={1080}
       height={1920}
     />

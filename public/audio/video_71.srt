@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:00,960
-Di perancis latan,
+Di Prancis selatan
 
 2
 00:00:01,160 --> 00:00:01,980
@@ -8,7 +8,7 @@ ada sebuah jembatan
 
 3
 00:00:01,980 --> 00:00:02,420
-jalan toll,
+jalan tol
 
 4
 00:00:02,640 --> 00:00:04,340
@@ -24,7 +24,7 @@ lebih tinggi dari
 
 7
 00:00:06,720 --> 00:00:07,440
-menara Avel.
+Menara Eiffel!
 
 8
 00:00:07,800 --> 00:00:08,480
@@ -32,19 +32,19 @@ Pertanyaannya,
 
 9
 00:00:08,880 --> 00:00:10,020
-bagaimana cara insinur
+bagaimana cara insinyur
 
 10
 00:00:10,020 --> 00:00:11,580
-memasang deck jembatan bajah,
+memasang dek jembatan baja
 
 11
 00:00:12,060 --> 00:00:13,480
-seberat 36000 ton,
+seberat 36.000 ton
 
 12
 00:00:13,860 --> 00:00:15,920
-sepanjang 2,46 km,
+sepanjang 2,46 kilometer
 
 13
 00:00:16,340 --> 00:00:17,200
@@ -52,15 +52,15 @@ di atas jurang
 
 14
 00:00:17,200 --> 00:00:17,880
-setinggi itu,
+setinggi itu?
 
 15
 00:00:18,240 --> 00:00:18,920
-jelas nggak ada
+Jelas nggak ada
 
 16
 00:00:18,920 --> 00:00:20,520
-keren yang sanggup mengangkatnya.
+crane yang sanggup mengangkatnya!
 
 17
 00:00:20,900 --> 00:00:22,000
@@ -72,11 +72,11 @@ peluncuran bertahap yang
 
 19
 00:00:23,140 --> 00:00:23,840
-bikin melongok,
+bikin melongo.
 
 20
 00:00:24,160 --> 00:00:25,080
-alih halih mengangkat
+Alih-alih mengangkat
 
 21
 00:00:25,080 --> 00:00:26,320
@@ -84,11 +84,11 @@ balok dari bawah lembah,
 
 22
 00:00:26,320 --> 00:00:27,920
-para insinur merakit
+para insinyur merakit
 
 23
 00:00:27,920 --> 00:00:29,540
-potongan dekbajah di
+potongan dek baja di
 
 24
 00:00:29,540 --> 00:00:30,340
@@ -108,7 +108,7 @@ Lalu di atas
 
 28
 00:00:33,120 --> 00:00:34,480
-raksa sayang sudah berdiri,
+raksasa yang sudah berdiri,
 
 29
 00:00:34,820 --> 00:00:36,000
@@ -120,15 +120,15 @@ hidrolik berlapis teflon
 
 31
 00:00:37,340 --> 00:00:38,120
-super licin,
+super licin.
 
 32
 00:00:38,340 --> 00:00:39,440
-bagaikan mendorong penggari
+Bagaikan mendorong penggaris
 
 33
 00:00:39,440 --> 00:00:41,140
-seraksa samelintasi puncak kedung,
+raksasa melintasi puncak gedung,
 
 34
 00:00:41,620 --> 00:00:42,620
@@ -136,19 +136,19 @@ seluruh badan jembatan
 
 35
 00:00:42,620 --> 00:00:43,420
-di dorong meluncur
+didorong meluncur
 
 36
 00:00:43,420 --> 00:00:44,320
-maju perlahan,
+maju perlahan
 
 37
 00:00:44,680 --> 00:00:45,980
-sejauh 60 cm,
+sejauh 60 sentimeter
 
 38
 00:00:46,520 --> 00:00:47,540
-setiap si klusnya
+setiap siklusnya
 
 39
 00:00:47,540 --> 00:00:48,620
@@ -160,11 +160,11 @@ dan selatan.
 
 41
 00:00:50,100 --> 00:00:51,160
-Setelah berbulan bulan
+Setelah berbulan-bulan
 
 42
 00:00:51,160 --> 00:00:52,020
-di dorong menembus
+didorong menembus
 
 43
 00:00:52,020 --> 00:00:52,640
@@ -172,7 +172,7 @@ angin lembah,
 
 44
 00:00:52,940 --> 00:00:54,100
-kedua ujung jembatan,
+kedua ujung jembatan
 
 45
 00:00:54,320 --> 00:00:55,440
@@ -184,11 +184,11 @@ di tengah jurang
 
 47
 00:00:56,300 --> 00:00:57,780
-dengan selesih ketepatan
+dengan selisih ketepatan
 
 48
 00:00:57,780 --> 00:00:59,100
-cuma hitungan millimeter.
+cuma hitungan milimeter.
 
 49
 00:00:59,560 --> 00:01:00,660
@@ -196,7 +196,7 @@ Kebayang nggak tegangnya
 
 50
 00:01:00,660 --> 00:01:01,320
-detik detik,
+detik-detik
 
 51
 00:01:01,480 --> 00:01:02,220
@@ -204,16 +204,16 @@ saat dua ujung
 
 52
 00:01:02,220 --> 00:01:03,340
-jembatan itu akhirnya,
+jembatan itu akhirnya
 
 53
 00:01:03,760 --> 00:01:04,840
-nyambung di atas awan,
+nyambung di atas awan?
 
 54
 00:01:05,040 --> 00:01:05,800
-tulis di komentar.
+Tulis di komentar,
 
 55
 00:01:06,360 --> 00:01:07,540
-Dan follow dikit lagi.
+dan follow Dikit Lagi Engineer!
