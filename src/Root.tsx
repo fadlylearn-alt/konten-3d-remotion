@@ -84,6 +84,8 @@ import { Video67SydneyOperaHouse } from './videos/sydney-opera-house/Video67Sydn
 import { VIDEO67_TOTAL_FRAMES, VIDEO67_FPS } from './videos/sydney-opera-house/timeline';
 import { Video68HyattRegency } from './videos/hyatt-regency/Video68HyattRegency';
 import { VIDEO68_TOTAL_FRAMES, VIDEO68_FPS } from './videos/hyatt-regency/timeline';
+import { Video69GCansTokyo } from './videos/gcans-tokyo/Video69GCansTokyo';
+import { VIDEO69_TOTAL_FRAMES, VIDEO69_FPS } from './videos/gcans-tokyo/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -437,6 +439,14 @@ export const Root: React.FC = () => (
       component={Video68HyattRegency}
       durationInFrames={VIDEO68_TOTAL_FRAMES}
       fps={VIDEO68_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video69GCansTokyo"
+      component={Video69GCansTokyo}
+      durationInFrames={VIDEO69_TOTAL_FRAMES}
+      fps={VIDEO69_FPS}
       width={1080}
       height={1920}
     />
