@@ -96,6 +96,8 @@ import { Video73PetronasSkybridge } from './videos/petronas-skybridge/Video73Pet
 import { VIDEO73_TOTAL_FRAMES, VIDEO73_FPS } from './videos/petronas-skybridge/timeline';
 import { Video74PontDuGard } from './videos/pont-du-gard/Video74PontDuGard';
 import { VIDEO74_TOTAL_FRAMES, VIDEO74_FPS } from './videos/pont-du-gard/timeline';
+import { Video75SampoongMall } from './videos/sampoong-mall/Video75SampoongMall';
+import { VIDEO75_TOTAL_FRAMES, VIDEO75_FPS } from './videos/sampoong-mall/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -497,6 +499,14 @@ export const Root: React.FC = () => (
       component={Video74PontDuGard}
       durationInFrames={VIDEO74_TOTAL_FRAMES}
       fps={VIDEO74_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video75SampoongMall"
+      component={Video75SampoongMall}
+      durationInFrames={VIDEO75_TOTAL_FRAMES}
+      fps={VIDEO75_FPS}
       width={1080}
       height={1920}
     />
