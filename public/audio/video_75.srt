@@ -1,0 +1,279 @@
+1
+00:00:00,000 --> 00:00:02,280
+tahun 1995 di
+
+2
+00:00:02,280 --> 00:00:03,300
+SEOL Korea selatan,
+
+3
+00:00:03,740 --> 00:00:04,700
+sebuah gedung pusat
+
+4
+00:00:04,700 --> 00:00:05,900
+perbelanjaan lima lantai
+
+5
+00:00:05,900 --> 00:00:06,700
+tiba -tiba,
+
+6
+00:00:06,960 --> 00:00:08,180
+ambur kratah dengan
+
+7
+00:00:08,180 --> 00:00:09,060
+tanah cuma dalam
+
+8
+00:00:09,060 --> 00:00:10,500
+waktu 20 detik.
+
+9
+00:00:10,700 --> 00:00:12,140
+Tragedi mole sampung ini,
+
+10
+00:00:12,460 --> 00:00:13,960
+bukan disebabkan gempabumi
+
+11
+00:00:13,960 --> 00:00:14,700
+atau hubung.
+
+12
+00:00:14,940 --> 00:00:16,260
+Melainkan pelajaran paling
+
+13
+00:00:16,260 --> 00:00:17,420
+kelam dalam sejarah
+
+14
+00:00:17,420 --> 00:00:18,200
+teknik sipil,
+
+15
+00:00:18,660 --> 00:00:19,820
+soal bahaya mengubah
+
+16
+00:00:19,820 --> 00:00:21,120
+design struktur demi
+
+17
+00:00:21,120 --> 00:00:22,240
+mengejar keuntungan.
+
+18
+00:00:22,620 --> 00:00:23,640
+Semuanya berawal dari
+
+19
+00:00:23,640 --> 00:00:24,820
+tiga pelanggaran fatal,
+
+20
+00:00:25,240 --> 00:00:25,480
+pertama.
+
+21
+00:00:26,080 --> 00:00:26,740
+Kedung yang awalnya
+
+22
+00:00:26,740 --> 00:00:27,920
+dirancang empat lantai
+
+23
+00:00:27,920 --> 00:00:28,940
+untuk perkantoran,
+
+24
+00:00:28,940 --> 00:00:30,460
+dipaksa ditambah menjadi
+
+25
+00:00:30,460 --> 00:00:32,420
+lima lantai pusat perbelanjaan.
+
+26
+00:00:32,580 --> 00:00:33,500
+Lengkap dengan lantai
+
+27
+00:00:33,500 --> 00:00:34,560
+beton sistem pemanas
+
+28
+00:00:34,560 --> 00:00:36,140
+yang super berat, kedua,
+
+29
+00:00:36,540 --> 00:00:37,380
+agar ruang tokoh
+
+30
+00:00:37,380 --> 00:00:39,300
+dan escalator lebih luas.
+
+31
+00:00:39,520 --> 00:00:40,400
+Ukuran kolom beton
+
+32
+00:00:40,400 --> 00:00:41,520
+dipangkak dari 80
+
+33
+00:00:41,520 --> 00:00:43,580
+cm menjadi 60 cm.
+
+34
+00:00:43,960 --> 00:00:44,940
+Bahkan jumlah -tulangan
+
+35
+00:00:44,940 --> 00:00:46,520
+besinya dikurangi setengahnya.
+
+36
+00:00:46,740 --> 00:00:48,100
+Puncaknya, saat 3
+
+37
+00:00:48,100 --> 00:00:49,020
+unit pendingin udara
+
+38
+00:00:49,020 --> 00:00:50,380
+raksasa berat 45
+
+39
+00:00:50,380 --> 00:00:51,340
+ton di atap
+
+40
+00:00:51,340 --> 00:00:52,480
+harus dipindahkan.
+
+41
+00:00:52,700 --> 00:00:54,200
+Kontraktor tidak memakai krain.
+
+42
+00:00:54,740 --> 00:00:56,080
+Melainkan menyeretnya paksa
+
+43
+00:00:56,080 --> 00:00:57,040
+di atas pelat -atap,
+
+44
+00:00:57,040 --> 00:00:58,160
+hingga pelat beton
+
+45
+00:00:58,160 --> 00:00:58,800
+retak para,
+
+46
+00:00:59,220 --> 00:01:00,180
+karena struktur memakai
+
+47
+00:01:00,180 --> 00:01:01,380
+pelat datar tanpa balon,
+
+48
+00:01:01,560 --> 00:01:02,580
+peban ekstrem atap
+
+49
+00:01:02,580 --> 00:01:03,600
+membuat ujung kolom
+
+50
+00:01:03,600 --> 00:01:04,520
+menembus lurus pelat
+
+51
+00:01:04,520 --> 00:01:05,660
+beton seperti paku
+
+52
+00:01:05,660 --> 00:01:06,700
+menembus kardus.
+
+53
+00:01:07,040 --> 00:01:08,120
+Dalam teknik si pil,
+
+54
+00:01:08,320 --> 00:01:09,460
+kegagalan mematikan ini
+
+55
+00:01:09,460 --> 00:01:10,260
+disebut gas air
+
+56
+00:01:10,260 --> 00:01:11,800
+pons atau pancing siir,
+
+57
+00:01:11,940 --> 00:01:13,200
+begitu satu kolom jebol,
+
+58
+00:01:13,640 --> 00:01:14,660
+seluruh lantai atas
+
+59
+00:01:14,660 --> 00:01:15,980
+langsung menghantam lantai
+
+60
+00:01:15,980 --> 00:01:17,620
+di bawahnya secara berantai.
+
+61
+00:01:17,780 --> 00:01:18,400
+Itu lah kenapa
+
+62
+00:01:18,400 --> 00:01:19,860
+aturan keselamatan struktur
+
+63
+00:01:19,860 --> 00:01:21,760
+tidak pernah boleh ditawar.
+
+64
+00:01:22,120 --> 00:01:22,640
+Demi uang,
+
+65
+00:01:22,900 --> 00:01:24,440
+menurutmu pengawasan proyek
+
+66
+00:01:24,440 --> 00:01:25,580
+konstruksi sekarang sudah
+
+67
+00:01:25,580 --> 00:01:26,400
+cukup ketat belum.
+
+68
+00:01:26,400 --> 00:01:27,580
+Tulis di komentar
+
+69
+00:01:27,580 --> 00:01:28,680
+dan follow dikit
+
+70
+00:01:28,680 --> 00:01:29,420
+lagi engineer.
