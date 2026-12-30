@@ -94,6 +94,8 @@ import { Video72SagradaFamilia } from './videos/sagrada-familia/Video72SagradaFa
 import { VIDEO72_TOTAL_FRAMES, VIDEO72_FPS } from './videos/sagrada-familia/timeline';
 import { Video73PetronasSkybridge } from './videos/petronas-skybridge/Video73PetronasSkybridge';
 import { VIDEO73_TOTAL_FRAMES, VIDEO73_FPS } from './videos/petronas-skybridge/timeline';
+import { Video74PontDuGard } from './videos/pont-du-gard/Video74PontDuGard';
+import { VIDEO74_TOTAL_FRAMES, VIDEO74_FPS } from './videos/pont-du-gard/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -487,6 +489,14 @@ export const Root: React.FC = () => (
       component={Video73PetronasSkybridge}
       durationInFrames={VIDEO73_TOTAL_FRAMES}
       fps={VIDEO73_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video74PontDuGard"
+      component={Video74PontDuGard}
+      durationInFrames={VIDEO74_TOTAL_FRAMES}
+      fps={VIDEO74_FPS}
       width={1080}
       height={1920}
     />
