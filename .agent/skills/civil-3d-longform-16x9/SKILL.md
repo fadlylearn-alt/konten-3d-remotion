@@ -21,23 +21,25 @@ Gunakan skill ini setiap kali user meminta pembuatan infrastruktur atau produksi
 
 ## 2. Standar Visual & Audio 16:9 (`1920x1080`, 30fps)
 - **Struktur Durasi:** Pecah setiap episode menjadi 6–8 bab (@ 1–1,5 menit) agar nyaman dicopas ke CapCut dan aman dirender paralel di GitHub Actions tanpa *timeout*.
-- **Gaya Visual Hybrid — Standar Visual V3.5 Permanen (Architectural & Engineering Realism):**
-  - Meningkatkan fondasi V3 (*World-First Stylized 3D*, referensi awal `ep60` Menara Miring Pisa) menjadi standar **V3.5** dengan menjadikan **`ep68` (Tragedi Jembatan Langit Hyatt Regency 1981)** sebagai **benchmark resmi kualitas visual**. Selang-seling antara mode **Full 3D 16:9** (untuk adegan inti & animasi kerusakan/solusi) dan **Split-Screen** (60% visual 3D kiri + 40% Panel Infografis 2D/Diagram/Standar SNI/Checklist kanan).
-  - **1. Material & Tekstur Realistis (Anti-Plastik / Anti-Polos):**
-    - **DILARANG** membiarkan permukaan besar (lantai, dinding, beton, batu, baja, tanah) berupa satu warna solid datar tanpa detail.
-    - **WAJIB** gunakan **procedural `CanvasTexture` (`<= 256x256`, repeating/tiling rapi)** dengan variasi warna halus, garis nat/ubin/urat/sambungan panel, serta nilai *roughness* dan *metalness* PBR realistis sesuai material aslinya (baja metalik sikat, beton matte berpori, marmer/batu travertine berpola, kaca transparan berbingkai).
-  - **2. Detail Geometri Mekanis & Struktural Presisi:**
-    - Komponen teknik utama **WAJIB** dimodelkan mendekati bentuk nyatanya, bukan silinder atau kotak polos: contohnya batang berulir (bukan pipa licin), mur heksagonal + ring pelat (*washer*), profil baja kanal C / IWF / *box beam* berongga, sambungan baut/las, susunan tulangan/bata nyata, dan detail arsitektur (kusen jendela, railing kaca, rangka atap).
-  - **3. Pencahayaan Natural + Bayangan Jatuh (*Real Shadow Casting*):**
-    - **WAJIB** mengaktifkan pencahayaan arah natural (*daylight* / *golden hour*) dengan **bayangan jatuh nyata (`castShadow` & `receiveShadow`)** pada struktur utama ke lantai/dinding/tanah sekitar agar tercipta kedalaman ruang arsitektural yang kuat (jaga resolusi shadow map ringan, mis. `1024x1024`, agar ramah `--gl=swangle`).
-  - **4. Kedalaman Ruang Penuh & True Front-Open Cutaway (Belajar dari `ep60` & `ep68`):**
-    - **DILARANG** memakai lantai grid studio putih polos atau kotak diorama kecil yang mengambang.
-    - Setiap frame **WAJIB** memiliki komposisi berlapis (objek utama + latar lingkungan arsitektural/alam nyata penuh sampai horizon atau dinding interior lengkap, dilengkapi SkyDome + kabut cakrawala `fog` untuk adegan outdoor).
-    - Saat adegan X-ray / *cutaway*, potong sisi depan secara presisi (**`true front-open cutaway`**) sehingga mekanisme internal dan panah gaya fisika 3D menempel langsung pada titik beban aktualnya (selisih bidang `>= 0.03` untuk mencegah Z-fighting).
-    - Boleh memakai aksen *blueprint* teknik yang menyatu rapi di latar belakang saat segmen kesimpulan/aturan teknik seperti pada penutup `ep68`.
-  - **5. UI, Subtitle, Karakter & Guardrail Cloud (`--gl=swangle`):**
-    - Pertahankan konsistensi HUD / *pill* label semantik (biru info, hijau aman, kuning/oranye revisi, merah bahaya) serta `LowerThirdBadge` dan panel label kontras tinggi agar tajam terbaca di atas segala pencahayaan (untuk 16:9 subtitle karaoke tetap dilarang di tengah layar karena memakai `.srt` CC YouTube).
-    - Tetap ramah CPU runner GitHub Actions: tekstur prosedural `<= 256x256`, aset *low-poly* bersih (utamakan `InstancedMesh` untuk elemen berulang), **DILARANG** memakai `Reflector` air real-time, *post-processing* berat (`Bloom`/`SSAO`), atau aset *high-poly* berat agar Parallel Matrix tetap cepat.
+- **Gaya Visual Hybrid — STANDAR V4 Permanen (Cinematic Architectural Realism + Viral Retention Engine, wajib mulai `long02+`):**
+  - Meningkatkan V3.5 (`ep60`, `ep68`, dan `long01` yang **tetap utuh dan tidak diubah**) menjadi **STANDAR V4** untuk seluruh episode long-form baru mulai **`long02` ke atas** dengan mengimpor shared toolkit deterministik **`src/utils/v4Realism.ts`** dan **`src/components/v4/`** (selang-seling **Full 3D 16:9** dan **Split-Screen** 60% 3D kiri + 40% Panel Infografis kanan).
+  - **A. PILAR VISUAL REALISME V4 (WAJIB):**
+    1. **Pencahayaan & Fake AO:** Wajib gunakan `V4LightingRig` (`THREE.ACESFilmicToneMapping`, `exposure ~1.0–1.1`, `ambientLight` rendah `0.25–0.35`, `hemisphereLight`, `directionalLight` matahari miring `35°–45°` `castShadow` max `1024x1024`, `shadow-bias` anti-shadow-acne), tempel `FakeAoShadow` (`64x64`) di pertemuan kolom/pelat/mesin, dan gelapkan sisi bawah pelat (*soffit*) ~25% via `getSoffitColor`.
+    2. **Material PBR + Refleksi Lingkungan:** Wajib gunakan `createPbrMaterialMaps` (`map` + `bumpMap` + `roughnessMap`, seamless tiling `<= 256x256`) dan pasang `scene.environment` mini (`256x128`) via `PMREMGenerator` (`V4MiniEnvMap`) tanpa `Reflector`.
+    3. **Anti-Aset Kartun:** **DILARANG** memakai pohon bola *icosahedron* polos, gedung latar kotak datar tanpa detail atap, atau serpihan simetris seragam. Wajib gunakan `OrganicTreeV4`, `BackgroundBuildingV4` + *fog* atmosferik kuat, dan `DebrisAndDustV4` deterministik.
+    4. **Micro-Detail Arsitektur & Kedalaman Cutaway:** Sisi potongan *true front-open cutaway* wajib tebal berbevel + tekstur agregat beton halus (`CutawaySectionFrameV4` / `cutaway-aggregate`, selisih bidang `>= 0.03`). Eksterior jalan wajib memuat kanstin trotoar, aspal berbutir, dan tiang lampu tipis jika relevan. Komponen teknik utama wajib mendekati bentuk nyatanya (ulir, mur hex, washer, kanal C/IWF, tulangan nyata).
+    5. **Finishing Sinematik (0% Beban WebGL):** Wajib bungkus output setiap bab dengan `CinematicOverlay` (`layout="longform"`, CSS vignette 10–15% + warm/cool *color grading* tipis + watermark `@DikitLagiEngineer`).
+  - **B. PILAR VIRAL RETENTION ENGINE V4 (Diadaptasi Proporsional untuk Long-form 16:9, 8–12 Menit):**
+    1. **Cold-Open Action-First Hook (0–15 Detik Pembuka Bab 1):** Buka langsung dengan anomali/klimaks visual paling dramatis (*flash-forward* lalu *rewind* singkat) dilengkapi `CalloutArrowHUD` (2–3 kata besar) sebelum `ChapterTitleCard`.
+    2. **Ritme Visual & Pattern Interrupt (Tiap 5–10 Detik pada Narasi Mendalam):** Hindari kamera statis >8–10 detik; variasikan *wide establishing shot* -> *snap zoom* detail mekanis -> *true front-open cutaway* -> `SplitStage16x9` / `SplitComparisonBadge` (Desain Asli Hijau vs Revisi Salah Merah). Gunakan `getHandheldCameraOffset(frame)` halus + `getCameraShakeOffset(...)` (`0.3–0.5 dtk`) di titik benturan.
+    3. **Jangkar Skala Manusia & Rolling Counter:** Setiap membahas beban/dimensi ekstrem, hadirkan pembanding familiar (`HumanScaleSilhouetteV4` proporsional, bukan balok) + `RollingCounterHUD` / `formatRollingCounter` (mis. `45 TON ≈ 30 MOBIL`).
+    4. **Tension Buildup & Bullet-Time Klimaks Bab Utama:** Bangun ketegangan 3–4 detik lewat *stress heatmap* progresif (`getStressHeatmapColor`) + getaran mikro; pada momen kegagalan puncak terapkan **bullet-time 5% kecepatan** (`getBulletTimeProgress`) sambil kamera memutar ~30° mengelilingi serpihan melayang.
+    5. **Audio Design Sinematik (`public/audio/sfx_v2/`):** Manfaatkan `tension_riser.mp3` (2 dtk sebelum klimaks), **cut-to-silence BGM total 0,4 dtk** (`getV4BgmVolume`) sebelum hantaman `sub_bass_impact.mp3` + `crack.mp3` / `steel_creak.mp3`, serta `ui_tick.mp3` saat angka/callout muncul.
+    6. **Retensi Bab & Diskusi Organik:** Buka setiap bab dengan pertanyaan rasa ingin tahu (*open loop*), tutup bab utama dengan transisi mulus ke bab berikutnya, dan selipkan dilema desain tajam (bukan pertanyaan basa-basi) untuk memancing diskusi komentar & *watch time*.
+  - **C. Determinisme & Guardrail Cloud (`--gl=swangle`):**
+    - **WAJIB 100% deterministik** (`frame` + `mulberry32`, DILARANG `Math.random()` atau akumulasi `delta`) agar konsisten lintas render bab paralel.
+    - `CanvasTexture <= 256x256`, `shadow-mapSize <= 1024x1024`, utamakan `InstancedMesh`, **DILARANG** `Reflector`, `Bloom`, `SSAO`, atau aset *high-poly* berat.
+    - Untuk 16:9 subtitle karaoke tetap dilarang di tengah layar karena memakai `.srt` CC YouTube.
     - Tetap bebas karakter manusia kartun balok.
 - **Aturan UI Khusus Layar Lebar (Berbeda dari Shorts):**
   - DILARANG memasang subtitle karaoke besar di tengah layar (subtitle disediakan terpisah sebagai file `.srt` untuk CC YouTube Studio).

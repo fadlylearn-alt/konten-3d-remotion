@@ -24,32 +24,35 @@ Aturan ini berlaku otomatis untuk setiap episode baru di repository `fadlylearn-
   - Memicu workflow GitHub Actions **`Generate SRT Cloud`** (`faster-whisper`, `model="base"`, `cpu`, `int8`, `language="id"`, `word_timestamps=True`, `vad_filter=True`, non-overlap, 2–4 kata/cue — tanpa PyTorch & tanpa Chatterbox).
   - Menarik `public/audio/video_<N>.srt` kembali ke lokal dan mencetak durasi eksak MP3 via `ffprobe`.
 
-## 3. Aturan UI V2 Viral (WAJIB)
+## 3. Aturan UI V2/V4 Viral (WAJIB)
 1. **DILARANG** memasang kotak Header/Eyebrow permanen di atas layar.
 2. **DILARANG** memasang Stepper 4 tahap di atas/tengah layar.
-3. **DILARANG** memasang layar End CTA gelap 3.5 detik atau buffer panjang di akhir video.
+3. **DILARANG** memasang layar End CTA gelap 3.5 detik, buffer panjang di akhir video, atau **kalimat penutup CTA lisan** (mulai `ep76+`, wajib pakai **Seamless Loop** + *watermark* tipis `@DikitLagiEngineer` dari `CinematicOverlay`).
 4. **DILARANG** memasang kotak hitam tebal di belakang subtitle — gunakan teks putih tebal dengan stroke/drop-shadow gelap pekat + highlight kata aktif kuning (`#FACC15`), spasi bersih (`display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 20, rowGap: 10`, setiap `<span>` kata `display: 'inline-block', padding: '0 4px'`). Di atas latar outdoor/dunia nyata, gunakan latar *pill* gelap semi-transparan tipis (`rgba(9, 13, 22, 0.28)`–`0.45`) agar tetap kontras tinggi tanpa terasa seperti kotak hitam tebal.
 5. **DILARANG** memasang kartu Affiliate / tombol keranjang.
 
-## 3B. Standar Visual V3.5 Permanen — Architectural & Engineering Realism (WAJIB)
-Standar ini meningkatkan fondasi V3 (*World-First Stylized 3D*, referensi awal `ep60` Menara Miring Pisa) menjadi standar **V3.5** dengan menjadikan implementasi **`ep68` (Tragedi Jembatan Langit Hyatt Regency 1981)** sebagai **benchmark resmi kualitas visual** untuk seluruh episode selanjutnya:
-1. **Material & Tekstur Realistis (Anti-Plastik / Anti-Polos):**
-   - **DILARANG** membiarkan permukaan besar (lantai, dinding, beton, batu, baja, tanah) berupa satu warna solid datar tanpa detail.
-   - **WAJIB** menggunakan **procedural `CanvasTexture` (`<= 256x256`, repeating/tiling rapi)** dengan variasi warna halus, garis nat/ubin/urat/sambungan panel, serta nilai *roughness* dan *metalness* PBR yang realistis sesuai material aslinya (baja metalik sikat, beton matte berpori, marmer/batu travertine berpola, kaca transparan berbingkai).
-2. **Detail Geometri Mekanis & Struktural Presisi:**
-   - Komponen teknik utama **WAJIB** dimodelkan mendekati bentuk nyatanya, bukan silinder atau kotak polos: contohnya batang berulir (bukan pipa licin), mur heksagonal + ring pelat (*washer*), profil baja kanal C / IWF / *box beam* berongga, sambungan baut/las, susunan tulangan/bata nyata, dan detail arsitektur (kusen jendela, balustrade/railing kaca berpegangan, kolom, rangka atap skylight).
-3. **Pencahayaan Natural + Bayangan Jatuh (*Real Shadow Casting*):**
-   - **WAJIB** mengaktifkan pencahayaan arah natural (*daylight* / *golden hour*) dengan **bayangan jatuh nyata (`castShadow` & `receiveShadow`)** pada struktur utama ke lantai/dinding/tanah sekitar agar tercipta kedalaman ruang arsitektural yang kuat.
-   - Jaga resolusi shadow map tetap ringan (mis. `1024x1024`) agar ramah CPU runner `--gl=swangle`.
-4. **Kedalaman Ruang Penuh & True Front-Open Cutaway (Belajar dari `ep60` & `ep68`):**
-   - **DILARANG** memakai lantai grid studio putih polos atau kotak diorama kecil yang mengambang.
-   - Setiap frame **WAJIB** memiliki komposisi berlapis penuh sampai horizon atau dinding interior lengkap (**SkyDome / langit gradien atmosferik**, kabut cakrawala `fog` untuk outdoor, atau ruang interior berarsitektur lengkap untuk topik dalam ruang).
-   - Saat adegan X-ray / *cutaway* (potongan bawah tanah, fondasi, atau penampang dalam balok/struktur), bidang depan kamera **WAJIB** dipotong terbuka secara presisi (**`true front-open cutaway`**) sehingga mekanisme internal dan panah gaya fisika 3D menempel langsung pada titik beban aktualnya (jaga selisih bidang `>= 0.03` agar bebas Z-fighting).
-   - Boleh memakai aksen panel *blueprint* teknik yang menyatu rapi di latar belakang saat segmen kesimpulan/aturan teknik seperti pada penutup `ep68`.
-5. **UI, Subtitle, Karakter & Guardrail Cloud (`--gl=swangle`):**
-   - Pertahankan konsistensi HUD atas (*pill* judul + subjudul semantik: biru info, hijau aman, kuning/oranye revisi, merah bahaya) dan subtitle karaoke berkotak gelap semi-transparan tipis (`rgba(9, 13, 22, 0.28)`–`0.45`) yang tajam terbaca di atas langit cerah, rumput hijau, interior hangat, maupun *golden hour*.
-   - Tetap ramah CPU runner GitHub Actions: `CanvasTexture <= 256x256`, aset *low-poly* bersih (utamakan `InstancedMesh` untuk elemen berulang), **DILARANG** memakai `Reflector` air real-time, *post-processing* berat (`Bloom`/`SSAO`), atau ribuan mesh *high-poly* agar 6x Parallel Matrix tetap cepat.
-   - Tetap bebas karakter kartun balok, VO `volume={1.0}`, serta BGM & SFX dari `public/audio/sfx_v2/`.
+## 3B. STANDAR V4 PERMANEN — Cinematic Architectural Realism + Viral Retention Engine (WAJIB mulai `ep76+`)
+Standar ini meningkatkan V3.5 (`ep60`, `ep68`–`ep75`, tetap dipertahankan utuh dan tidak diubah) menjadi **STANDAR V4** untuk seluruh episode baru (**`ep76` ke atas**). Rujukan lengkap ada di `SKILL.md` root repo dan shared toolkit deterministik `src/utils/v4Realism.ts` + `src/components/v4/`.
+
+### A. Pilar Visual Realisme V4
+1. **Pencahayaan & Fake AO:** Wajib gunakan `V4LightingRig` (`THREE.ACESFilmicToneMapping`, `exposure ~1.0–1.1`, `ambientLight` rendah `0.25–0.35`, `hemisphereLight`, `directionalLight` matahari miring `35°–45°` `castShadow` max `1024x1024`, `shadow-bias` rapi anti-shadow-acne), tempel `FakeAoShadow` di pangkal/puncak kolom/mesin/dinding-lantai, dan gelapkan *soffit* ~25% via `getSoffitColor`.
+2. **Material PBR + Refleksi Lingkungan:** Wajib gunakan `createPbrMaterialMaps` (`map` + `bumpMap` + `roughnessMap`, seamless tiling `<= 256x256`) dan pasang `scene.environment` mini (`256x128`) lewat `PMREMGenerator` (`V4MiniEnvMap`) tanpa `Reflector`.
+3. **Anti-Aset Kartun:** **DILARANG** memakai pohon bola *icosahedron* polos, gedung latar kotak datar tanpa detail atap, atau serpihan simetris seragam. Wajib gunakan `OrganicTreeV4`, `BackgroundBuildingV4` + *fog* atmosferik kuat, dan `DebrisAndDustV4` deterministik.
+4. **Micro-Detail Arsitektur & Kedalaman Cutaway:** Sisi potongan *true front-open cutaway* wajib tebal berbevel + tekstur `cutaway-aggregate` (`CutawaySectionFrameV4`, selisih bidang `>= 0.03`). Eksterior jalan wajib memuat kanstin trotoar, aspal berbutir, dan tiang lampu tipis jika relevan.
+5. **Finishing Sinematik (0% WebGL):** Wajib bungkus output video dengan `CinematicOverlay` (CSS vignette 10–15% + warm/cool *color grading* tipis + watermark `@DikitLagiEngineer`).
+
+### B. Pilar Viral Retention Engine V4 (WAJIB Shorts 9:16)
+1. **0–3 Detik Action-First Hook:** Frame pertama langsung menampilkan anomali/klimaks visual (*flash-forward* 1,5 dtk -> *rewind* cepat) + **`CalloutArrowHUD` (2–3 kata besar)** agar menghentikan *scroll* meski tanpa suara.
+2. **Pattern Interrupt Tiap 3–5 Detik:** Dilarang kamera statis/orbit lambat >5 detik. Variasikan *wide shot* -> *snap zoom* mekanis -> *true front-open cutaway* -> perbandingan *split* Hijau vs Merah (`SplitComparisonBadge`). Wajib pakai `getHandheldCameraOffset(frame)` + `getCameraShakeOffset(...)` (`0.3–0.5 dtk`) di titik benturan.
+3. **Jangkar Skala Manusia & Rolling Counter:** Setiap menyebut beban/dimensi ekstrem, tampilkan pembanding familiar (`HumanScaleSilhouetteV4` proporsional, bukan balok) + `RollingCounterHUD` / `formatRollingCounter` (mis. `45 TON ≈ 30 MOBIL`).
+4. **Tension Buildup & Bullet-Time Klimaks:** Bangun ketegangan 3–4 dtk lewat *stress heatmap* progresif (`getStressHeatmapColor`: abu -> kuning -> oranye -> merah + getaran mikro). Di detik klimaks jalankan **bullet-time 5% kecepatan** (`getBulletTimeProgress`) sambil kamera memutar ~30° mengelilingi serpihan melayang.
+5. **Audio Design Sinematik (`public/audio/sfx_v2/`):** `tension_riser.mp3` 2 dtk sebelum klimaks -> **cut-to-silence BGM total 0,4 dtk** (`getV4BgmVolume`) -> hantam `sub_bass_impact.mp3` + `crack.mp3` / `steel_creak.mp3`, serta `ui_tick.mp3` saat angka/callout muncul.
+6. **Durasi Sweet-Spot & Seamless Loop:** Target ideal **`45–58 detik`** (~115–140 kata padat). **DILARANG** CTA lisan penutup. Kalimat akhir wajib menyambung gramatikal & ritmis ke kalimat pertama (*Seamless Loop*).
+7. **Pemicu Komentar Debat Organik:** Tutup/sisipkan dilema tajam yang membelah opini penonton (bukan pertanyaan basa-basi "iya/tidak").
+
+### C. Determinisme & Guardrail `--gl=swangle`
+- **WAJIB 100% deterministik** (`frame` + `mulberry32`, DILARANG `Math.random()` / akumulasi `delta`).
+- `CanvasTexture <= 256x256`, `shadow-mapSize <= 1024x1024`, **DILARANG** `Reflector`, `Bloom`, `SSAO`, atau aset *high-poly* berat.
 
 ## 4. Urutan Wajib Produksi Setiap Episode
 1. Simpan naskah `scripts/naskah/video_<N>.txt`.
