@@ -98,6 +98,8 @@ import { Video74PontDuGard } from './videos/pont-du-gard/Video74PontDuGard';
 import { VIDEO74_TOTAL_FRAMES, VIDEO74_FPS } from './videos/pont-du-gard/timeline';
 import { Video75SampoongMall } from './videos/sampoong-mall/Video75SampoongMall';
 import { VIDEO75_TOTAL_FRAMES, VIDEO75_FPS } from './videos/sampoong-mall/timeline';
+import { Video76Taipei101 } from './videos/taipei-101/Video76Taipei101';
+import { VIDEO76_TOTAL_FRAMES, VIDEO76_FPS } from './videos/taipei-101/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -507,6 +509,14 @@ export const Root: React.FC = () => (
       component={Video75SampoongMall}
       durationInFrames={VIDEO75_TOTAL_FRAMES}
       fps={VIDEO75_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video76Taipei101"
+      component={Video76Taipei101}
+      durationInFrames={VIDEO76_TOTAL_FRAMES}
+      fps={VIDEO76_FPS}
       width={1080}
       height={1920}
     />
