@@ -28,23 +28,23 @@ suhu di trotoar
 
 8
 00:00:10,400 --> 00:00:11,300
-depan Gedung Wall
+depan gedung Walkie
 
 9
 00:00:11,300 --> 00:00:13,080
-Kitoki mendadak tumbuh
+Talkie mendadak tembus
 
 10
 00:00:13,080 --> 00:00:15,180
-91 derajat sales use,
+91 derajat celcius,
 
 11
 00:00:15,660 --> 00:00:16,340
-cukup panas,
+cukup panas
 
 12
 00:00:16,740 --> 00:00:17,700
-untuk menggoreng telur,
+untuk menggoreng telur
 
 13
 00:00:18,060 --> 00:00:19,140
@@ -52,7 +52,7 @@ dan melelehkan spion
 
 14
 00:00:19,140 --> 00:00:20,020
-mobil jaguar.
+mobil Jaguar!
 
 15
 00:00:20,580 --> 00:00:21,360
@@ -68,11 +68,11 @@ Masalahnya ada di
 
 18
 00:00:23,860 --> 00:00:25,060
-bentuk fasat selatan
+bentuk fasad selatan
 
 19
 00:00:25,060 --> 00:00:27,560
-yang melengkungcekung menghadap matahari.
+yang melengkung cekung menghadap matahari.
 
 20
 00:00:27,560 --> 00:00:29,280
@@ -80,7 +80,7 @@ Secara optik fisika,
 
 21
 00:00:29,780 --> 00:00:30,900
-dinding kacaraksasa itu
+dinding kaca raksasa itu
 
 22
 00:00:30,900 --> 00:00:31,960
@@ -108,7 +108,7 @@ sempit di jalanan,
 
 28
 00:00:38,480 --> 00:00:39,300
-enam kali lebih
+6 kali lebih
 
 29
 00:00:39,300 --> 00:00:40,800
@@ -120,15 +120,15 @@ Ironisnya,
 
 31
 00:00:42,380 --> 00:00:43,180
-sirip penadu di
+sirip peneduh di
 
 32
 00:00:43,180 --> 00:00:44,240
-design awal sempat
+desain awal sempat
 
 33
 00:00:44,240 --> 00:00:45,080
-di pangkas demi
+dipangkas demi
 
 34
 00:00:45,080 --> 00:00:46,560
@@ -140,11 +140,11 @@ Akhirnya, pengembang terpaksa
 
 36
 00:00:48,780 --> 00:00:50,000
-merogoh sepuluh juta
+merogoh 10 juta
 
 37
 00:00:50,000 --> 00:00:51,460
-pound sterling untuk
+poundsterling untuk
 
 38
 00:00:51,460 --> 00:00:52,920
@@ -152,7 +152,7 @@ memasang kisi aluminium
 
 39
 00:00:52,920 --> 00:00:54,380
-permanian di seluruh
+permanen di seluruh
 
 40
 00:00:54,380 --> 00:00:55,340
@@ -180,4 +180,4 @@ nekat memangkas pengaman
 
 46
 00:01:01,820 --> 00:01:02,720
-sampai -sampai.
+sampai-sampai

@@ -100,6 +100,8 @@ import { Video75SampoongMall } from './videos/sampoong-mall/Video75SampoongMall'
 import { VIDEO75_TOTAL_FRAMES, VIDEO75_FPS } from './videos/sampoong-mall/timeline';
 import { Video76Taipei101 } from './videos/taipei-101/Video76Taipei101';
 import { VIDEO76_TOTAL_FRAMES, VIDEO76_FPS } from './videos/taipei-101/timeline';
+import { Video77WalkieTalkie } from './videos/walkie-talkie-london/Video77WalkieTalkie';
+import { VIDEO77_TOTAL_FRAMES, VIDEO77_FPS } from './videos/walkie-talkie-london/timeline';
 import {
   Long01Ch01,
   Long01Ch02,
@@ -517,6 +519,14 @@ export const Root: React.FC = () => (
       component={Video76Taipei101}
       durationInFrames={VIDEO76_TOTAL_FRAMES}
       fps={VIDEO76_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video77WalkieTalkie"
+      component={Video77WalkieTalkie}
+      durationInFrames={VIDEO77_TOTAL_FRAMES}
+      fps={VIDEO77_FPS}
       width={1080}
       height={1920}
     />
